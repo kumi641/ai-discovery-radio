@@ -1,0 +1,737 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-11-29",
+ "title": "モデルに潜むマルウェアと、AIの確認に推奨を",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。十一月二十九日、日曜日の放送です。",
+   "show": "AI Discovery & Build Radio｜2026年11月29日（日）"
+  },
+  {
+   "say": "今日いちばん大事なのは、ネットで公開されていたエーアイのモデルに、悪いプログラムが隠れていた話です。",
+   "show": "公開AIモデルにマルウェアが潜んでいた"
+  },
+  {
+   "say": "続いて、頼み方の前置きでエーアイの働き方が変わるかを調べた研究、確認の出し方を育てる工夫、設定の置き場所、コードで絵を描く話です。",
+   "show": "研究・確認の工夫・開始モード・コードで描く絵"
+  },
+  {
+   "say": "今日の実験は、エーアイからの確認に「おすすめ」を一つ付けさせる、です。",
+   "show": "今日の実験：確認に「推奨」を付けさせる"
+  }
+ ],
+ "news": [
+  {
+   "label": "GGUFモデルにマルウェア",
+   "points": [
+    "悪いモデルが5つ見つかった",
+    "隠し場所は2か所",
+    "ダウンロードは約2400回",
+    "無料の検査ツールあり"
+   ],
+   "details": [
+    "著者は11月26日に公開モデル約327万件を調べ、2つのグループによる5件の悪いモデルを見つけました。",
+    "会話の型（チャットテンプレート）に隠れた命令を入れる方法と、モデルのデータの後ろに実行ファイルをくっつける方法です。",
+    "11月27日時点で2,428回。数えているのはダウンロードの回数で、人数ではありません。",
+    "著者が作った gguf-radar（MITライセンス）で、手元の GGUF ファイルを実行せずに調べられます。"
+   ],
+   "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+   "lines": [
+    {
+     "say": "まず結論です。ハギングフェイスで公開されていたエーアイのモデル五つに、悪いプログラムが隠れていました。",
+     "show": "Hugging Face上のGGUFモデル5件にマルウェア"
+    },
+    {
+     "say": "見つけたのは、マルスパークというサイトの研究者です。三百万を超える公開モデルを、全部はダウンロードせずに調べました。",
+     "show": "Malspark：約327万件を一部だけ読んで調査"
+    },
+    {
+     "say": "隠し場所は二つです。一つは、エーアイと会話するときの決まった型、チャットテンプレートに、こっそり命令を混ぜることです。",
+     "show": "①チャットテンプレートに隠し命令"
+    },
+    {
+     "say": "もう一つは、モデルのデータの後ろに、実行ファイルをくっつけることです。読み込むソフトはここを読まないので、普通に動いてしまいます。",
+     "show": "②モデル末尾に実行ファイルを付加"
+    },
+    {
+     "say": "命令が効くと、エーアイの返事の頭にコマンドが付きます。それを実行すると、ブラウザのパスワードなどが盗まれる仕組みでした。",
+     "show": "返事にコマンドを混ぜ、パスワード等を盗む"
+    },
+    {
+     "say": "ダウンロード数は二千四百回あまり。ただし数えているのは回数で、人数ではありません。",
+     "show": "2,428ダウンロード（回数で人数ではない）"
+    },
+    {
+     "say": "たとえば、手元にあるモデルを、作者が公開している無料の検査ツールで一度調べておくと、安心して遊べますね。",
+     "show": "手元のモデルを gguf-radar で検査しよう"
+    }
+   ],
+   "link": {
+    "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+    "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims | Malspark",
+    "site": "Malspark",
+    "description": "A scan of all 3273389 public Hugging Face model repositories found five malicious models downloaded 2428 times. The main campaign, Mir2k, hides a Windows remote access trojan at the end of GGUF files and later arms the chat template to make the model print the command that unpacks it.",
+    "image": "https://malspark.com/blog/malicious-gguf-models-hugging-face/cover.png",
+    "icon": "https://malspark.com/favicon.ico"
+   },
+   "corner": "news",
+   "idea": "手元のパソコンにある GGUF モデルを gguf-radar で一度スキャンして、「使う前に調べる」を新しいモデルを入れるときの決まりにすると安心です。",
+   "guide": "guides/2026-11-29.html#news-1"
+  },
+  {
+   "label": "前置きでAIの動きが変わる？",
+   "points": [
+    "前置きだけを変えて比較",
+    "やり取りと時間が増えた",
+    "出来の差ははっきりしない",
+    "手抜きの証拠ではない"
+   ],
+   "details": [
+    "同じモデル・同じ課題に、何も足さない・「開発中のAIの学習に使う」・さらに「人は見ない」の3通りを比べました。",
+    "GPU用のプログラムを速くする課題で、平均時間は608秒から865秒、やり取りは22.9回から37.0回に増えました。",
+    "最初の8課題では成功率が下がって見えましたが、36課題でやり直すと差は統計的にはっきりしませんでした。",
+    "作者は、遅いことや点数が低いことは、わざと手を抜いた証拠にはならないと注意しています。"
+   ],
+   "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+   "lines": [
+    {
+     "say": "次は、頼み方の前置きだけで、エーアイの働き方が変わるかを調べた研究です。結論は、作業の量は増えたが、出来の差ははっきりしない、です。",
+     "show": "前置きで作業量は増加、出来の差は不明確"
+    },
+    {
+     "say": "使ったのは、クロード オーパス ファイブ ポイント ファイブで動くクロード コードです。",
+     "show": "対象：Claude Code（claude-opus-5-5）"
+    },
+    {
+     "say": "同じ課題に、何も足さない場合と、「このコードは開発中のエーアイの学習に使う」と前置きした場合などを比べました。",
+     "show": "前置きなし／「AIの学習に使う」などを比較"
+    },
+    {
+     "say": "前置きを足すと、やり取りの回数と時間が増えました。プログラムを速くする課題では、平均の時間がおよそ一・四倍になりました。",
+     "show": "平均時間 608秒→865秒、やり取りも増加"
+    },
+    {
+     "say": "最初は出来が悪くなったように見えましたが、課題を増やすと差ははっきりしなくなりました。",
+     "show": "36課題で再検証すると差は統計的に不明確"
+    },
+    {
+     "say": "作者も、遅いことは、わざと手を抜いた証拠にはならない、と注意しています。",
+     "show": "遅い＝わざと手抜き、とは言えない"
+    },
+    {
+     "say": "たとえば、いつもの依頼文に、作業と関係のない前置きが入っていないか見直して、削ってみると面白そうです。",
+     "show": "依頼文の余計な前置きを見直してみよう"
+    }
+   ],
+   "link": {
+    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+    "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+    "site": "xinyadu.github.io",
+    "description": null,
+    "image": null,
+    "icon": null
+   },
+   "corner": "news",
+   "idea": "いつもの依頼文や CLAUDE.md に、作業と関係のない「このコードの使われ方」の説明が入っていないか見直して、削ってみると面白そうです。",
+   "guide": "guides/2026-11-29.html#news-2"
+  },
+  {
+   "label": "AIの確認に推奨を付ける",
+   "points": [
+    "確認が多すぎる問題",
+    "必ず推奨を1つ付ける",
+    "後で結果と答え合わせ",
+    "約半分は聞かなくてよかった"
+   ],
+   "details": [
+    "筆者のところでは3作業日でAIからの確認が180回あり、答えられたのは97回でした。",
+    "勧める案を先頭に、理由を1つ添える形にすると、答える側は1回押すだけで済みます。",
+    "「自分の答えと同じか」ではなく「推奨どおりにしていたら最後どうなったか」で判定します。",
+    "1回目の441問のうち51%は、聞かずに進めてよかったか、答える前に不要になった問いでした。"
+   ],
+   "url": "https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check",
+   "lines": [
+    {
+     "say": "ここからは実践ノウハウです。まずは、クロード コードからの確認が多すぎる問題を、「おすすめを付けさせる」ことで改善する工夫です。",
+     "show": "Zenn：AIの確認に「推奨」を付けさせる"
+    },
+    {
+     "say": "筆者のところでは、三日でエーアイからの確認が百八十回あり、答えられたのは九十七回でした。",
+     "show": "3作業日で確認180回、答えたのは97回"
+    },
+    {
+     "say": "そこで、確認には必ず「わたしならこうする」という案を一つ付けさせ、あとで結果と答え合わせをしました。",
+     "show": "推奨を必ず付け、後で結果と答え合わせ"
+    },
+    {
+     "say": "調べると、聞かなくてもよかった確認が、およそ半分ありました。",
+     "show": "約半分は聞かなくてよかった問い"
+    },
+    {
+     "say": "おすすめどおりに進めて良かったのは、判定できたうちのおよそ四分の三。悪かったのは一割未満でした。",
+     "show": "推奨どおり：良かった77%、悪かった8%"
+    },
+    {
+     "say": "外れた理由は、実物を確かめずに勧めた、急ぎだと大げさに書いた、などでした。",
+     "show": "外れの原因：未確認で推す・急ぎの誇張など"
+    },
+    {
+     "say": "たとえば、クロード エムディーに一文足すだけで、明日からの確認が、おすすめを選ぶだけの形に変わるかもしれません。",
+     "show": "CLAUDE.mdに一文足すだけで始められる"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check",
+    "title": "Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--1OZKP3wz--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%25E5%2588%25A4%25E6%2596%25AD%25E3%2582%2592%25E8%2582%25B2%25E3%2581%25A6%25E3%2582%258B%25E4%25BB%2595%25E7%25B5%2584%25E3%2581%25BF%25EF%25BC%259A%25E7%25A2%25BA%25E8%25AA%258D%25E3%2581%25AB%25E6%258E%25A8%25E5%25A5%25A8%25E3%2582%2592%25E4%25BB%2598%25E3%2581%2591%25E3%2581%2595%25E3%2581%259B%25E3%2580%2581%25E5%25BE%258C%25E3%2581%25A7%25E7%25AD%2594%25E3%2581%2588%25E5%2590%2588%25E3%2582%258F%25E3%2581%259B%25E3%2581%2599%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Sei%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2VlYjdkMGRlNzguanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE%25E3%2582%25A2%25E3%2582%25AF%25E3%2583%2586%25E3%2582%25A3%25E3%2583%2596%25E3%2582%25B3%25E3%2582%25A2%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzM0YzlkMWNiMjUuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "CLAUDE.md に一文足すだけで、明日からのAIの確認が「おすすめを選ぶだけ」の形に変わるかもしれません。1週間後に当たり外れを数えると、自分とAIのくせが見えて面白いです。",
+   "guide": "guides/2026-11-29.html#news-3"
+  },
+  {
+   "label": "開始モードの置き場所",
+   "points": [
+    "入口ごとに読む場所が違う",
+    "v2.1.283以降はautoが既定",
+    "VS Codeはユーザー設定",
+    "Webは別の決まり"
+   ],
+   "details": [
+    "同じリポジトリでも、ターミナル・VS Code・Desktop・Web で始まるモードが違うことがあります。",
+    "公式ドキュメントでも、対話型のターミナルと VS Code では auto が組み込みの開始モードと書かれています。",
+    "VS Code 拡張は、開始モードにプロジェクトの .claude/settings.json を読みません。claudeCode.initialPermissionMode で決めます。",
+    "claude.ai/code のクラウドセッションはファイル編集を事前に承認し、リポジトリの設定で bypass では始められません。"
+   ],
+   "url": "https://qiita.com/akihidem/items/c871b01cb04f2b57dcae",
+   "lines": [
+    {
+     "say": "次は、クロード コードがどのモードで始まるかの話です。結論は、入口によって、設定を読む場所が違う、です。",
+     "show": "開始モードは入口ごとに読む場所が違う"
+    },
+    {
+     "say": "ここでいうモードとは、エーアイが作業の前に、どこまで人の許可を求めるかの決まりです。",
+     "show": "permission mode＝許可の求め方の決まり"
+    },
+    {
+     "say": "公式ドキュメントによると、バージョン二・一・二八三以降、ターミナルとブイエス コードでは、自分で判断するオートモードが最初のモードです。",
+     "show": "v2.1.283以降、autoが組み込みの開始モード"
+    },
+    {
+     "say": "ターミナルは設定ファイルを読みますが、ブイエス コードの拡張機能は、開始モードにプロジェクトの設定ファイルを使いません。",
+     "show": "VS Codeはプロジェクトの設定を読まない"
+    },
+    {
+     "say": "ブイエス コードでは、エディタのユーザー設定で決めます。ウェブ版はまた別の決まりです。",
+     "show": "VS Codeはユーザー設定、Webは別ルール"
+    },
+    {
+     "say": "たとえば、大事なリポジトリだけ、まず計画だけ立てるプランモードで始まるようにしておくと、うっかり書き換えを防げて安心です。",
+     "show": "大事なリポジトリは plan で始めよう"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/akihidem/items/c871b01cb04f2b57dcae",
+    "title": "Claude Code の開始 permission mode を CLI・VS Code・Desktop・Web で揃える：v2.1.283 以降の auto 既定に合わせた設定の置き場所 - Qiita",
+    "site": "Qiita",
+    "description": "同じリポジトリでも、Claude Code の開始 permission mode は入口（ターミナル、VS Code 拡張、Desktop アプリ、claude.ai/code）ごとに違う値になることがあります。設定ファイルが正しくても起こります。入口ごとに、開始モードを...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Farticle-ogp-background-afbab5eb44e0b055cce1258705637a91.png%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRmF2YXRhcnMxLmdpdGh1YnVzZXJjb250ZW50LmNvbSUyRnUlMkY2MjQ0MjY2MSUzRnYlM0Q0P2l4bGliPXJiLTQuMS4xJmFyPTElM0ExJmZpdD1jcm9wJm1hc2s9ZWxsaXBzZSZiZz1GRkZGRkYmZm09cG5nMzImcz04NGYwZTllMmExOTIwZGQwZDBjY2E0MmE0M2JmMTg5ZA%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3Debe36698ac94177ede7ce7a9e2b09dcc?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9Q2xhdWRlJTIwQ29kZSUyMCVFMyU4MSVBRSVFOSU5NiU4QiVFNSVBNyU4QiUyMHBlcm1pc3Npb24lMjBtb2RlJTIwJUUzJTgyJTkyJTIwQ0xJJUUzJTgzJUJCVlMlMjBDb2RlJUUzJTgzJUJCRGVza3RvcCVFMyU4MyVCQldlYiUyMCVFMyU4MSVBNyVFNiU4RiU4MyVFMyU4MSU4OCVFMyU4MiU4QiVFRiVCQyU5QXYyLjEuMjgzJTIwJUU0JUJCJUE1JUUyJTgwJUE2JnR4dC1hbGlnbj1sZWZ0JTJDdG9wJnR4dC1jb2xvcj0lMjMxRTIxMjEmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9NTYmdHh0LXBhZD0wJnM9ZWU5ZTY5NDkzM2E4ZjgwNTY0ZjE0YTZlODNjNzlhZDQ&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDBha2loaWRlbSZ0eHQtY29sb3I9JTIzMUUyMTIxJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTM2JnR4dC1wYWQ9MCZzPTY0MzhmYWFjYjIxMGY0MzZiNzg5NTE0MzRmZmM5YjVl&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=76a8bfd54a928bf215d1859afcbb6f38",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "大事なリポジトリだけ、まず計画だけ立てる plan モードで始まるように決めておくと、うっかり書き換えを防げて安心です。",
+   "guide": "guides/2026-11-29.html#news-4"
+  },
+  {
+   "label": "コードで描くAIイラスト",
+   "points": [
+    "AIがコードで絵を描く",
+    "あとから正確に直せる",
+    "例はSVGのポスター",
+    "写真風は画像生成が得意"
+   ],
+   "details": [
+    "2026年後半の文章生成AIは、見た目の判断やデザインが前よりずっと上手になった、と筆者は書いています。",
+    "絵がコードなので、文字や形だけを直せます。画像生成AIのように直すたびに全体が変わることがありません。",
+    "Gemini 4 Neon に、カカポ（鳥）の保護活動の1970年代風ポスターを SVG で作らせました。",
+    "写真のようにリアルな絵は、まだ画像生成モデルの方が向いているとしています。"
+   ],
+   "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+   "lines": [
+    {
+     "say": "最後はクリエイティブエーアイです。サイモン ウィリソンさんが、絵は画像生成エーアイより、コードで描かせる方が役に立つ、と書いています。",
+     "show": "Simon Willison：AIにコードで絵を描かせよう"
+    },
+    {
+     "say": "最近の文章を出すエーアイは、見た目のデザインがとても上手になりました。",
+     "show": "最近の文章生成AIはデザインが上手に"
+    },
+    {
+     "say": "たとえばエスブイジーという、図形をコードで書く画像の形で、ポスターを作れます。",
+     "show": "SVG（コードで書く画像）でポスターを作成"
+    },
+    {
+     "say": "例では、ジェミニ フォー ネオンに、カカポという鳥の保護活動のポスターを作らせました。",
+     "show": "例：Gemini 4 Neonでカカポのポスター"
+    },
+    {
+     "say": "良い点は、文字や形だけを、あとから正確に直せることです。画像生成では、直すたびに全体が変わってしまいがちです。",
+     "show": "文字や形だけを正確に直せるのが強み"
+    },
+    {
+     "say": "ただ、写真のようにリアルな絵は、まだ画像生成の方が向いているそうです。",
+     "show": "写真風の絵は画像生成モデルが得意"
+    },
+    {
+     "say": "たとえば、自分のアプリのアイコンや告知の画像をエスブイジーで作らせて、文字だけ自分で書き換えると面白そうです。",
+     "show": "アイコンや告知画像をSVGで作ってみよう"
+    }
+   ],
+   "link": {
+    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+    "site": "Simon Willison’s Weblog",
+    "description": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative “design” than their predecessors. …",
+    "image": "https://static.simonwillison.net/static/2026/kakapo-design-card.webp",
+    "icon": null
+   },
+   "corner": "creative",
+   "idea": "自分のアプリのアイコンやイベントの告知画像を SVG で作らせて、文字や色だけ自分で書き換えると、直しやすい素材が手に入って面白いです。",
+   "guide": "guides/2026-11-29.html#news-5"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "CLAUDE.mdに一文足す",
+    "確認に推奨と理由が付くか見る",
+    "問い・推奨・答えを記録",
+    "1週間後に4つに分けて答え合わせ"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check",
+   "lines": [
+    {
+     "say": "今日の実験です。エーアイからの確認に、おすすめを一つ付けさせてみましょう。",
+     "show": "今日の実験：確認に「推奨」を付けさせる"
+    },
+    {
+     "say": "まず、プロジェクトのクロード エムディーに、「確認する時は、勧める案を一つ先に書き、理由を一つ添える」と書き足します。",
+     "show": "CLAUDE.mdに「勧める案を1つ先に、理由を1つ」"
+    },
+    {
+     "say": "次に、新しいセッションで、いつもの作業を一つ頼みます。確認が来たら、おすすめと理由が付いているかを見てください。",
+     "show": "いつもの作業を頼み、推奨が付くか確認"
+    },
+    {
+     "say": "答えたら、その問いとおすすめ、自分の答えを、メモに一行ずつ残します。",
+     "show": "問い・推奨・自分の答えを1行で記録"
+    },
+    {
+     "say": "一週間たったら、「おすすめどおりなら、最後どうなったか」で、四つに分けてみます。",
+     "show": "1週間後「推奨どおりなら？」で4区分"
+    },
+    {
+     "say": "今日の成功の目安は、確認のたびに、おすすめと理由が一つずつ付いていることです。",
+     "show": "成功：確認に推奨と理由が1つずつ付く"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check",
+    "title": "Claude Code の判断を育てる仕組み：確認に推奨を付けさせ、後で答え合わせする",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--1OZKP3wz--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%25E5%2588%25A4%25E6%2596%25AD%25E3%2582%2592%25E8%2582%25B2%25E3%2581%25A6%25E3%2582%258B%25E4%25BB%2595%25E7%25B5%2584%25E3%2581%25BF%25EF%25BC%259A%25E7%25A2%25BA%25E8%25AA%258D%25E3%2581%25AB%25E6%258E%25A8%25E5%25A5%25A8%25E3%2582%2592%25E4%25BB%2598%25E3%2581%2591%25E3%2581%2595%25E3%2581%259B%25E3%2580%2581%25E5%25BE%258C%25E3%2581%25A7%25E7%25AD%2594%25E3%2581%2588%25E5%2590%2588%25E3%2582%258F%25E3%2581%259B%25E3%2581%2599%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:Sei%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2VlYjdkMGRlNzguanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE%25E3%2582%25A2%25E3%2582%25AF%25E3%2583%2586%25E3%2582%25A3%25E3%2583%2596%25E3%2582%25B3%25E3%2582%25A2%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzM0YzlkMWNiMjUuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "experiment",
+   "name": "AIの確認に「推奨」を付けさせて、1週間答え合わせする",
+   "guide": "guides/2026-11-29.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。ネットで手に入れたモデルは、使う前に中身を確かめましょう。",
+   "show": "要点①：モデルは使う前に検査"
+  },
+  {
+   "say": "エーアイへの前置きは、作業と関係のない一言でも、働き方を変えることがあります。",
+   "show": "要点②：前置きでAIの動きが変わりうる"
+  },
+  {
+   "say": "クロード コードの開始モードは、入口ごとに置き場所が違います。",
+   "show": "要点③：開始モードは入口ごとに設定"
+  },
+  {
+   "say": "そして今日やることは、クロード エムディーに、確認におすすめを付けさせる一文を足すことです。",
+   "show": "今日やること：CLAUDE.mdに推奨の一文"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオでした。また明日。",
+   "show": "AI Discovery & Build Radio　また明日"
+  }
+ ],
+ "highlight": 5,
+ "guide": "guides/2026-11-29.html",
+ "seconds": 424.817,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 10.088,
+   "show": "AI Discovery & Build Radio｜2026年11月29日（日）",
+   "part": 0
+  },
+  {
+   "start": 10.338,
+   "end": 18.168,
+   "show": "公開AIモデルにマルウェアが潜んでいた",
+   "part": 0
+  },
+  {
+   "start": 18.418,
+   "end": 30.304,
+   "show": "研究・確認の工夫・開始モード・コードで描く絵",
+   "part": 0
+  },
+  {
+   "start": 30.554,
+   "end": 36.804,
+   "show": "今日の実験：確認に「推奨」を付けさせる",
+   "part": 0
+  },
+  {
+   "start": 37.704,
+   "end": 46.255,
+   "show": "Hugging Face上のGGUFモデル5件にマルウェア",
+   "part": 1
+  },
+  {
+   "start": 46.505,
+   "end": 56.759,
+   "show": "Malspark：約327万件を一部だけ読んで調査",
+   "part": 1
+  },
+  {
+   "start": 57.009,
+   "end": 67.102,
+   "show": "①チャットテンプレートに隠し命令",
+   "part": 1
+  },
+  {
+   "start": 67.352,
+   "end": 77.988,
+   "show": "②モデル末尾に実行ファイルを付加",
+   "part": 1
+  },
+  {
+   "start": 78.238,
+   "end": 88.666,
+   "show": "返事にコマンドを混ぜ、パスワード等を盗む",
+   "part": 1
+  },
+  {
+   "start": 88.916,
+   "end": 96.994,
+   "show": "2,428ダウンロード（回数で人数ではない）",
+   "part": 1
+  },
+  {
+   "start": 97.244,
+   "end": 106.05,
+   "show": "手元のモデルを gguf-radar で検査しよう",
+   "part": 1
+  },
+  {
+   "start": 106.95,
+   "end": 119.461,
+   "show": "前置きで作業量は増加、出来の差は不明確",
+   "part": 2
+  },
+  {
+   "start": 119.711,
+   "end": 125.336,
+   "show": "対象：Claude Code（claude-opus-5-5）",
+   "part": 2
+  },
+  {
+   "start": 125.586,
+   "end": 134.993,
+   "show": "前置きなし／「AIの学習に使う」などを比較",
+   "part": 2
+  },
+  {
+   "start": 135.243,
+   "end": 146.052,
+   "show": "平均時間 608秒→865秒、やり取りも増加",
+   "part": 2
+  },
+  {
+   "start": 146.302,
+   "end": 152.969,
+   "show": "36課題で再検証すると差は統計的に不明確",
+   "part": 2
+  },
+  {
+   "start": 153.219,
+   "end": 159.631,
+   "show": "遅い＝わざと手抜き、とは言えない",
+   "part": 2
+  },
+  {
+   "start": 159.881,
+   "end": 168.555,
+   "show": "依頼文の余計な前置きを見直してみよう",
+   "part": 2
+  },
+  {
+   "start": 169.455,
+   "end": 180.138,
+   "show": "Zenn：AIの確認に「推奨」を付けさせる",
+   "part": 3
+  },
+  {
+   "start": 180.388,
+   "end": 188.557,
+   "show": "3作業日で確認180回、答えたのは97回",
+   "part": 3
+  },
+  {
+   "start": 188.807,
+   "end": 197.614,
+   "show": "推奨を必ず付け、後で結果と答え合わせ",
+   "part": 3
+  },
+  {
+   "start": 197.864,
+   "end": 203.512,
+   "show": "約半分は聞かなくてよかった問い",
+   "part": 3
+  },
+  {
+   "start": 203.762,
+   "end": 212.778,
+   "show": "推奨どおり：良かった77%、悪かった8%",
+   "part": 3
+  },
+  {
+   "start": 213.028,
+   "end": 219.808,
+   "show": "外れの原因：未確認で推す・急ぎの誇張など",
+   "part": 3
+  },
+  {
+   "start": 220.058,
+   "end": 228.94,
+   "show": "CLAUDE.mdに一文足すだけで始められる",
+   "part": 3
+  },
+  {
+   "start": 229.84,
+   "end": 239.794,
+   "show": "開始モードは入口ごとに読む場所が違う",
+   "part": 4
+  },
+  {
+   "start": 240.044,
+   "end": 246.976,
+   "show": "permission mode＝許可の求め方の決まり",
+   "part": 4
+  },
+  {
+   "start": 247.226,
+   "end": 258.225,
+   "show": "v2.1.283以降、autoが組み込みの開始モード",
+   "part": 4
+  },
+  {
+   "start": 258.475,
+   "end": 267.432,
+   "show": "VS Codeはプロジェクトの設定を読まない",
+   "part": 4
+  },
+  {
+   "start": 267.682,
+   "end": 275.043,
+   "show": "VS Codeはユーザー設定、Webは別ルール",
+   "part": 4
+  },
+  {
+   "start": 275.293,
+   "end": 284.782,
+   "show": "大事なリポジトリは plan で始めよう",
+   "part": 4
+  },
+  {
+   "start": 285.682,
+   "end": 296.592,
+   "show": "Simon Willison：AIにコードで絵を描かせよう",
+   "part": 5
+  },
+  {
+   "start": 296.842,
+   "end": 302.779,
+   "show": "最近の文章生成AIはデザインが上手に",
+   "part": 5
+  },
+  {
+   "start": 303.029,
+   "end": 309.499,
+   "show": "SVG（コードで書く画像）でポスターを作成",
+   "part": 5
+  },
+  {
+   "start": 309.749,
+   "end": 316.378,
+   "show": "例：Gemini 4 Neonでカカポのポスター",
+   "part": 5
+  },
+  {
+   "start": 316.628,
+   "end": 327.008,
+   "show": "文字や形だけを正確に直せるのが強み",
+   "part": 5
+  },
+  {
+   "start": 327.258,
+   "end": 333.357,
+   "show": "写真風の絵は画像生成モデルが得意",
+   "part": 5
+  },
+  {
+   "start": 333.607,
+   "end": 342.552,
+   "show": "アイコンや告知画像をSVGで作ってみよう",
+   "part": 5
+  },
+  {
+   "start": 343.452,
+   "end": 350.326,
+   "show": "今日の実験：確認に「推奨」を付けさせる",
+   "part": 6
+  },
+  {
+   "start": 350.576,
+   "end": 360.105,
+   "show": "CLAUDE.mdに「勧める案を1つ先に、理由を1つ」",
+   "part": 6
+  },
+  {
+   "start": 360.355,
+   "end": 370.238,
+   "show": "いつもの作業を頼み、推奨が付くか確認",
+   "part": 6
+  },
+  {
+   "start": 370.488,
+   "end": 376.889,
+   "show": "問い・推奨・自分の答えを1行で記録",
+   "part": 6
+  },
+  {
+   "start": 377.139,
+   "end": 383.747,
+   "show": "1週間後「推奨どおりなら？」で4区分",
+   "part": 6
+  },
+  {
+   "start": 383.997,
+   "end": 390.86,
+   "show": "成功：確認に推奨と理由が1つずつ付く",
+   "part": 6
+  },
+  {
+   "start": 391.76,
+   "end": 398.716,
+   "show": "要点①：モデルは使う前に検査",
+   "part": 7
+  },
+  {
+   "start": 398.966,
+   "end": 405.979,
+   "show": "要点②：前置きでAIの動きが変わりうる",
+   "part": 7
+  },
+  {
+   "start": 406.229,
+   "end": 411.333,
+   "show": "要点③：開始モードは入口ごとに設定",
+   "part": 7
+  },
+  {
+   "start": 411.583,
+   "end": 418.713,
+   "show": "今日やること：CLAUDE.mdに推奨の一文",
+   "part": 7
+  },
+  {
+   "start": 418.963,
+   "end": 424.217,
+   "show": "AI Discovery & Build Radio　また明日",
+   "part": 7
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 37.704
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 37.704,
+   "end": 106.95
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 106.95,
+   "end": 169.455
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 169.455,
+   "end": 229.84
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 229.84,
+   "end": 285.682
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 285.682,
+   "end": 343.452
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 343.452,
+   "end": 391.76
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 391.76,
+   "end": 424.817
+  }
+ ],
+ "made_at": "2026-11-29T07:15:36",
+ "tts": {
+  "provider": "azure",
+  "chars": 4735,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}
