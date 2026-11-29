@@ -1,0 +1,514 @@
+{
+ "date": "2026-11-29",
+ "made_at": "2026-11-29T07:15:36",
+ "seconds": 424.817,
+ "tts": {
+  "provider": "azure",
+  "chars": 4735,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 26,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.6
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 6,
+   "sec": 6.8
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.1
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.1
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 13.3
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 1,
+   "sec": 0.1
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.3
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.8
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 2.6
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.6
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.5
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.0
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.5
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 6,
+   "sec": 0.0
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.2
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.7
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.3
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.0
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.4
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_a47ff2eccf",
+   "fetched": true,
+   "scores": {
+    "practice": 28,
+    "novelty": 16,
+    "reliability": 19,
+    "relevance": 14
+   },
+   "selected": true,
+   "reason": "手元のモデルを無料ツールで調べられ、ローカルAIを使う個人に直接関係する安全の話題。著者のスキャン方法と検査ツールのGitHubを確認できた。"
+  },
+  {
+   "candidate_id": "c_00b58e4385",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 15,
+    "reliability": 19,
+    "relevance": 17
+   },
+   "selected": true,
+   "reason": "同じモデル・同じ課題で前置きだけを変えて比べた研究で、方法と限界がはっきり書かれ、依頼文の見直しに役立つ。"
+  },
+  {
+   "candidate_id": "c_7a74bc9337",
+   "fetched": true,
+   "scores": {
+    "practice": 32,
+    "novelty": 13,
+    "reliability": 17,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "CLAUDE.mdに一文足すだけで始められ、数字つきで答え合わせの結果が出ている。今日の実験に最適。"
+  },
+  {
+   "candidate_id": "c_d3138e83d2",
+   "fetched": true,
+   "scores": {
+    "practice": 29,
+    "novelty": 11,
+    "reliability": 22,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "要点を公式ドキュメント（permission modes）で確かめられ、設定の置き場所という実用的な話題。"
+  },
+  {
+   "candidate_id": "c_71c7aad5f1",
+   "fetched": true,
+   "scores": {
+    "practice": 28,
+    "novelty": 15,
+    "reliability": 18,
+    "relevance": 15
+   },
+   "selected": true,
+   "reason": "AIにSVGなどのコードで絵を描かせる方法で、誰でもすぐ試せるクリエイティブAIの話題。"
+  },
+  {
+   "candidate_id": "c_3398c8156a",
+   "fetched": true,
+   "scores": {
+    "practice": 24,
+    "novelty": 9,
+    "reliability": 17,
+    "relevance": 17
+   },
+   "selected": false,
+   "reason": "丁寧な比較だが各構成1回の結果で、本数と放送時間の都合で今回は見送り。"
+  },
+  {
+   "candidate_id": "c_13b9840a08",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 10,
+    "reliability": 14,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "Windows限定で、紹介の1行はネットのスクリプトを直接実行する形のため番組では勧めにくい。"
+  },
+  {
+   "candidate_id": "c_0bbdfcffb6",
+   "fetched": true,
+   "scores": {
+    "practice": 10,
+    "novelty": 4,
+    "reliability": 5,
+    "relevance": 14
+   },
+   "selected": false,
+   "reason": "紹介されたMCPサーバーに公式URLがなく、設定例も公式の形式と合わないため採用しない。"
+  },
+  {
+   "candidate_id": "c_0f534f6fde",
+   "fetched": true,
+   "scores": {
+    "practice": 18,
+    "novelty": 11,
+    "reliability": 12,
+    "relevance": 17
+   },
+   "selected": false,
+   "reason": "サービス関係者による紹介で、Claude Codeでのリモート接続は未提供のため見送り。"
+  },
+  {
+   "candidate_id": "c_68cfb35a00",
+   "fetched": true,
+   "scores": {
+    "practice": 15,
+    "novelty": 8,
+    "reliability": 17,
+    "relevance": 11
+   },
+   "selected": false,
+   "reason": "datasette-chartsは11/25の放送で扱っており、今回は小さな更新のため見送り。"
+  },
+  {
+   "candidate_id": "c_77ab3d65a2",
+   "fetched": true,
+   "scores": {
+    "practice": 5,
+    "novelty": 15,
+    "reliability": 21,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "AIモデルの内部構造の研究で、個人がすぐ手を動かせる内容ではない。"
+  },
+  {
+   "candidate_id": "c_2474f40ac6",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 5,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "リリースノートの本文が読めず、変更内容を確認できなかった。"
+  },
+  {
+   "candidate_id": "c_d3bec24f05",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 2,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "アルファ版のタグのみで変更内容の説明がない。"
+  },
+  {
+   "candidate_id": "c_a628d534a1",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 2,
+    "reliability": 10,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "互換性の修正だけの小さな更新。"
+  },
+  {
+   "candidate_id": "c_00bb51c293",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 6,
+    "reliability": 8,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "企業の取り組みを語るインタビューで、個人の制作には結びつきにくい。"
+  },
+  {
+   "candidate_id": "c_826481a155",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 4,
+    "reliability": 10,
+    "relevance": 14
+   },
+   "selected": false,
+   "reason": "過去の振り返り記事で新しさが少ない。"
+  },
+  {
+   "candidate_id": "c_d70cf194a0",
+   "fetched": false,
+   "scores": {
+    "practice": 12,
+    "novelty": 5,
+    "reliability": 8,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "職場向けの運用の話で、本文を確認していないため見送り。"
+  },
+  {
+   "candidate_id": "c_f222dfc6f0",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 3,
+    "reliability": 3,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "SNSの意見投稿で一次情報ではない。"
+  },
+  {
+   "candidate_id": "c_8850a83cf6",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 6,
+    "reliability": 8,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "学習データ市場の業界ニュースで、個人の実践に結びつかない。"
+  },
+  {
+   "candidate_id": "c_42f8ff4184",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 6,
+    "reliability": 8,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "学習データ市場のインタビューで、個人の実践に結びつかない。"
+  },
+  {
+   "candidate_id": "c_81501418f7",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 2,
+    "reliability": 6,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "個人の体験談で、AI技術の新しい使い方は少ない。"
+  },
+  {
+   "candidate_id": "c_220abc74ea",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 2,
+    "reliability": 6,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "資格試験の体験記で、制作への応用は少ない。"
+  },
+  {
+   "candidate_id": "c_4e825df2be",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 3,
+    "reliability": 4,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "事件の紹介で、一次情報を確認していない。"
+  },
+  {
+   "candidate_id": "c_f21d906053",
+   "fetched": false,
+   "scores": {
+    "practice": 1,
+    "novelty": 1,
+    "reliability": 3,
+    "relevance": 2
+   },
+   "selected": false,
+   "reason": "個人の意見記事。"
+  },
+  {
+   "candidate_id": "c_01cdd83d3c",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 5,
+    "reliability": 4,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "二次情報の事例紹介で、本文を確認していない。"
+  },
+  {
+   "candidate_id": "c_138e1e1887",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 3,
+    "reliability": 3,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "SNSの投稿で検証できない。関連する話題は研究ブログの方を採用した。"
+  }
+ ],
+ "warnings": []
+}

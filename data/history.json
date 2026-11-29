@@ -534,5 +534,45 @@
   "publisher": "Hugging Face",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+  "title": "Hugging Face 上の GGUF モデル5件に、チャットテンプレートと末尾のデータを使ってマルウェアを隠す手口。ダウンロードは2,428回（11/27時点）",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+  "title": "研究ブログ：Claude Code（claude-opus-5-5）に「学習データに使う」などの前置きを足すと、やり取りと時間が増えた。出来の差ははっきりせず",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check",
+  "title": "Zenn：Claude Code の確認に必ず「推奨」を付けさせ、後で「推奨どおりならどうなったか」で答え合わせする仕組み",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "AIの確認に「推奨」を付けさせて、1週間答え合わせする"
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://qiita.com/akihidem/items/c871b01cb04f2b57dcae",
+  "title": "Qiita：Claude Code の開始 permission mode は入口ごとに読む場所が違う。v2.1.283 以降はターミナルと VS Code で auto が組み込みの既定",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+  "title": "Simon Willison：最近の文章生成AIは見た目のデザインが上手になり、SVGなどコードで描かせた絵の方が画像生成AIより使いやすい",
+  "publisher": "Simon Willison",
+  "corner": "creative",
+  "experiment": null
  }
 ]
