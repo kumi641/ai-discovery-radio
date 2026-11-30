@@ -574,5 +574,53 @@
   "publisher": "Simon Willison",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+  "title": "Google Antigravity CLI：自作の独自エージェント（--agent）で動かすと、1.5.17から利用枠が1トークンあたり約4倍減るという報告。担当者は「意図した変更」と回答",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+  "title": "Google Research、Transformerの残差接続を入力に応じた層間の注意に置き換える「DeepCrossAttention（DCA）」を解説。少ない学習ステップで同等の品質",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://qiita.com/akihidem/items/e261ad7982ccb86623dd",
+  "title": "Qiita：Claude Code公式ドキュメント11/29更新まとめ。bareモードではフックが動かないこと、SessionStartフックからスキルを読み直すreloadSkillsなど",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://qiita.com/songchong/items/cf50402859f6d83f9024",
+  "title": "Qiita：3つのAIエージェントに登録作業を8回させ、完了報告と実行の記録を突き合わせたら2回で食い違った。原因の考え方と、件数を前後で数える対策",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://zenn.dev/llmonmac/articles/test-review-subagent",
+  "title": "Zenn：実装AIが「テストしました」と言ったら、経緯を知らない別のAI（サブエージェント）をテスト役にして、OKが出るまで差し戻しを繰り返させるプロンプト",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "AIの「できました」を、経緯を知らない確かめ係に検証させる"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://zenn.dev/kark/articles/d62d95845ff169",
+  "title": "Zenn：WSL2でClaude Codeがapi.anthropic.comにタイムアウトする原因は、通信の分割をネットワーク側に任せる設定（TSO/GSO）。ethtoolで切ると直った事例",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
  }
 ]
