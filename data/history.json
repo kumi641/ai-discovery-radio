@@ -622,5 +622,53 @@
   "publisher": "Zenn",
   "corner": "practice",
   "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+  "title": "GitHub Blog：Copilot コードレビューは、独立した複数のAIレビュー役の結果を、投票かAIのまとめ役で1つにする。料金と深さの違う3段階を用意",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+  "title": "IBM、文書のページを1回で構造化データに変える小型モデル Granite Docling V2（2B・500M）を Apache 2.0 で公開。表・数式・読む順番も保ち、日本語にも強化",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://zenn.dev/aletheia_jp/articles/5324a1b82f7c5e",
+  "title": "Zenn：AIエージェントへの依頼は「完了条件」を先に書く。成果物の形・観測できる状態・やってはいけないことの3つの型と、曖昧な条件の直し方",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://zenn.dev/mtanda/articles/20261201-agento11y-local-app",
+  "title": "Zenn：Grafana Labs の OSS「agento11y」の local app で、Claude Code などコーディングエージェントの利用状況と推定費用を、手元だけに記録して見える化する",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "Claude Code の家計簿をつけて、重い頼み方を1つ直す"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://qiita.com/Subara3/items/e1bdc79c478a9bece874",
+  "title": "Qiita：Claude Code の定期実行で毎日更新するサイトに CodeRabbit の自動レビューを入れた14日間。PR化の手順、公開前の秘密情報の掃除、23件の指摘の中身",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://latent.space/p/canva/",
+  "title": "Latent Space：Canva の AI 研究責任者に聞く。レイアウトを計画してから描く画像モデル Craft、デザインを直す Brush、評価の回し方、一般提供になった MCP",
+  "publisher": "Latent Space",
+  "corner": "creative",
+  "experiment": null
  }
 ]
