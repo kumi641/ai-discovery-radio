@@ -670,5 +670,53 @@
   "publisher": "Latent Space",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+  "title": "Claude Code v2.1.333：ローカルの /code-review が既定ブランチのルートにある REVIEW.md に従うように。ワークフローの一部のエージェントだけを止める機能も",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": "REVIEW.md で、手元のAIレビューに自分の決まりごとを教える"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+  "title": "Ai2、オープンな調べもの用エージェント DR Tulu 2 を公開。本物のウェブの代わりに、資料から作った練習用の検索環境（DR-Anything）で強化学習",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+  "title": "IBM Research：エージェント CUGA を、モデルを変えず設定だけで改善。道具の候補しぼり込み・1回1道具の実行・最終回答の整形で、ベンチマーク VAKRA の成績が大きく向上",
+  "publisher": "Hugging Face",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://zenn.dev/genda_jp/articles/070f2a56262518",
+  "title": "Zenn：Claude で立てた計画を Codex に渡すとき、会話を貼らずに引き継ぎ文書を書かせる。確認済み事項・懸念事項・提案を見出しで分け、確認した範囲と日付を書く",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://qiita.com/katsuya_tanaka/items/121e090e4125ce50e286",
+  "title": "Qiita：Claude Code のスキル一覧が上限を超えて description が削られると、名前から用途が分からないスキルは自然な依頼で呼ばれなくなった。日本語の説明は上限を最大約2倍使う（筆者の実測）",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.548",
+  "title": "Remotion v4.0.548：Studio のエフェクト選択にカスタムエフェクト用のエージェント向けプロンプトを追加、スキルに Whisper CLI で手元のファイルを文字起こしする方法を追加",
+  "publisher": "Remotion",
+  "corner": "creative",
+  "experiment": null
  }
 ]
