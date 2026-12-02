@@ -718,5 +718,53 @@
   "publisher": "Remotion",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+  "title": "Claude Code v2.1.334：/config で自動要約の大きさを確認・変更、1Mモデルの要約目安を約400Kに（順次）、フォルダ別 REVIEW.md に対応",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+  "title": "GitHub、AI credit の使用量 REST API でモデルごとのトークン数（入力・出力・画像・キャッシュ読み書き）を返すように",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://huggingface.co/blog/allenai/molmoweb2",
+  "title": "Ai2、ブラウザを画面を見ながら操作するオープンなエージェント MolmoWeb 2 を公開（4B〜27B、実際のサイトでの強化学習、重み・データ・学習コードを公開）",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://zenn.dev/usagit/articles/fb43046996fbf0",
+  "title": "Zenn：claude -p を子プロセスとして自動で回すときの落とし穴4つ（許可していない道具が動く、止めたのに終了コード0、親のトークンが読める、Linuxのサンドボックスとの組み合わせ）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "許可していないのに動くものを確かめる"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://qiita.com/yoshikoma/items/72f90303973ab478ebc2",
+  "title": "Qiita：Claude Code の使用量は99%超が入力。/clear・画像はサブエージェントへ・自動要約を200Kに固定で、1回の送信量の中央値が29.6万→11.6万に",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+  "title": "ComfyUI v0.47.0：Partner Nodes に Ideogram 4.6、ElevenLabs SFX v3、Tripo Smart UV などを追加、生成途中の文章の表示にも対応",
+  "publisher": "ComfyUI",
+  "corner": "creative",
+  "experiment": null
  }
 ]

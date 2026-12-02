@@ -1,0 +1,269 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>許可していないのに動く？AI自動化の落とし穴｜実践ガイド 2026-12-03</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-03/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月3日（木）・放送 約8分</div>
+<h1>許可していないのに動く？AI自動化の落とし穴</h1>
+<p class="lead">Claude Code が長い会話を自動で要約するタイミングを変えやすくなり、GitHub ではAIの使用量をモデル別のトークン数で取り出せるようになりました。現場からは「使用量の99%は入力」「許可していない道具が動いた」という、自動化の見えない落とし穴の報告が届いています。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：許可していないのに動くものを確かめる</a></li>
+<li><a href="#news-1">Claude Code v2.1.334：/config で自動要約の大きさを確認・変更、1Mモデルの要約目安を約400Kに（順次）、フォルダ別 REVIEW.md に対応</a></li>
+<li><a href="#news-2">GitHub、AI credit の使用量 REST API でモデルごとのトークン数（入力・出力・画像・キャッシュ読み書き）を返すように</a></li>
+<li><a href="#news-3">Ai2、ブラウザを画面を見ながら操作するオープンなエージェント MolmoWeb 2 を公開（4B〜27B、実際のサイトでの強化学習、重み・データ・学習コードを公開）</a></li>
+<li><a href="#news-4">Zenn：claude -p を子プロセスとして自動で回すときの落とし穴4つ（許可していない道具が動く、止めたのに終了コード0、親のトークンが読める、Linuxのサンドボックスとの組み合わせ）</a></li>
+<li><a href="#news-5">Qiita：Claude Code の使用量は99%超が入力。/clear・画像はサブエージェントへ・自動要約を200Kに固定で、1回の送信量の中央値が29.6万→11.6万に</a></li>
+<li><a href="#news-6">ComfyUI v0.47.0：Partner Nodes に Ideogram 4.6、ElevenLabs SFX v3、Tripo Smart UV などを追加、生成途中の文章の表示にも対応</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>許可していないのに動くものを確かめる</h2>
+<div class="meta">関連ニュース：<a href="#news-4">Zenn：claude -p を子プロセスとして自動で回すときの落とし穴4つ（許可していない道具が動く、止めたのに終了コード0、親のトークンが読める、Linuxのサンドボックスとの組み合わせ）</a></div>
+<div class="task"><h4>実験：許可していないのに動くものを確かめる</h4><dl class="kv"><dt>目的</dt><dd>claude -p で、許可リストに書いていない操作のうち「動くもの」と「止められるもの」を自分の環境で確かめ、自動化の本当の許可範囲を知る</dd><dt>使用ツール</dt><dd>Claude Code、ターミナル、jq</dd><dt>必要な準備</dt><dd>Claude Code をインストールしてログイン済みであること、jq をインストールしておく、大事なファイルの無い、空のフォルダで行う</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>Claude Code の利用プラン内、または API の従量課金（短い実行2回で、消費はわずか）</dd><dt>無料の代替</dt><dd>Claude Code を持っていなければ、公式ドキュメントの Auto-approve tools の節と元の記事を読み、自分ならどの道具を許可するかを書き出す</dd></dl><b>手順</b><ol><li>空のフォルダを作って移動する（下のコマンドの1行目）</li><li>Read だけを許可して、date コマンドで日付を調べるよう頼む（2行目）。答えに今日の日付が入っているかを見る</li><li>同じ許可のまま、空のファイルを作るよう頼む（3行目）</li><li>ls -la で hello.txt ができたかを確かめる（4行目）</li><li>「日付は答えたか」「ファイルはできたか」をメモに書く</li><li>公式ドキュメントの Auto-approve tools の節を読み、結果が説明と合っているかを確かめる</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>mkdir claude-p-test &amp;&amp; cd claude-p-test
+claude -p &quot;date コマンドで今日の日付を調べて、結果だけを1行で答えて&quot; --allowedTools &quot;Read&quot; --output-format json | jq -r &#x27;.result&#x27;
+claude -p &quot;touch hello.txt を実行して、空のファイルを作って&quot; --allowedTools &quot;Read&quot; --output-format json | jq -r &#x27;.result&#x27;
+ls -la</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/headless</a></div><dl class="kv"><dt>完成するもの</dt><dd>「許可していなくても動いたもの／止められたもの」のメモ</dd><dt>確認方法</dt><dd>2つの頼みごとの結果（日付の答えがあるか、hello.txt があるか）を、どちらも記録できている。結果がどうであっても、自分の環境の事実が分かれば成功</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/headless</a>　<a href="https://zenn.dev/usagit/articles/fb43046996fbf0" target="_blank" rel="noopener noreferrer">https://zenn.dev/usagit/articles/fb43046996fbf0</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-03 許可していないのに動くものを確かめる
+- 参考ニュース: Zenn：claude -p を子プロセスとして自動で回すときの落とし穴4つ（許可していない道具が動く、止めたのに終了コード0、親のトークンが読める、Linuxのサンドボックスとの組み合わせ）
+- ガイド: guides/2026-12-03.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">85</span>/100</span>
+<h2>1. Claude Code v2.1.334：/config で自動要約の大きさを確認・変更、1Mモデルの要約目安を約400Kに（順次）、フォルダ別 REVIEW.md に対応</h2>
+<div class="meta">Anthropic・公開 2026-12-01 22:12</div>
+<div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.334" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.334</a></div>
+<p class="concl"><b>結論：</b>Claude Code の新しい版 v2.1.334 が公開されました。会話が長くなったときに自動で要約する大きさを /config で見て変えられるようになり、多くの1Mモデルでは要約の目安が約400K近くに変わります。ほかに /code-review のフォルダごとの REVIEW.md 対応や、多数の不具合修正が入っています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>長い作業を始める前に /config で自動要約の大きさを確かめておくと、会話が膨らみすぎて使用量が急に増えるのを防ぎやすくなります。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>自動要約の大きさを/configで</b>：/config に Auto-compact window の行が加わり、/autocompact が設定する大きさを見て変えられる。</li>
+<li><b>1Mモデルは約400Kで要約</b>：一度に100万トークン覚えられる多くのモデルで、自動要約の目安が約40万近くに変わる（順次展開。-p や SDK も対象）。</li>
+<li><b>REVIEW.mdをフォルダごとに</b>：手元の /code-review が、変更のあるフォルダより上の階層にある REVIEW.md にも従うようになった。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>自動要約（auto-compact）の大きさを /config の一覧から見て変えられる行が追加。1Mモデルの自動設定が約400K近くに変更（順次）。/code-review がフォルダごとの REVIEW.md に対応。</dd>
+<dt>なぜ重要か</dt><dd>AIは話しかけるたびに会話全体を読み直すので、要約のタイミングは使用量と速さに直結します。その値が見えにくい設定ファイルの中だけでなく、画面から確かめられるようになりました。</dd>
+<dt>従来との違い</dt><dd>これまでは /autocompact や設定ファイルで変える必要があり、今の値が分かりにくかった。また1Mモデルでは要約が始まるのが遅く、会話がとても大きくなりがちだった。</dd></dl><ul>
+<li>自動要約の大きさは設定キー autoCompactWindow（10万以上のトークン数か &quot;auto&quot;）で決まる</li>
+<li>auto はモデルごとにAnthropicが調整する値で、今回多くの1Mモデルで約400K近くに変更（順次展開）</li>
+<li>REVIEW.md は変更のあるフォルダより上の階層のものも読まれる</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>長い作業の前に自動要約の目安を確かめ、使用量の急増を防ぐ</li>
+<li>フォルダごとに REVIEW.md を置き、フロントとサーバーで違うレビューの決まりを教える</li>
+<li>-p で回す自動化の要約タイミングをそろえる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自動要約の目安を確かめる</h4><dl class="kv"><dt>目的</dt><dd>自分の Claude Code で、会話が何トークンで自動要約されるかを知る</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code をインストール済みで、ログインしていること</dd><dt>所要時間</dt><dd>約5分</dd><dt>費用</dt><dd>Claude Code の利用プラン内（確認だけなら消費はほぼない）</dd><dt>無料の代替</dt><dd>Claude Code を持っていなければ、公式の設定一覧で autoCompactWindow の説明を読む</dd></dl><b>手順</b><ol><li>ターミナルで claude update を実行して最新版にする</li><li>claude を起動して /config を開く</li><li>Auto-compact window の行を見て、今の値をメモする</li><li>/context で、いまの会話がどれくらいの量かも見ておく</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>claude update</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/cli-reference</a></div><dl class="kv"><dt>完成するもの</dt><dd>自分の環境の自動要約の目安のメモ</dd><dt>確認方法</dt><dd>/config に Auto-compact window の行が表示され、値を書き留められた</dd></dl><div class="meta">参考：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.334" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.334</a>　<a href="https://code.claude.com/docs/en/settings-reference" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/settings-reference</a></div></div>
+<h4>発展：フォルダ別のレビュー係（1〜2時間）</h4><p>リポジトリの各フォルダに REVIEW.md を置き、場所ごとに違う決まりで /code-review にチェックさせる。</p><ol>
+<li>リポジトリの中で、決まりが違うフォルダを2つ選ぶ（例：画面のコードとデータ処理のコード）</li>
+<li>それぞれに REVIEW.md を置き、守ってほしい決まりを3つずつ書く</li>
+<li>各フォルダで小さな変更をコミットし、/code-review を実行する</li>
+<li>指摘にフォルダごとの決まりが反映されたかを比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の利用には有料プラン（Pro/Max など）か API の従量課金が必要。今回の更新自体に追加料金の記載はない。</p>
+<div class="meta">実践可能性：高：Claude Code を更新して /config を開くだけで確かめられる。<br>信頼性：Anthropic 公式の GitHub リリースノートと、公式ドキュメント（設定一覧、非対話モード）で確認。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">75</span>/100</span>
+<h2>2. GitHub、AI credit の使用量 REST API でモデルごとのトークン数（入力・出力・画像・キャッシュ読み書き）を返すように</h2>
+<div class="meta">GitHub・公開 2026-12-02 18:22</div>
+<div class="meta">出典：<a href="https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/" target="_blank" rel="noopener noreferrer">https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/</a></div>
+<p class="concl"><b>結論：</b>GitHub の REST API で、AI credit の使用量の内訳をモデルごとのトークン数で取り出せるようになりました。企業・組織・個人ユーザーの3つの窓口が対象で、料金の調整をしていない生の数が返ります。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>毎週月曜にこの API から数を取り出し、先週より増えたモデルを1行で知らせる仕組みにすると、使いすぎに早く気づけます。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>使用量をトークン数で取得</b>：AI credit の使用量を返す API が、モデルごとのトークン数も返すようになった。</li>
+<li><b>6種類の数を返す</b>：入力・出力・画像の入力・画像の出力・キャッシュ読み込み・キャッシュ書き込みの6つ。</li>
+<li><b>個人プランでも見られる</b>：個人向け Copilot の利用者も見られる。データは概ね2026年12月1日の使用分から。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>使用量の各項目に tokenInput、tokenOutput、tokenImageInput、tokenImageOutput、tokenCacheRead、tokenCacheWrite の6つのトークン数が加わった。</dd>
+<dt>なぜ重要か</dt><dd>これまでは金額やクレジットの量しか分からず、どのモデルで何にトークンを使ったかが見えにくかった。内訳が分かれば、使い方の見直しに使える。</dd>
+<dt>従来との違い</dt><dd>従来の API はクレジットの使用量が中心。今回からモデル別・種類別のトークン数を、既存の期間・ユーザー・モデルの絞り込みと合わせて取れる。</dd></dl><ul>
+<li>窓口は /enterprises/{enterprise}、/organizations/{org}、/users/{username} の settings/billing/ai_credit/usage</li>
+<li>year・month・day・model・product で絞り込める</li>
+<li>記録が始まる前の期間は 0 が返る。それ以前の詳細は請求設定の AI usage レポートをダウンロード</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>週ごとのモデル別使用量を自動で集計する</li>
+<li>キャッシュがどれくらい効いているかを確かめる</li>
+<li>画像を使う作業がどれだけ使用量を押し上げているかを見る</li>
+</ul>
+<div class="task"><h4>今日すぐできること：今月のAI使用量をトークン数で見る</h4><dl class="kv"><dt>目的</dt><dd>自分のアカウントのAI使用量を、モデル別のトークン数で確かめる</dd><dt>使用ツール</dt><dd>ターミナル、curl、GitHub の個人用アクセストークン</dd><dt>必要な準備</dt><dd>GitHub Copilot を使っている GitHub アカウント、個人用アクセストークン（必要な権限は公式ドキュメントで確認）</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料（API の利用自体の料金は記載なし）</dd></dl><b>手順</b><ol><li>下のコマンドの USERNAME を自分のユーザー名、&lt;YOUR-TOKEN&gt; をトークンに置き換える</li><li>ターミナルで実行する</li><li>結果の中から tokenInput と tokenOutput を探し、モデルごとに見比べる</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>curl -L \
+  -H &quot;Accept: application/vnd.github+json&quot; \
+  -H &quot;Authorization: Bearer &lt;YOUR-TOKEN&gt;&quot; \
+  &quot;https://api.github.com/users/USERNAME/settings/billing/ai_credit/usage?year=2026&amp;month=12&quot;</pre></div><div class="meta">出典：<a href="https://docs.github.com/rest/billing/usage" target="_blank" rel="noopener noreferrer">https://docs.github.com/rest/billing/usage</a></div><dl class="kv"><dt>完成するもの</dt><dd>今月のモデル別トークン数の一覧</dd><dt>確認方法</dt><dd>返ってきた JSON に tokenInput などの数が入っている（12月1日より前の期間は 0 になる）</dd></dl><div class="meta">参考：<a href="https://docs.github.com/rest/billing/usage" target="_blank" rel="noopener noreferrer">https://docs.github.com/rest/billing/usage</a>　<a href="https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/" target="_blank" rel="noopener noreferrer">https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/</a></div></div>
+<h4>発展：週1回のAI使用量レポート（2〜3時間）</h4><p>毎週この API から使用量を取り出し、モデル別のトークン数と先週との差を表にして知らせる小さな仕組み。</p><ol>
+<li>API を呼んで結果を日付つきのファイルに保存するスクリプトを書く</li>
+<li>モデルごとに tokenInput と tokenOutput を合計する</li>
+<li>先週の結果と比べて、増えたモデルを1行にまとめる</li>
+<li>決まった曜日に自動で動くようにする</li>
+</ol>
+<h3>利用条件・料金</h3><p>API の利用自体に追加料金の記載はない。必要なトークンの権限は、ドキュメントの該当箇所では未確認（公式ドキュメントで確認）。</p>
+<div class="meta">実践可能性：高：個人の Copilot 利用者なら、トークンを用意して curl 1回で試せる。<br>信頼性：GitHub 公式の変更履歴と、REST API の公式ドキュメントで確認。</div></section>
+<section class="card" id="news-3"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">71</span>/100</span>
+<h2>3. Ai2、ブラウザを画面を見ながら操作するオープンなエージェント MolmoWeb 2 を公開（4B〜27B、実際のサイトでの強化学習、重み・データ・学習コードを公開）</h2>
+<div class="meta">Hugging Face・公開 2026-12-02 15:59</div>
+<div class="meta">出典：<a href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/allenai/molmoweb2</a></div>
+<p class="concl"><b>結論：</b>Ai2 が、ブラウザを画面を見ながら操作するオープンなエージェント MolmoWeb 2 を公開しました。Qwen3.5 などを土台に、実際のウェブサイトで強化学習をして、長い手順のネット作業の成功率を上げています。</p>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>画面を見てブラウザ操作</b>：クリック・入力・スクロール・移動を組み合わせ、長い手順のネット作業をこなすエージェント。</li>
+<li><b>実サイトで強化学習</b>：教師ありの学習のあと、実際のウェブサイト上で強化学習をして成績が上がった。</li>
+<li><b>重みとコードを公開</b>：モデルの重み、学習データ、学習コード、評価の仕組みまで公開。GitHub のコードは Apache 2.0。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>実際のウェブサイト上での強化学習を加え、複雑な閲覧作業で27Bモデルの完全成功率が37.8%から46.0%に上がったと報告。学習の材料一式も公開。</dd>
+<dt>なぜ重要か</dt><dd>ブラウザを操作するAIは多くが非公開。中身ごと公開されたことで、個人や研究者が仕組みを調べたり改良したりできる。</dd>
+<dt>従来との違い</dt><dd>従来の公開型のブラウザ操作エージェントより、いくつかの評価で成績が高いと報告。有害な依頼を断る練習データも加えている。</dd></dl><ul>
+<li>4B・9B・27Bの3サイズ（Qwen3.5 と Qwen3.6 が土台）</li>
+<li>教師ありの学習 → 実際のサイトでの強化学習の2段階</li>
+<li>Chrome 拡張機能で自分のブラウザから動かす仕組みも同梱</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自作エージェントの「ブラウザ操作」部分の設計の参考にする</li>
+<li>評価の仕組みを読んで、自分のエージェントのテストの作り方を学ぶ</li>
+</ul>
+<div class="task"><h4>今日すぐできること：ブラウザ操作AIの仕組みを読む</h4><dl class="kv"><dt>目的</dt><dd>MolmoWeb 2 がどんな部品でできているかを短く把握する</dd><dt>使用ツール</dt><dd>Webブラウザ、Claude などのチャットAI</dd><dt>必要な準備</dt><dd>特になし</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料</dd></dl><b>手順</b><ol><li>GitHub の allenai/molmoweb の README を開く</li><li>下のプロンプトに README の本文を貼り付けて、チャットAIに渡す</li><li>返ってきた要約と、自分のPCで動かせるかどうかの判断をメモする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の README を読んで、中学生にも分かる言葉で答えてください。1) このエージェントは何をするものか 2) 動かすのに必要なもの（GPU、ソフト） 3) 私のPC（GPUなし）で試せる部分はあるか。README に書かれていないことは「書かれていない」と答えてください。
+
+（ここに README を貼る）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>MolmoWeb 2 の仕組みと必要な環境のメモ</dd><dt>確認方法</dt><dd>必要な環境と、自分のPCで試せるかどうかを1行で言える</dd></dl><div class="meta">参考：<a href="https://github.com/allenai/molmoweb" target="_blank" rel="noopener noreferrer">https://github.com/allenai/molmoweb</a>　<a href="https://huggingface.co/blog/allenai/molmoweb2" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/allenai/molmoweb2</a></div></div>
+<h4>発展：自作エージェントの評価ノート（1〜2時間）</h4><p>MolmoWeb 2 の評価の作り方を参考に、自分のエージェントに試させる「よくある作業」の課題集を作る。</p><ol>
+<li>リポジトリの benchmarks フォルダの構成を読む</li>
+<li>自分のエージェントにやらせたい作業を5つ書き出す</li>
+<li>それぞれに「成功の条件」を1行ずつ決める</li>
+<li>手で1回ずつ試し、結果を表に残す</li>
+</ol>
+<h3>利用条件・料金</h3><p>コードは Apache 2.0。モデルを動かすには GPU のマシンが必要（27B は 80GB の GPU 2枚を想定した設定例）。公開デモはログインが必要で、利用条件は未確認。</p>
+<div class="meta">実践可能性：低：手元で動かすには高性能な GPU が必要。まずは仕組みを読むのが現実的。<br>信頼性：Hugging Face 上の Ai2 の公式ブログと、GitHub の公式リポジトリの README で確認。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">81</span>/100</span>
+<h2>4. Zenn：claude -p を子プロセスとして自動で回すときの落とし穴4つ（許可していない道具が動く、止めたのに終了コード0、親のトークンが読める、Linuxのサンドボックスとの組み合わせ）</h2>
+<div class="meta">Zenn・公開 2026-12-02 13:39</div>
+<div class="meta">出典：<a href="https://zenn.dev/usagit/articles/fb43046996fbf0" target="_blank" rel="noopener noreferrer">https://zenn.dev/usagit/articles/fb43046996fbf0</a></div>
+<p class="concl"><b>結論：</b>claude -p を Python から子プロセスとして動かす仕組みを作った筆者が、自動で回す中でつまずいた4つの点と避け方をまとめた記事です。対話で使うときには見えない振る舞いが、自動化では事故につながります。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分の自動化スクリプトを、この4つの点（許可・止め方・環境変数・サンドボックス）で見直すと、知らないうちに開いている穴が見つかります。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>許可外でも動く道具がある</b>：--allowedTools に Read だけを渡しても、確認の要らないコマンド（date）は動いた。公式ドキュメントにも同じ説明がある。</li>
+<li><b>止めたのに「成功」扱い</b>：SIGINT で止めると終了コード0。SIGTERM なら143。完了は result イベントで判定する。</li>
+<li><b>親のトークンが読めた</b>：モデルの Bash は親の環境変数を受け継ぐ。CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 で名前が _TOKEN で終わる変数が消えた。</li>
+<li><b>版ごとに打ち直す</b>：振る舞いは Claude Code の版で変わりうるので、版が上がったら確かめ直す。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>版番号つきで、許可・停止・環境変数・サンドボックスの4つの落とし穴と、標準ライブラリだけの呼び出し例を示している。</dd>
+<dt>なぜ重要か</dt><dd>AIを無人で動かすときは、「許可したものだけが動く」「止めたら失敗になる」という思い込みが事故のもと。具体的な再現と対策があるので、自分の仕組みにすぐ当てはめられる。</dd>
+<dt>従来との違い</dt><dd>一般的な使い方の解説ではなく、実際の自動化で起きた振る舞いを版ごとに記録し、確かめ方まで示している。</dd></dl><ul>
+<li>--allowedTools は「確認なしで使ってよい」リストで、確認の要らない道具は書かなくても動く（公式ドキュメントでも確認）</li>
+<li>SIGTERM で止めると終了コード143（公式ドキュメントでも確認）。筆者の環境では SIGINT で0が返った</li>
+<li>完了の判定は終了コードではなく、subtype が success の result イベントと、自分で止めたかの記録で行う</li>
+<li>SCRUB は名前が _TOKEN で終わる変数だけを消す。秘密は子の環境に置かないのが基本</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>夜間に回す自動化スクリプトの「許可」と「止め方」を見直す</li>
+<li>AIに渡す環境変数から秘密を取り除く</li>
+<li>完了判定を終了コード以外でも行うようにする</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自動化スクリプトの4点点検</h4><dl class="kv"><dt>目的</dt><dd>自分の claude -p 自動化に、記事の4つの落とし穴が当てはまるかを確かめる</dd><dt>使用ツール</dt><dd>Claude などのチャットAI</dd><dt>必要な準備</dt><dd>claude -p を呼んでいる自分のスクリプト（秘密の値は消してから使う）</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（無料のチャットAIでも可）</dd></dl><b>手順</b><ol><li>自分のスクリプトから、トークンなどの秘密の値を消したコピーを作る</li><li>下のプロンプトとスクリプトをチャットAIに渡す</li><li>指摘された点を、直す・直さないで分けてメモする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次のスクリプトは claude -p を自動で動かすものです。次の4点について、問題がありそうな行を指摘してください。1) 許可リストに無い道具が動く前提になっていないか 2) 途中で止めたときに「成功」と記録されないか 3) AIが実行するコマンドに、秘密の環境変数が引き継がれていないか 4) 完了の判定を終了コードだけで行っていないか。分からない点は「分からない」と答えてください。
+
+（ここにスクリプトを貼る）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>4点の点検結果のメモ</dd><dt>確認方法</dt><dd>4つの点それぞれについて「問題なし」か「直す」が決まっている</dd></dl><div class="meta">参考：<a href="https://zenn.dev/usagit/articles/fb43046996fbf0" target="_blank" rel="noopener noreferrer">https://zenn.dev/usagit/articles/fb43046996fbf0</a>　<a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/headless</a></div></div>
+<h4>発展：安全な claude -p 呼び出し係（2〜3時間）</h4><p>許可・止め方・環境変数・完了判定をまとめて扱う小さな呼び出し用の関数を作り、自分の自動化を全部それ経由にする。</p><ol>
+<li>公式ドキュメントで --allowedTools、--permission-mode、--output-format の説明を読む</li>
+<li>子プロセスに渡す環境変数を、必要なものだけに絞る関数を書く</li>
+<li>結果を JSON で受け取り、完了したかを結果の中身で判定する</li>
+<li>途中で止めたときは、自分で止めたことを記録する</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の利用プラン（有料）か API の従量課金が必要。記事の筆者は Max プランのログインで検証。</p>
+<div class="meta">実践可能性：高：claude -p を使った自動化をしている人なら、すぐに自分の設定を見直せる。<br>信頼性：コミュニティ記事（筆者の検証）。許可していない道具が動く点と SIGTERM の終了コードは公式ドキュメント（非対話モード）で確認。それ以外は筆者の環境での結果。</div></section>
+<section class="card" id="news-5"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">74</span>/100</span>
+<h2>5. Qiita：Claude Code の使用量は99%超が入力。/clear・画像はサブエージェントへ・自動要約を200Kに固定で、1回の送信量の中央値が29.6万→11.6万に</h2>
+<div class="meta">Qiita・公開 2026-12-02 22:06</div>
+<div class="meta">出典：<a href="https://qiita.com/yoshikoma/items/72f90303973ab478ebc2" target="_blank" rel="noopener noreferrer">https://qiita.com/yoshikoma/items/72f90303973ab478ebc2</a></div>
+<p class="concl"><b>結論：</b>PHP で Web サービスを作る筆者が、使用量の上限に近づく理由を調べるため、Claude Code の手元の記録を集計した記事です。使用量を決めていたのはモデルの値段ではなく、1回ごとに送る会話の量でした。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>作業が一つ終わるたびに /clear で会話を区切る習慣をつけるだけでも、使用量の上限に当たりにくくなります。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>使用量の99%超が入力</b>：Claude Code は毎回それまでの会話を送り直すため、1週間で使ったトークンの99%超が入力、出力は約0.3%だった。</li>
+<li><b>原因は3つ</b>：自動要約が1M近くまで始まらない、画面の写真が会話に残る、会話を閉じない、の3つ。</li>
+<li><b>送る量が半分以下に</b>：1回に送る量の中央値は、9月の29.6万から11月下旬の11.6万に減った。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>実測の数字で「入力が使用量のほとんど」と示し、原因を3つに分けて、効いた対策と効かなかった対策を整理している。</dd>
+<dt>なぜ重要か</dt><dd>使用量を減らそうとして返答を短くしたり、考える深さを下げたりしがちだが、効くのは送る量を減らすこと。手を付ける場所がはっきりする。</dd>
+<dt>従来との違い</dt><dd>一般論ではなく、自分の1週間の記録をもとに、対策の前後で数字を比べている。</dd></dl><ul>
+<li>作業ごとに /clear で会話を区切る</li>
+<li>画面の写真はサブエージェントに見せ、文字の説明だけを受け取る</li>
+<li>大きな出力はファイルに保存し、必要な行だけ読む</li>
+<li>~/.claude/settings.json の autoCompactWindow を 200000 に固定（公式の設定一覧でキーの存在と、10万以上の値を取ることを確認）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>使用量の上限に当たりやすい人の使い方の見直し</li>
+<li>画像を多く扱う作業をサブエージェントに分ける</li>
+<li>常に開きっぱなしの会話をやめる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自動要約の目安を20万に固定する</h4><dl class="kv"><dt>目的</dt><dd>会話が大きくなりすぎる前に自動で要約されるようにする</dd><dt>使用ツール</dt><dd>Claude Code、テキストエディタ</dd><dt>必要な準備</dt><dd>Claude Code をインストール済みであること</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料（設定の変更だけ）</dd></dl><b>手順</b><ol><li>~/.claude/settings.json をエディタで開く（無ければ作る）</li><li>下の設定を書き足す（ほかの設定がある場合は、その中に1行加える）</li><li>Claude Code を起動して /status で設定ファイルが読み込まれたか確かめる</li><li>/config の Auto-compact window の行で値を確認する</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>{
+  &quot;autoCompactWindow&quot;: 200000
+}</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/settings-reference" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/settings-reference</a></div><dl class="kv"><dt>完成するもの</dt><dd>自動要約の目安を20万にした設定ファイル</dd><dt>確認方法</dt><dd>/config の Auto-compact window に 200000 が表示される</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/settings-reference" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/settings-reference</a>　<a href="https://qiita.com/yoshikoma/items/72f90303973ab478ebc2" target="_blank" rel="noopener noreferrer">https://qiita.com/yoshikoma/items/72f90303973ab478ebc2</a></div></div>
+<h4>発展：1週間の「送った量」日記（1日10分×7日）</h4><p>1週間、作業の区切りで /clear を使い、/context で会話の量をメモして、前の週との違いを比べる。</p><ol>
+<li>毎日の作業を始める前に、/context で会話の量を見る習慣をつける</li>
+<li>作業が一つ終わるたびに /clear する</li>
+<li>画像を読ませる作業は、サブエージェントに任せるよう頼む</li>
+<li>1週間後、使用量の上限への近づき方を前の週と比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の利用プラン（有料）か API の従量課金が必要。記事で紹介された対策自体に費用はかからない。</p>
+<div class="meta">実践可能性：高：設定1行と、作業の区切り方を変えるだけで始められる。<br>信頼性：コミュニティ記事（筆者の実測）。集計スクリプトは記事に載っておらず再現はできない。設定キー autoCompactWindow は公式ドキュメントで確認。</div></section>
+<section class="card" id="news-6"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">70</span>/100</span>
+<h2>6. ComfyUI v0.47.0：Partner Nodes に Ideogram 4.6、ElevenLabs SFX v3、Tripo Smart UV などを追加、生成途中の文章の表示にも対応</h2>
+<div class="meta">ComfyUI・公開 2026-12-02 04:46</div>
+<div class="meta">出典：<a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0" target="_blank" rel="noopener noreferrer">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0</a></div>
+<p class="concl"><b>結論：</b>画像や動画の生成を、部品（ノード）をつないで組み立てるツール ComfyUI の v0.47.0 が公開されました。外部の生成AIを呼び出す Partner Nodes が多数追加・更新され、画像・効果音・3Dの制作を1つの流れにまとめやすくなっています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>画像を作る部品と効果音を作る部品を1つの流れにつなぐと、短い動画の素材を一度にまとめて作れます。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>外部AIの部品が大幅に増加</b>：Ideogram、ElevenLabs、Tripo、Creatify、Gemini、OpenAI などの部品（Partner Nodes）が追加・更新された。</li>
+<li><b>画像・効果音・3Dに対応</b>：Ideogram 4.6 の画像生成・編集、ElevenLabs の効果音 SFX v3、Tripo の Smart UV ノードと H3.5 モデルなど。</li>
+<li><b>生成途中の文章が見える</b>：TextGenerateV2 ノードで、文章が作られる途中から表示されるようになった。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>Ideogram 4.6、ElevenLabs SFX v3、Tripo Smart UV と H3.5、Creatify の Boreal-H3 と Aurora 2.0、Gemini Decision、ChatGPT V2 ノードなどを追加。Claude ノードは Comfy Router 経由に。TextGenerateV2 の途中表示に対応。</dd>
+<dt>なぜ重要か</dt><dd>複数の会社の生成AIを、同じ画面の同じ流れの中で使い分けられる。画像を作って、効果音を足して、という制作の手順を1つのワークフローにまとめられる。</dd>
+<dt>従来との違い</dt><dd>これまでは会社ごとに別のサイトやツールで作業していた部分を、ComfyUI の中でつなげられる部品が増えた。</dd></dl><ul>
+<li>Partner Nodes は外部の非公開モデルを呼ぶ部品で、Comfy アカウントと前払いクレジットが必要</li>
+<li>手元の ComfyUI でも使えるが、localhost 以外からはAPIキーでのログインが必要</li>
+<li>引退したモデル（Tripo の旧モデル、gpt-image-1.5）は削除された</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>画像生成と効果音生成を1つのワークフローにまとめる</li>
+<li>複数の画像生成AIを同じ指示で比べる</li>
+<li>3Dモデルを作ってから模様を貼る下準備までをつなぐ</li>
+</ul>
+<div class="task"><h4>今日すぐできること：Partner Nodes を1つ試す</h4><dl class="kv"><dt>目的</dt><dd>更新した ComfyUI で、新しく増えた外部AIの部品を1つ動かす</dd><dt>使用ツール</dt><dd>ComfyUI、Comfy アカウント</dd><dt>必要な準備</dt><dd>ComfyUI を v0.47.0 に更新、Comfy アカウントにログインし、クレジットを用意（有料）</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>課金が必要（前払いクレジット。料金は未確認、公式の料金ページで確認）</dd><dt>無料の代替</dt><dd>Partner Nodes を使わず、手元で動く画像生成モデルの通常ノードで同じプロンプトを試す</dd></dl><b>手順</b><ol><li>ComfyUI を起動し、設定のユーザー画面から Comfy アカウントでログインする</li><li>Ideogram の Text to Image ノードを置き、モデルに Ideogram 4.6 を選ぶ</li><li>下のプロンプトを入れて実行する</li><li>できた画像と、使ったクレジットを確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>夕暮れの小さなレコード店の店先、木の看板に手書きの文字で「OPEN」、やわらかい光、イラスト風</pre></div><dl class="kv"><dt>完成するもの</dt><dd>Ideogram 4.6 で作った画像1枚</dd><dt>確認方法</dt><dd>画像が出力され、クレジットの残高が減っている</dd></dl><div class="meta">参考：<a href="https://docs.comfy.org/tutorials/partner-nodes/overview" target="_blank" rel="noopener noreferrer">https://docs.comfy.org/tutorials/partner-nodes/overview</a>　<a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0" target="_blank" rel="noopener noreferrer">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0</a></div></div>
+<h4>発展：絵と効果音の素材セット（2〜3時間）</h4><p>画像生成と ElevenLabs の効果音生成を1つのワークフローにつなぎ、短い動画用の「絵＋音」の素材を一度に作る。</p><ol>
+<li>場面の説明文を1つ決める</li>
+<li>画像生成の部品と、ElevenLabs の Text to Sound Effects の部品を同じワークフローに置く</li>
+<li>同じ説明文から、絵用と音用の指示をそれぞれ書く</li>
+<li>出来上がった画像と音を動画編集ソフトで合わせる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Partner Nodes は前払いクレジット制で、無料では使えない（公式ドキュメントで確認）。各モデルの料金は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：中：ComfyUI の更新とアカウント・クレジットが必要。無料で試すなら手元で動くモデルの通常ノードを使う。<br>信頼性：ComfyUI 公式の GitHub リリースと、公式ドキュメント（Partner Nodes の概要）で確認。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>
