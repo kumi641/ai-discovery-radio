@@ -1,0 +1,272 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIに外の道具と新しい決まりを後からつなぐ日｜実践ガイド 2026-12-04</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-04/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月4日（金）・放送 約7分</div>
+<h1>AIに外の道具と新しい決まりを後からつなぐ日</h1>
+<p class="lead">GitHub Copilot と Claude Code が外部サービスとつながる入口を広げ、Gemini API は会話の途中でルールや道具を変えられるようになりました。実践面では、守らせたい決まりを「止める」と「知らせる」に分ける運用が紹介されました。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：CLAUDE.md の決まりを「止める・知らせる・お願い」に仕分ける</a></li>
+<li><a href="#news-1">GitHub Copilot、GitHubが確認したMCPサーバー「コネクター」に Azure DevOps・Trello・Todoist など17サービスを追加（公開プレビュー）</a></li>
+<li><a href="#news-2">Claude Code v2.1.335：MCPサーバーを claude.ai のコネクターに登録する claude mcp add --web、中断時の Interrupt フック、harness-audit を追加</a></li>
+<li><a href="#news-3">Google、Gemini API の Interactions API で、会話の途中にシステム指示と使える関数を変える system_input をプレビュー公開（プロンプトキャッシュを保ったまま）</a></li>
+<li><a href="#news-4">Ai2、画像と動画を理解するオープンなモデル Molmo 3（4B・8B）を公開。奥行きや距離の推定、点・輪郭・3Dの箱での指し示しに対応し、学習データとコードも公開</a></li>
+<li><a href="#news-5">Qiita：CLAUDE.md に書いても守られなかった変更禁止のルールを、Claude Code の hooks で止めた Unity 開発の記録。止めるのは取り返しのつかない操作だけ、残りは知らせるだけ</a></li>
+<li><a href="#news-6">Black Forest Labs、画像の生成と編集を約3秒で行う FLUX 3.1 Image を公開。範囲を塗って直す編集、複数の見本でそろえる描写、文字の編集、最大16MPに対応</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>CLAUDE.md の決まりを「止める・知らせる・お願い」に仕分ける</h2>
+<div class="meta">関連ニュース：<a href="#news-5">Qiita：CLAUDE.md に書いても守られなかった変更禁止のルールを、Claude Code の hooks で止めた Unity 開発の記録。止めるのは取り返しのつかない操作だけ、残りは知らせるだけ</a></div>
+<div class="task"><h4>実験：CLAUDE.md の決まりを「止める・知らせる・お願い」に仕分ける</h4><dl class="kv"><dt>目的</dt><dd>自分のプロジェクトの決まりのうち、仕組みで止めるべきものと、今は止まっていないものを見つける</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code が使える状態（Pro 以上などのアカウント）、CLAUDE.md がある自分のプロジェクト（git 管理されているもの）、作業前に git status で変更がないことを確認しておく</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>Claude Code が使えるプランの範囲内</dd><dt>無料の代替</dt><dd>Claude Code がない場合は、CLAUDE.md の本文をチャットのAIに貼り、同じプロンプトで仕分けだけ行う（設定の確認は自分で行う）。</dd></dl><b>手順</b><ol><li>自分のプロジェクトのフォルダで claude を起動する</li><li>下のプロンプトを貼りつけて送る</li><li>出てきた表で、「止める」に分けられた決まりと、その理由を読む</li><li>「今の設定で止まるか」が「いいえ」や「不明」のものに印をつける</li><li>最後に挙がった上位3つをメモに残し、git status でファイルが変わっていないことを確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>このプロジェクトの CLAUDE.md（あれば AGENTS.md や .claude/ 以下のルールも）を読んで、書かれている「してほしいこと・してほしくないこと」を1つずつ表にしてください。ファイルは一切変更しないでください。
+表の列は「決まり」「分類」「理由」「今の設定で止まるか」です。
+分類は次の3つから選んでください。
+・止める：破られると取り返しがつかない、または外に影響が出る（例：共有ブランチへの push、公開、秘密のファイルの読み取り、変更禁止ファイルの書き換え）
+・知らせる：破られても後で直せるが、気づかせたい（例：命名の決まり、書き方の決まり）
+・お願い：好みや進め方で、仕組みにしなくてよい
+「今の設定で止まるか」は、.claude/settings.json などの permissions や hooks を実際に確認し、根拠になる設定の場所を書いてください。確認できなければ「不明」と書いてください。
+最後に、「止める」なのに今は止まらない決まりを、優先度の高い順に3つまで挙げてください。</pre></div><div class="meta">出典：<a href="https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27" target="_blank" rel="noopener noreferrer">https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27</a></div><dl class="kv"><dt>完成するもの</dt><dd>決まりの仕分け表と、次に仕組みにすべき決まりの上位3つ</dd><dt>確認方法</dt><dd>CLAUDE.md の決まりがすべて表に入り、それぞれに分類と理由があり、git status でファイルが1つも変わっていなければ成功。</dd></dl><div class="meta">参考：<a href="https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27" target="_blank" rel="noopener noreferrer">https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27</a>　<a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/hooks</a>　<a href="https://zenn.dev/ryuji_kokawa/articles/53da2f4ac8f8f9" target="_blank" rel="noopener noreferrer">https://zenn.dev/ryuji_kokawa/articles/53da2f4ac8f8f9</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-04 CLAUDE.md の決まりを「止める・知らせる・お願い」に仕分ける
+- 参考ニュース: Qiita：CLAUDE.md に書いても守られなかった変更禁止のルールを、Claude Code の hooks で止めた Unity 開発の記録。止めるのは取り返しのつかない操作だけ、残りは知らせるだけ
+- ガイド: guides/2026-12-04.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">87</span>/100</span>
+<h2>1. GitHub Copilot、GitHubが確認したMCPサーバー「コネクター」に Azure DevOps・Trello・Todoist など17サービスを追加（公開プレビュー）</h2>
+<div class="meta">GitHub・公開 2026-12-03 20:05</div>
+<div class="meta">出典：<a href="https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/" target="_blank" rel="noopener noreferrer">https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/</a></div>
+<p class="concl"><b>結論：</b>GitHub Copilot に、GitHub が確認した MCP サーバー「コネクター」として17の外部サービスが加わりました。一度ログインして許可すれば、Copilot が依頼に応じてそのサービスの道具を使えます。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>Todoist をつないで「今日のタスクのうち、コードの作業だけを順番に並べて」と頼むと、やることリストと開発がひとつの画面でつながります。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>17サービスを新たに追加</b>：Trello、Todoist、Evernote、Azure DevOps、Cypress などが加わり、前からある30以上のサービスと合わせて使えます。</li>
+<li><b>GitHubが確認した接続口</b>：コネクターは、AI と外のサービスをつなぐ共通の差し込み口（MCP）のうち、GitHub が確かめたものです。設定とログインは GitHub が受け持ちます。</li>
+<li><b>アプリ・CLI・VS Codeで使える</b>：Copilot のアプリ、Copilot CLI の /mcp、VS Code の Agents ウィンドウ、github.com から接続できます。</li>
+<li><b>全プランで公開プレビュー</b>：Business と Enterprise では、管理者がプレビュー機能の設定を有効にする必要があります。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>Azure DevOps、Trello、Cypress、Todoist、Evernote、Semgrep など17サービスが公開プレビューで追加され、合計で約50のサービスとつながれるようになった。</dd>
+<dt>なぜ重要か</dt><dd>自分で MCP サーバーを探して設定しなくても、ボタンを押してログインするだけで、タスク管理やメモ、テスト結果などを AI に読ませられる。</dd>
+<dt>従来との違い</dt><dd>これまでの MCP は自分で設定ファイルを書いてつなぐことが多かったが、コネクターは GitHub が確認したものを一覧から選んでつなぐ方式。</dd></dl><ul>
+<li>コネクターは GitHub が確認した MCP サーバーで、設定と認証を GitHub が受け持つ</li>
+<li>Copilot CLI では /mcp で開く画面の Connectors タブから接続する</li>
+<li>組織で使う場合は、MCP の許可リストにコネクターを含める必要がある</li>
+<li>GitHub Actions 上で動くセッション（Issue を Copilot に割り当てたときなど）ではまだ使えない（公式ドキュメント）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>Todoist や Trello のタスクを読ませて、今日の開発の順番を決める</li>
+<li>Evernote のメモから仕様を拾って、コードの作業に変える</li>
+<li>Cypress のテスト失敗を読ませて、原因の候補を出させる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：Copilot CLI にタスク管理をつなぐ</h4><dl class="kv"><dt>目的</dt><dd>コネクターで外部サービスを1つつなぎ、Copilot に中身を読ませる</dd><dt>使用ツール</dt><dd>GitHub Copilot CLI、Todoist または Trello のアカウント</dd><dt>必要な準備</dt><dd>Copilot が使える GitHub アカウント、Copilot CLI をインストール済み、Todoist か Trello のアカウント</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Copilot のプラン内（コネクターは全プランで公開プレビュー）。つなぐサービスの料金は各サービスによる。</dd><dt>無料の代替</dt><dd>Todoist や Trello の無料プランで試せるかは、各サービスの公式ページで確認。</dd></dl><b>手順</b><ol><li>Copilot CLI を起動し、/mcp を入力して MCP の画面を開く</li><li>Connectors タブで Todoist（または Trello）を選んで Connect を押す</li><li>ブラウザでサービスにログインし、アクセスを許可する</li><li>下のプロンプトを Copilot に送り、タスクが読めているか確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>Todoist にある今日のタスクを一覧にしてください。そのうち、プログラムやコードの作業に関係するものに印をつけ、取りかかる順番の案を出してください。タスクの内容は変更しないでください。</pre></div><div class="meta">出典：<a href="https://docs.github.com/copilot/concepts/customizations/copilot-connectors" target="_blank" rel="noopener noreferrer">https://docs.github.com/copilot/concepts/customizations/copilot-connectors</a></div><dl class="kv"><dt>完成するもの</dt><dd>自分のタスクを Copilot が読み取って並べた一覧</dd><dt>確認方法</dt><dd>Copilot の答えに、実際に Todoist（または Trello）に登録してあるタスク名が出てくれば成功。</dd></dl><div class="meta">参考：<a href="https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/" target="_blank" rel="noopener noreferrer">https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/</a>　<a href="https://docs.github.com/copilot/concepts/customizations/copilot-connectors" target="_blank" rel="noopener noreferrer">https://docs.github.com/copilot/concepts/customizations/copilot-connectors</a></div></div>
+<h4>発展：朝の作業計画を作るCopilotの決まった頼み方（1〜2時間）</h4><p>タスク管理とメモのコネクターを両方つなぎ、毎朝同じ頼み方で「今日のタスク＋関係するメモ」から作業計画を作らせる。</p><ol>
+<li>Todoist（または Trello）と Evernote をコネクターでつなぐ</li>
+<li>毎朝使う頼み方の文章を決め、テキストファイルに保存する</li>
+<li>1週間使って、計画が役に立ったかをメモし、頼み方を直す</li>
+</ol>
+<h3>利用条件・料金</h3><p>すべての Copilot プランで公開プレビュー。Business／Enterprise は管理者による設定が必要。つなぐ先のサービスの料金や条件は各サービスによる（未確認の部分は各公式ページで確認）。</p>
+<div class="meta">実践可能性：高：Copilot を使っていれば、一覧から選んでログインするだけで試せる。<br>信頼性：GitHub 公式チェンジログと GitHub Docs（コネクターの説明ページ）で確認。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">86</span>/100</span>
+<h2>2. Claude Code v2.1.335：MCPサーバーを claude.ai のコネクターに登録する claude mcp add --web、中断時の Interrupt フック、harness-audit を追加</h2>
+<div class="meta">Anthropic・公開 2026-12-03 00:17</div>
+<div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.335</a></div>
+<p class="concl"><b>結論：</b>Claude Code v2.1.335 では、リモートの MCP サーバーを claude.ai のコネクターとして登録するコマンドや、中断時に動くフックが加わりました。自作エージェントのコードを今のモデル向けに点検する機能も入りました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>前に作った自分用のエージェントを /claude-api harness-audit にかけると、今のモデルには要らない古い工夫が見つかって、コードがすっきりしそうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>MCPをコネクターとして登録</b>：claude mcp add --web で、ネット上の MCP サーバーを claude.ai のコネクターとしてターミナルから登録できます（有料プラン）。</li>
+<li><b>止められた時に動くフック</b>：作業が途中で止められたときに動く Interrupt フックが加わり、止めたのが人か、別のセッションか、システムかが分かります。</li>
+<li><b>自作エージェントの点検</b>：/claude-api harness-audit が、古いモデル向けに書かれたエージェントのコードを探し、直し方を差分で提案します。</li>
+<li><b>設定コマンドにTab補完</b>：/model や /effort などの引数を Tab キーで補完できるようになりました。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>claude mcp add --web（有料プラン）、Interrupt フックイベント、/claude-api harness-audit、/model や /effort などの Tab 補完、リポジトリの .claude/skills にあるプラグインとモッドをクラウドのセッションで読み込む対応など。</dd>
+<dt>なぜ重要か</dt><dd>ターミナルで登録したつなぎ先を claude.ai 側でも使えるようになり、作業の中断も記録や後始末のきっかけにできる。自作エージェントの古い工夫を見つけて直す手間も減る。</dd>
+<dt>従来との違い</dt><dd>これまでフックでは止められた理由まで受け取れなかったが、Interrupt イベントで誰が止めたかを受け取れる。harness-audit は、ループの上限やサブエージェント、文脈の管理など、古いモデル向けの書き方を対象にする。</dd></dl><ul>
+<li>claude mcp add --web は、リモート MCP サーバーを claude.ai のコネクターとして追加する（有料プラン）</li>
+<li>Interrupt フックは、ターンが中断されたときに発火し、人・別のセッション・システムのどれが止めたかを伝える</li>
+<li>/claude-api harness-audit は、ループの上限、サブエージェント、文脈の管理、差し込まれる注意書き、セッション開始時のコードを点検し、修正案を差分で出す</li>
+<li>クラウドのセッションでは、プラグインのフォルダの外を ../ で参照するフックは失敗する</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>前に作ったエージェントのコードを harness-audit で点検し、今のモデルに合わせる</li>
+<li>よく使う MCP サーバーを claude.ai 側でも使えるようにする</li>
+<li>/effort の値を Tab 補完で手早く切り替える</li>
+</ul>
+<div class="task"><h4>今日すぐできること：Claude Code を更新して新しい補完を試す</h4><dl class="kv"><dt>目的</dt><dd>最新版に更新し、設定コマンドの Tab 補完を体験する</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code をインストール済み（Pro 以上などのアカウント）</dd><dt>所要時間</dt><dd>約5分</dd><dt>費用</dt><dd>Claude Code が使えるプランの範囲内</dd><dt>無料の代替</dt><dd>無料の claude.ai プランでは Claude Code は使えない（公式ドキュメント）。</dd></dl><b>手順</b><ol><li>ターミナルで claude update を実行する</li><li>claude --version でバージョンが 2.1.335 以上か確かめる</li><li>claude を起動し、/effort と半角スペースを打ってから Tab キーを押す</li><li>表示された候補から1つ選び、Enter で切り替わるか確かめる</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>claude update
+claude --version</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/setup</a></div><dl class="kv"><dt>完成するもの</dt><dd>最新版の Claude Code</dd><dt>確認方法</dt><dd>claude --version が 2.1.335 以上を表示し、/effort のあとの Tab キーで候補が出れば成功。</dd></dl><div class="meta">参考：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.335" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.335</a>　<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/setup</a></div></div>
+<h4>発展：自作エージェントの「今のモデル向け」大そうじ（1〜3時間）</h4><p>以前作ったエージェントのコードを /claude-api harness-audit で点検し、提案された差分を1つずつ試して、動きが変わらないかを確かめる。</p><ol>
+<li>自作エージェントのリポジトリで Claude Code を開き、/claude-api harness-audit を実行する</li>
+<li>提案された差分を読み、意味が分かるものから1つずつ取り入れる</li>
+<li>取り入れる前後で同じ依頼を流し、結果と使った量を比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code は Pro・Max・Ultra・Team・Enterprise・Console のいずれかのアカウントが必要。claude mcp add --web は有料プラン向け。</p>
+<div class="meta">実践可能性：高：Claude Code を更新すればすぐ試せる。harness-audit は自作のエージェントのコードがある人向け。<br>信頼性：Claude Code の公式リリースノート（GitHub）と公式ドキュメント（インストールと更新のページ）で確認。</div></section>
+<section class="card" id="news-3"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">83</span>/100</span>
+<h2>3. Google、Gemini API の Interactions API で、会話の途中にシステム指示と使える関数を変える system_input をプレビュー公開（プロンプトキャッシュを保ったまま）</h2>
+<div class="meta">Google・公開 2026-12-03 18:00</div>
+<div class="meta">出典：<a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</a></div>
+<p class="concl"><b>結論：</b>Gemini API の Interactions API に、会話の途中でシステム指示や使える関数を変えられる system_input がプレビューで加わりました。これまでのように、キャッシュを捨てたり、弱い立場の利用者メッセージで指示したりしなくて済みます。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>お店の受付ボットで、閉店時間になったら「予約する」関数だけを外し、その理由を一言添えるようにすると、会話を続けたまま案内を切り替えられます。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>途中でAIへの決まりを追加</b>：system_input という特別な段を、利用者の発言の直前にはさみます。それまでの会話の下ごしらえ（キャッシュ）はむだになりません。</li>
+<li><b>使える道具も途中で増減</b>：added_tools と removed_tools で、AI が呼べる関数を途中で足したり外したりできます。MCP サーバーの道具は対象外です。</li>
+<li><b>新しい指示が優先される</b>：前の指示とぶつかったときは、新しいほうが優先されます。一度入れた指示は、その会話の最後まで残ります。</li>
+<li><b>仕組み自体は追加料金なし</b>：system_input の文章は通常の入力料金で、前の会話はキャッシュの料金のままです。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>会話の途中で、AI への決まり（システム指示）と、呼び出せる関数を、キャッシュを保ったまま変えられるようになった。</dd>
+<dt>なぜ重要か</dt><dd>長く続くエージェントで、状況が変わったときに決まりを差し込む方法が正式に用意された。キャッシュがむだにならないので、時間と費用の面でも有利。</dd>
+<dt>従来との違い</dt><dd>これまでは、利用者メッセージに指示を書く（AI がそれほど重く受け取らない）か、システム指示や道具を書き換える（キャッシュがむだになる）かのどちらかだった。</dd></dl><ul>
+<li>previous_interaction_id で前の会話を引き継ぎ、input の中で user_input の直前に system_input を置く</li>
+<li>トップレベルの tools は毎回同じものを送り、変更は system_input の added_tools／removed_tools で行う</li>
+<li>対応は gemini-4-carbon、gemini-4-neon、gemini-4-hydrogen で、v1beta の Interactions API のみ</li>
+<li>1ターンに system_input は1つまで。関数の結果を返す途中では送れない</li>
+<li>外部や利用者から来た信頼できない文章を system_input に入れないよう公式が注意している</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>受付ボットで、営業時間が終わったら予約の関数だけ外す</li>
+<li>作業エージェントで「今は公開禁止」の決まりを途中で差し込む</li>
+<li>ゲームのNPCで、物語の進み具合に合わせて話してよいことを変える</li>
+</ul>
+<div class="task"><h4>今日すぐできること：途中で決まりを変えるボットの設計メモを作る</h4><dl class="kv"><dt>目的</dt><dd>公式ドキュメントを元に、system_input を使う最小のサンプルを AI に書かせ、仕組みを理解する</dd><dt>使用ツール</dt><dd>Claude Code などのコーディングAI、Google AI Studio のドキュメント</dd><dt>必要な準備</dt><dd>Gemini API キー（実際に動かす場合）、Python が使える環境</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>設計とコード作成は無料。実行は対応モデルの料金による（未確認：公式の料金ページで確認）</dd><dt>無料の代替</dt><dd>実行せず、コードと設計メモを作るところまでなら費用はかからない。</dd></dl><b>手順</b><ol><li>公式ドキュメント（mid-conversation instructions）を開き、対応モデルと制限を読む</li><li>下のプロンプトを Claude Code などに貼り、サンプルを書かせる</li><li>書かれたコードが、ドキュメントの決まり（1ターン1つまで、tools は毎回同じ）を守っているか見比べる</li><li>料金ページで対応モデルの料金を確かめてから、実際に動かすか決める</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の公式ドキュメントを読んでから作業してください：https://aistudio.google.com/docs/mid-conversation-instructions
+Gemini API の Interactions API（v1beta）で、2ターン目に system_input を使い、「閉店したので予約は受け付けない」という決まりを追加し、removed_tools で予約用の関数を外す最小の Python サンプルを書いてください。ドキュメントに書かれていない引数やモデル名は使わず、使った書き方がドキュメントのどこにあるかをコメントで示してください。</pre></div><div class="meta">出典：<a href="https://aistudio.google.com/docs/mid-conversation-instructions" target="_blank" rel="noopener noreferrer">https://aistudio.google.com/docs/mid-conversation-instructions</a></div><dl class="kv"><dt>完成するもの</dt><dd>system_input を使う最小の Python サンプルと、その根拠のメモ</dd><dt>確認方法</dt><dd>サンプルが、user_input の直前に system_input を置き、トップレベルの tools を毎回同じにしていれば成功（実行した場合は HTTP 400 が出ないこと）。</dd></dl><div class="meta">参考：<a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</a>　<a href="https://aistudio.google.com/docs/mid-conversation-instructions" target="_blank" rel="noopener noreferrer">https://aistudio.google.com/docs/mid-conversation-instructions</a></div></div>
+<h4>発展：時間で案内を切り替える受付ボット（2〜3時間）</h4><p>営業時間かどうかで、予約の関数を外したり戻したりする受付ボットを作り、会話の途中で切り替わる様子を確かめる。</p><ol>
+<li>予約用と問い合わせ用の関数を、トップレベルの tools に定義する</li>
+<li>時刻を見て、閉店時は system_input で予約の関数を外し、理由を伝える</li>
+<li>interactions.get で会話の記録を取り出し、system_input が順番どおり残っているか確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>プレビュー。仕組みに追加料金はなく、system_input のトークンは通常の入力料金。各モデルの料金と無料枠は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：中：Gemini API のキーと、Python などで API を呼ぶ準備が必要。対応モデルの料金は要確認。<br>信頼性：Google 公式ブログと Google AI Studio の公式ドキュメント（mid-conversation instructions）で確認。</div></section>
+<section class="card" id="news-4"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">71</span>/100</span>
+<h2>4. Ai2、画像と動画を理解するオープンなモデル Molmo 3（4B・8B）を公開。奥行きや距離の推定、点・輪郭・3Dの箱での指し示しに対応し、学習データとコードも公開</h2>
+<div class="meta">Hugging Face・公開 2026-12-03 15:55</div>
+<div class="meta">出典：<a href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/allenai/molmo3</a></div>
+<p class="concl"><b>結論：</b>Ai2 が、画像と動画を理解するオープンなモデル Molmo 3 を公開しました。前の版の力を保ちつつ、奥行きや距離などの立体的な理解と、言葉で指した物の位置を示す力が加わりました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>部屋の写真を見せて「ソファとテレビの距離は？」と聞くと、模様がえの下調べに使えそうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>写真から奥行きや距離を推定</b>：奥行き、面の向き、距離を推定し、別の角度から撮った写真どうしで同じ点を見つけられます。</li>
+<li><b>言葉で指した物を点や箱で示す</b>：言葉で説明した物を、点、輪郭（塗り分け）、立体の箱で示せます。別の塗り分け用モデルは要りません。</li>
+<li><b>データとコードも公開</b>：モデルの重みだけでなく、学習に使ったデータと学習用のコードも公開されています。</li>
+<li><b>4Bと8Bの2サイズ</b>：4B と 8B の2種類で、Hugging Face で配布されています。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>立体の理解（奥行き・面の向き・距離・別の視点での対応点）と、点・輪郭・3Dの箱による指し示しが、1つのオープンなモデルでできるようになった。</dd>
+<dt>なぜ重要か</dt><dd>重み・データ・コードがそろって公開されているので、個人でも中身を調べたり、自分の用途に合わせて試したりしやすい。</dd>
+<dt>従来との違い</dt><dd>前の Molmo 2 は画像や動画の理解が中心だったが、Molmo 3 は立体や空間の理解と、塗り分けを1つのモデルで行う。</dd></dl><ul>
+<li>4B と 8B の2サイズを公開</li>
+<li>点・塗り分け・3Dの箱で物の位置を示す</li>
+<li>4B はロボットの行動を決めるモデルの土台にも使える</li>
+<li>記事では、指し示しと塗り分けに対応した vLLM 向けの実装も公開したとしている</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>部屋の写真から家具の位置関係を調べる</li>
+<li>写真の中の物を言葉で指定して数える</li>
+<li>3D制作の下調べで、写真から奥行きの手がかりを得る</li>
+</ul>
+<div class="task"><h4>今日すぐできること：写真の中の物を指し示させる</h4><dl class="kv"><dt>目的</dt><dd>Molmo 3 の指し示しの力を、自分の写真で確かめる</dd><dt>使用ツール</dt><dd>Molmo 3 のデモ（記事内のリンク）</dd><dt>必要な準備</dt><dd>ブラウザ、人が写っていない、身の回りの物の写真</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>デモは無料で試せるかは未確認（デモのページで確認）</dd><dt>無料の代替</dt><dd>モデルは Hugging Face で公開されているので、GPU のある環境なら手元で動かせる。</dd></dl><b>手順</b><ol><li>Hugging Face の記事を開き、記事内のデモへのリンクから Molmo 3 を開く</li><li>身の回りの物が写った写真を読み込む</li><li>下のプロンプトを送り、物の場所が示されるか確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>この写真の中のマグカップをすべて指してください。それぞれ、カメラから見て手前にあるか奥にあるかも教えてください。</pre></div><div class="meta">出典：<a href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/allenai/molmo3</a></div><dl class="kv"><dt>完成するもの</dt><dd>物の位置が示された結果</dd><dt>確認方法</dt><dd>写真のマグカップの上に点や輪郭が表示され、手前・奥の答えが写真と合っていれば成功。</dd></dl><div class="meta">参考：<a href="https://huggingface.co/blog/allenai/molmo3" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/allenai/molmo3</a>　<a href="https://huggingface.co/collections/allenai/molmo3" target="_blank" rel="noopener noreferrer">https://huggingface.co/collections/allenai/molmo3</a></div></div>
+<h4>発展：写真で数える在庫チェッカー（2〜4時間）</h4><p>棚の写真を撮るだけで、指定した物の数と位置を返す小さなツールを作る。</p><ol>
+<li>GitHub の molmo3 リポジトリでモデルの動かし方を確認する</li>
+<li>棚の写真と「〇〇を数えて」という指示を送る短いプログラムを書く</li>
+<li>実際の数と比べて、どの写真で間違えやすいかを記録する</li>
+</ol>
+<h3>利用条件・料金</h3><p>重み・データ・コードは公開。ライセンスの詳細は記事に書かれておらず未確認（Hugging Face のモデルページで確認）。</p>
+<div class="meta">実践可能性：中：記事内のデモなら手軽に試せる。手元で動かすには GPU と vLLM などの準備が必要。<br>信頼性：Hugging Face 公式ブログ（Ai2 の投稿）と Hugging Face のモデル一覧で確認。</div></section>
+<section class="card" id="news-5"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">69</span>/100</span>
+<h2>5. Qiita：CLAUDE.md に書いても守られなかった変更禁止のルールを、Claude Code の hooks で止めた Unity 開発の記録。止めるのは取り返しのつかない操作だけ、残りは知らせるだけ</h2>
+<div class="meta">Qiita・公開 2026-12-03 22:06</div>
+<div class="meta">出典：<a href="https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27" target="_blank" rel="noopener noreferrer">https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27</a></div>
+<p class="concl"><b>結論：</b>スマホ向けゲームの Unity 開発で、CLAUDE.md に書いた禁止事項が守られないことがあったため、Claude Code の hooks で機械的に止める仕組みを入れた記録です。止めるのは取り返しのつかない操作だけにし、それ以外は知らせるだけにしています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分の CLAUDE.md の決まりを「止める」と「知らせる」に分けて、止めるものだけを仕組みにすると、AI に安心して任せられる範囲がはっきりします。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>CLAUDE.mdだけでは守られず</b>：自動生成のコードや .meta ファイルなど変更禁止のファイルが、作業が長引いたときやエラーを直すときに書き換えられることがありました。</li>
+<li><b>取り返しのつかない操作は止める</b>：道具を使う直前に動く PreToolUse フックで、禁止ファイルの書き換えや共有ブランチへの push などを止め、理由を AI に伝えます。</li>
+<li><b>それ以外は知らせるだけ</b>：道具を使った直後に動く PostToolUse フックで、命名などの決まり違いを AI に知らせ、次の編集で直させます。</li>
+<li><b>フック自体もテストする</b>：フックの判定の誤りに気づけるよう、テストを書き、フックを変える PR では CI でテストを回しています。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>AI への「お願い」（CLAUDE.md）と、無視できない「強制」（hooks）を分け、強制は取り返しのつかない操作に絞るという運用の具体例。</dd>
+<dt>なぜ重要か</dt><dd>全部をお願いにすると守られないことがあり、全部を止めると作業が進まない。どこで線を引くかの実例は、AI に任せる範囲を決めるときの参考になる。</dd>
+<dt>従来との違い</dt><dd>CLAUDE.md に書くだけの方法と違い、フックは AI の判断に関係なく、決まったタイミングで必ず動く。ただし Bash 経由の書き込みは完全には見つけられないと筆者は書いている。</dd></dl><ul>
+<li>PreToolUse（実行前）で止め、PostToolUse（実行後）で知らせ、SessionStart（開始時）で前提を確かめ、Stop（終了時）で人の確認を促す</li>
+<li>変更禁止ファイルはパスの文字列で判定し、新しく作ることも止める</li>
+<li>Bash のリダイレクトや sed -i、rm、mv から書き込み先を取り出して同じ判定にかける（取りこぼしは残る）</li>
+<li>想定外の入力でもフックが作業を止めないようにし、その分テストで判定を守る</li>
+<li>PreToolUse で deny を返すと、理由（permissionDecisionReason）が Claude に伝わる（公式ドキュメント）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自動生成ファイルや設定ファイルを AI に書き換えさせない</li>
+<li>共有ブランチへの push を止め、理由を伝える</li>
+<li>書き方の決まり違いを、止めずに AI に知らせる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：取り返しのつかないファイルを洗い出す</h4><dl class="kv"><dt>目的</dt><dd>AI に書き換えられると困るファイルを、自分のプロジェクトで見つける</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code が使える状態、自分のプロジェクト（git 管理されているもの）</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code が使えるプランの範囲内</dd></dl><b>手順</b><ol><li>自分のプロジェクトで Claude Code を起動する</li><li>下のプロンプトを送る</li><li>出てきた一覧を読み、本当に困るものに印をつけてメモに残す</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>このプロジェクトの中で、AI が書き換えたり消したりすると元に戻しにくい、または外に影響が出るファイルや操作を探して一覧にしてください（自動生成されたファイル、設定ファイル、秘密の値を含みそうなファイル、公開やpushの操作など）。理由も1行で書いてください。ファイルは一切変更しないでください。</pre></div><div class="meta">出典：<a href="https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27" target="_blank" rel="noopener noreferrer">https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27</a></div><dl class="kv"><dt>完成するもの</dt><dd>書き換えられると困るファイルと操作の一覧</dd><dt>確認方法</dt><dd>一覧に、自分が「確かに困る」と思うものが1つ以上入っていて、git status でファイルが変わっていなければ成功。</dd></dl><div class="meta">参考：<a href="https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27" target="_blank" rel="noopener noreferrer">https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27</a>　<a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/hooks</a></div></div>
+<h4>発展：変更禁止ファイルを止めるフックとそのテスト（2〜3時間）</h4><p>洗い出した変更禁止ファイルへの書き込みを PreToolUse フックで止め、理由を AI に返す。判定の誤りに気づけるよう、フックのテストも書く。</p><ol>
+<li>公式ドキュメントで PreToolUse の入力と、deny を返す形を確認する</li>
+<li>変更禁止のパスに当たったら deny と理由を返すスクリプトを書く</li>
+<li>禁止・許可それぞれの例でスクリプトのテストを書き、実際に Claude Code で止まるか確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>記事の内容は無料で読める。Claude Code の利用には対応プランが必要。</p>
+<div class="meta">実践可能性：高：まずは自分の決まりの仕分けから始められる。フックを書くのは中くらいの難しさ。<br>信頼性：Qiita の筆者による体験記事（コミュニティ）。フックの仕組みは Claude Code 公式ドキュメントで確認。記事に設定やコードの掲載はない。</div></section>
+<section class="card" id="news-6"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">78</span>/100</span>
+<h2>6. Black Forest Labs、画像の生成と編集を約3秒で行う FLUX 3.1 Image を公開。範囲を塗って直す編集、複数の見本でそろえる描写、文字の編集、最大16MPに対応</h2>
+<div class="meta">Black Forest Labs・公開 2026-12-03 00:00</div>
+<div class="meta">出典：<a href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener noreferrer">https://bfl.ai/blog/flux-3-1</a></div>
+<p class="concl"><b>結論：</b>Black Forest Labs が、画像の生成と編集を約3秒で行う FLUX 3.1 Image を公開しました。範囲を塗って直す編集や、複数の見本画像で人や物をそろえる描写、画像内の文字の編集に対応します。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分のアプリの紹介画像で、背景だけを塗って「冬の夜」に変えると、季節ごとの告知画像を手早く作れます。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>生成も編集も約3秒</b>：100万画素の画像なら約3秒、1600万画素でも短い時間で作れると公式は説明しています。</li>
+<li><b>塗った所だけ描き直す</b>：筆でなぞった範囲だけを変え、それ以外はそのまま残せます。色の指定や、箱で置き場所を決めることもできます。</li>
+<li><b>画像の中の文字も編集</b>：画像の中の文字を変えたり、訳したり、足したりでき、元の文字の雰囲気に合わせます。</li>
+<li><b>1枚約1.5〜3セント</b>：API は100万画素1枚で fast が0.015ドル、quality が0.030ドル。入力画像の分も含みます。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>塗った範囲だけの編集、色の指定や箱での配置、複数の見本画像による一貫性、画像内の文字の編集・翻訳、最大16MP、fast と quality の2つのモード。</dd>
+<dt>なぜ重要か</dt><dd>数秒で直しを何度も試せるので、アプリの画像や告知画像などを、作っては直す流れが速くなる。</dd>
+<dt>従来との違い</dt><dd>前の FLUX 3 Image より順位が上がったと公式は説明している。速さ重視の fast と、文字や細部を重視する quality を選べる。</dd></dl><ul>
+<li>API は POST https://api.bfl.ai/v1/flux-3.1-image に x-key ヘッダーでキーを渡す</li>
+<li>結果は polling_url を確かめて受け取り、署名つきの画像URLは1時間で期限切れになる</li>
+<li>mode は quality が既定で、fast は大量処理や速さ重視向け</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>アプリの紹介画像の背景や季節だけを変える</li>
+<li>同じキャラクターを複数の場面でそろえて描く</li>
+<li>画像の中の文字を英語から日本語に直す</li>
+</ul>
+<div class="task"><h4>今日すぐできること：画像の一部だけを描き直す</h4><dl class="kv"><dt>目的</dt><dd>塗った範囲だけを変える編集を体験する</dd><dt>使用ツール</dt><dd>FLUX 3.1 Image（ブラウザの Playground または Image Studio）</dd><dt>必要な準備</dt><dd>ブラウザ、Black Forest Labs のアカウント、人が写っていない、自分で撮った写真1枚</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>お試しボタンあり（条件は未確認）。API は100万画素1枚で約0.015〜0.03ドル。</dd><dt>無料の代替</dt><dd>無料のお試しが使えない場合は、ローカルで動く公開モデルを使う方法もある（モデルごとのライセンスを確認）。</dd></dl><b>手順</b><ol><li>公式ブログの「Try it free」または公式ドキュメントの Playground から FLUX 3.1 Image を開く</li><li>写真を読み込み、変えたい部分（空など）を筆で塗る</li><li>下のプロンプトで編集し、塗っていない部分が変わっていないか見比べる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>塗った部分の空を、雪が降る冬の夕方の空に変えてください。光の向きは元の写真に合わせてください。</pre></div><div class="meta">出典：<a href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener noreferrer">https://bfl.ai/blog/flux-3-1</a></div><dl class="kv"><dt>完成するもの</dt><dd>空だけが冬の夕方に変わった写真</dd><dt>確認方法</dt><dd>塗った部分だけが変わり、建物や人など塗っていない部分がそのまま残っていれば成功。</dd></dl><div class="meta">参考：<a href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener noreferrer">https://bfl.ai/blog/flux-3-1</a>　<a href="https://docs.bfl.ai/flux_3_1/flux31_image_overview" target="_blank" rel="noopener noreferrer">https://docs.bfl.ai/flux_3_1/flux31_image_overview</a></div></div>
+<h4>発展：季節ごとの告知画像を作る小さなスクリプト（1〜2時間）</h4><p>1枚の元画像から、春夏秋冬の4枚の告知画像を FLUX 3.1 Image の API でまとめて作る。</p><ol>
+<li>公式ドキュメントで API の送り方と、polling_url で結果を受け取る流れを確認する</li>
+<li>季節ごとのプロンプト4つを用意し、fast モードで順に送る短いプログラムを書く</li>
+<li>1時間で期限が切れる画像URLから、すぐに画像を保存する処理を入れる</li>
+</ol>
+<h3>利用条件・料金</h3><p>API は100万画素1枚で fast 0.015ドル、quality 0.030ドル（入力画像込み）。Image Studio に「無料で試す」ボタンがあるが、回数などの条件は未確認（公式ページで確認）。</p>
+<div class="meta">実践可能性：高：ブラウザで試せる。API を使うならキーと少額の課金が必要。<br>信頼性：Black Forest Labs 公式ブログと公式ドキュメント（docs.bfl.ai）で確認。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>

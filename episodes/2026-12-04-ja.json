@@ -1,0 +1,802 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-04",
+ "title": "AIに外の道具と新しい決まりを後からつなぐ日",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。十二月四日の放送です。",
+   "show": "AI Discovery & Build Radio　12月4日の放送"
+  },
+  {
+   "say": "今日いちばん大事なのは、エーアイに外のサービスや新しい決まりを、あとからつなげる動きです。",
+   "show": "今日の注目：AIに外の道具や決まりを後からつなぐ"
+  },
+  {
+   "say": "ギットハブ コパイロットは、十七のサービスと新しくつながれるようになりました。",
+   "show": "GitHub Copilot、17サービスと新たに接続"
+  },
+  {
+   "say": "グーグルのジェミニ エーピーアイでは、会話の途中で、エーアイへの決まりや使える道具を変えられるようになりました。",
+   "show": "Gemini API、会話の途中でルールと道具を変更可能に"
+  },
+  {
+   "say": "後半は、エーアイに決まりを守らせる実践の話と、新しい画像生成モデルを紹介します。",
+   "show": "後半：決まりを守らせる実践／新しい画像生成AI"
+  }
+ ],
+ "news": [
+  {
+   "label": "Copilotに17のコネクター",
+   "points": [
+    "17サービスを新たに追加",
+    "GitHubが確認した接続口",
+    "アプリ・CLI・VS Codeで使える",
+    "全プランで公開プレビュー"
+   ],
+   "details": [
+    "Trello、Todoist、Evernote、Azure DevOps、Cypress などが加わり、前からある30以上のサービスと合わせて使えます。",
+    "コネクターは、AI と外のサービスをつなぐ共通の差し込み口（MCP）のうち、GitHub が確かめたものです。設定とログインは GitHub が受け持ちます。",
+    "Copilot のアプリ、Copilot CLI の /mcp、VS Code の Agents ウィンドウ、github.com から接続できます。",
+    "Business と Enterprise では、管理者がプレビュー機能の設定を有効にする必要があります。"
+   ],
+   "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+   "lines": [
+    {
+     "say": "まずはギットハブからです。コパイロットに、十七のサービスを新しくつなげるようになりました。",
+     "show": "GitHub Copilot、17サービスと新たに接続可能に"
+    },
+    {
+     "say": "つなぎ方は、エムシーピーという仕組みです。エーアイと外のサービスをつなぐ、共通の差し込み口のようなものです。",
+     "show": "MCP＝AIと外部サービスをつなぐ共通の差し込み口"
+    },
+    {
+     "say": "そのうち、ギットハブが確かめたものが、コネクターとして一覧に並びます。",
+     "show": "GitHubが確認したMCPサーバー＝コネクター"
+    },
+    {
+     "say": "今回、トレロ、トゥードゥーイスト、エバーノートなどが加わり、前からある三十以上のサービスと一緒に使えます。",
+     "show": "Trello・Todoist・Evernote などを追加"
+    },
+    {
+     "say": "コパイロットのアプリやコマンド画面、ブイエスコードから、選んでログインするだけでつなげます。全部のプランで、お試し版として使えます。",
+     "show": "アプリ・CLI・VS Codeから接続／全プランで公開プレビュー"
+    },
+    {
+     "say": "たとえば、トゥードゥーイストをつないで、今日のタスクをコードの作業順に並べてもらうと、やることリストと開発がつながって面白そうですね。",
+     "show": "活用例：Todoistのタスクを開発の作業順に並べる"
+    }
+   ],
+   "link": {
+    "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+    "title": "Connect Azure DevOps, Trello, Cypress, and more to Copilot",
+    "site": "The GitHub Blog",
+    "description": "You can now connect 17 more services to GitHub Copilot using connectors, which are GitHub-verified MCP servers. The new connectors are available in public preview and join more than 30 services you câ¦",
+    "image": "https://blog.github.com/changelog-social/improvements.jpg",
+    "icon": "https://blog.github.com/favicon.svg"
+   },
+   "corner": "news",
+   "idea": "Todoist をつないで「今日のタスクのうち、コードの作業だけを順番に並べて」と頼むと、やることリストと開発がひとつの画面でつながります。",
+   "guide": "guides/2026-12-04.html#news-1"
+  },
+  {
+   "label": "Claude Code 2.1.335",
+   "points": [
+    "MCPをコネクターとして登録",
+    "止められた時に動くフック",
+    "自作エージェントの点検",
+    "設定コマンドにTab補完"
+   ],
+   "details": [
+    "claude mcp add --web で、ネット上の MCP サーバーを claude.ai のコネクターとしてターミナルから登録できます（有料プラン）。",
+    "作業が途中で止められたときに動く Interrupt フックが加わり、止めたのが人か、別のセッションか、システムかが分かります。",
+    "/claude-api harness-audit が、古いモデル向けに書かれたエージェントのコードを探し、直し方を差分で提案します。",
+    "/model や /effort などの引数を Tab キーで補完できるようになりました。"
+   ],
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+   "lines": [
+    {
+     "say": "次は、アンスロピックのクロード コードです。バージョン二点一点三百三十五が出ました。",
+     "show": "Claude Code v2.1.335 リリース"
+    },
+    {
+     "say": "まず、ネット上のエムシーピー サーバーを、ターミナルからクロードのコネクターとして登録できるようになりました。有料プラン向けです。",
+     "show": "claude mcp add --web でコネクター登録（有料プラン）"
+    },
+    {
+     "say": "次に、作業が途中で止められたときに動く、新しいフックが入りました。フックは、決まったタイミングで自動で動く小さな仕組みです。",
+     "show": "中断時に動く Interrupt フックを追加"
+    },
+    {
+     "say": "止めたのが人なのか、別のセッションなのか、システムなのかも分かります。",
+     "show": "止めたのは人・別セッション・システムのどれかが分かる"
+    },
+    {
+     "say": "さらに、自分で作ったエージェントのコードを点検して、古いモデル向けの書き方を直す案を出す機能も入りました。",
+     "show": "/claude-api harness-audit：古い書き方を点検し修正案"
+    },
+    {
+     "say": "たとえば、前に作った自分用のエージェントをこの点検にかけると、今は要らない古い工夫が見つかって面白そうですね。",
+     "show": "活用例：自作エージェントを今のモデル向けに点検"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+    "title": "Release v2.1.335 · anthropics/claude-code",
+    "site": "GitHub",
+    "description": "What's changed\n\nAdded claude mcp add --web to add a remote MCP server as a claude.ai connector from your terminal, on paid plans\nAdded Tab completion for /model, /effort, /mcp, /advisor, /tui and /...",
+    "image": "https://opengraph.githubassets.com/fa4e0d67fda24d45819616170b6d0b95e26fd73c18220c93383074407332cbae/anthropics/claude-code/releases/tag/v2.1.335",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "news",
+   "idea": "前に作った自分用のエージェントを /claude-api harness-audit にかけると、今のモデルには要らない古い工夫が見つかって、コードがすっきりしそうです。",
+   "guide": "guides/2026-12-04.html#news-2"
+  },
+  {
+   "label": "Gemini 会話途中で指示変更",
+   "points": [
+    "途中でAIへの決まりを追加",
+    "使える道具も途中で増減",
+    "新しい指示が優先される",
+    "仕組み自体は追加料金なし"
+   ],
+   "details": [
+    "system_input という特別な段を、利用者の発言の直前にはさみます。それまでの会話の下ごしらえ（キャッシュ）はむだになりません。",
+    "added_tools と removed_tools で、AI が呼べる関数を途中で足したり外したりできます。MCP サーバーの道具は対象外です。",
+    "前の指示とぶつかったときは、新しいほうが優先されます。一度入れた指示は、その会話の最後まで残ります。",
+    "system_input の文章は通常の入力料金で、前の会話はキャッシュの料金のままです。"
+   ],
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+   "lines": [
+    {
+     "say": "三つ目はグーグルです。ジェミニ エーピーアイで、会話の途中から、エーアイへの決まりや使える道具を変えられるようになりました。",
+     "show": "Gemini API、会話の途中で指示と道具を変更可能に"
+    },
+    {
+     "say": "これまでは途中で決まりを書き換えると、エーアイがためておいた会話の下ごしらえが、むだになっていました。",
+     "show": "従来：書き換えるとキャッシュがむだに"
+    },
+    {
+     "say": "新しい方法では、システム インプットという特別な一言を、会話の途中にはさみます。",
+     "show": "新方式：system_input を途中にはさむ"
+    },
+    {
+     "say": "道具も同じように、途中で足したり外したりできます。前の指示とぶつかったら、新しいほうが優先されます。",
+     "show": "道具の追加・削除も可能／新しい指示が優先"
+    },
+    {
+     "say": "対応はジェミニ フォーの三つのモデルで、まだお試し版です。この仕組み自体に、追加の料金はかかりません。",
+     "show": "Gemini 4 の3モデル・プレビュー／追加料金なし"
+    },
+    {
+     "say": "たとえば、お店の受付ボットで、閉店時間になったら予約の道具だけ外す、という使い方が面白そうですね。",
+     "show": "活用例：閉店後は予約の道具だけ外す受付ボット"
+    }
+   ],
+   "link": {
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+    "title": "Introducing mid-conversation instructions in the Gemini API",
+    "site": "Google",
+    "description": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/hero_light_1a_horizon_2784x1566.width-1300.png",
+    "icon": "https://blog.google/static/blogv2/images/favicon.ico?version=pr20261202-2024"
+   },
+   "corner": "news",
+   "idea": "お店の受付ボットで、閉店時間になったら「予約する」関数だけを外し、その理由を一言添えるようにすると、会話を続けたまま案内を切り替えられます。",
+   "guide": "guides/2026-12-04.html#news-3"
+  },
+  {
+   "label": "Molmo 3 立体も分かる",
+   "points": [
+    "写真から奥行きや距離を推定",
+    "言葉で指した物を点や箱で示す",
+    "データとコードも公開",
+    "4Bと8Bの2サイズ"
+   ],
+   "details": [
+    "奥行き、面の向き、距離を推定し、別の角度から撮った写真どうしで同じ点を見つけられます。",
+    "言葉で説明した物を、点、輪郭（塗り分け）、立体の箱で示せます。別の塗り分け用モデルは要りません。",
+    "モデルの重みだけでなく、学習に使ったデータと学習用のコードも公開されています。",
+    "4B と 8B の2種類で、Hugging Face で配布されています。"
+   ],
+   "url": "https://huggingface.co/blog/allenai/molmo3",
+   "lines": [
+    {
+     "say": "四つ目は、アレン エーアイ研究所の新しい公開モデル、モルモ スリーです。写真や動画から、立体の様子まで読み取れるようになりました。",
+     "show": "Ai2、Molmo 3 を公開：立体の理解に対応"
+    },
+    {
+     "say": "物までの距離や奥行き、面の向きを推定できます。",
+     "show": "距離・奥行き・面の向きを推定"
+    },
+    {
+     "say": "言葉で「赤いコップ」と言うと、その場所を点や輪郭、立体の箱で示せます。",
+     "show": "言葉で指した物を点・輪郭・3Dの箱で示す"
+    },
+    {
+     "say": "モデルの中身だけでなく、学習に使ったデータとコードも公開されています。大きさは二種類です。",
+     "show": "重み・データ・コードを公開／4Bと8B"
+    },
+    {
+     "say": "たとえば、部屋の写真を見せて家具の距離を聞くと、模様がえの下調べに使えて面白そうですね。",
+     "show": "活用例：部屋の写真で模様がえの下調べ"
+    }
+   ],
+   "link": {
+    "url": "https://huggingface.co/blog/allenai/molmo3",
+    "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+    "site": "huggingface.co",
+    "description": "A Blog post by Ai2 on Hugging Face",
+    "image": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mpLewATi6p_otMCAqA1eR.png",
+    "icon": null
+   },
+   "corner": "news",
+   "idea": "部屋の写真を見せて「ソファとテレビの距離は？」と聞くと、模様がえの下調べに使えそうです。",
+   "guide": "guides/2026-12-04.html#news-4"
+  },
+  {
+   "label": "決まりはフックで止める",
+   "points": [
+    "CLAUDE.mdだけでは守られず",
+    "取り返しのつかない操作は止める",
+    "それ以外は知らせるだけ",
+    "フック自体もテストする"
+   ],
+   "details": [
+    "自動生成のコードや .meta ファイルなど変更禁止のファイルが、作業が長引いたときやエラーを直すときに書き換えられることがありました。",
+    "道具を使う直前に動く PreToolUse フックで、禁止ファイルの書き換えや共有ブランチへの push などを止め、理由を AI に伝えます。",
+    "道具を使った直後に動く PostToolUse フックで、命名などの決まり違いを AI に知らせ、次の編集で直させます。",
+    "フックの判定の誤りに気づけるよう、テストを書き、フックを変える PR では CI でテストを回しています。"
+   ],
+   "url": "https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27",
+   "lines": [
+    {
+     "say": "ここからは、エンジニアの実践ノウハウです。キータに、クロード コードに守ってほしいことを、仕組みで止めた話が載りました。",
+     "show": "Qiita：守らせたい決まりを hooks で止めた話"
+    },
+    {
+     "say": "筆者は、スマホゲームの開発で、さわってはいけないファイルをクロード エムディーに書いていました。",
+     "show": "変更禁止のファイルを CLAUDE.md に記載"
+    },
+    {
+     "say": "でも、作業が長くなったときや、エラーを直そうとしたときに、ときどき書き換えられてしまったそうです。",
+     "show": "長い作業やエラー修正の途中で書き換えられた"
+    },
+    {
+     "say": "そこで、道具を使う直前に動くフックで、取り返しのつかない操作だけを止めました。止めた理由はエーアイに伝わります。",
+     "show": "PreToolUse で取り返しのつかない操作だけ止める"
+    },
+    {
+     "say": "それ以外の決まりは止めずに、ここが違うよと知らせるだけです。全部止めると、作業が進まなくなるからです。",
+     "show": "それ以外は PostToolUse で知らせるだけ"
+    },
+    {
+     "say": "たとえば、自分の決まりを、止めるものと知らせるものに分けるだけでも、エーアイに任せる範囲がはっきりして面白そうですね。",
+     "show": "活用例：決まりを「止める」「知らせる」に分ける"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27",
+    "title": "CLAUDE.md に書いても守られなかったので、Claude Code の hooks で止めることにした - Qiita",
+    "site": "Qiita",
+    "description": "CLAUDE.md に書いても守られなかったので、Claude Code の hooks で止めることにした スマホ向けゲームの Unity プロジェクトで、Claude Code に作業を任せるために組んだガードレールの話です。 結論から書くと、守ってほしいことのうち、...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkYwJTJGMjk4Mzg3MCUyRnByb2ZpbGUtaW1hZ2VzJTJGMTY2OTAxNjUwMD9peGxpYj1yYi00LjEuMSZhcj0xJTNBMSZmaXQ9Y3JvcCZtYXNrPWVsbGlwc2UmYmc9RkZGRkZGJmZtPXBuZzMyJnM9N2JkZTZmZDVmMDA4Y2EwMGYwMGRkZjliMTA0YTYxM2E%26blend-x%3D120%26blend-y%3D462%26blend-w%3D90%26blend-h%3D90%26blend-mode%3Dnormal%26mark64%3DaHR0cHM6Ly9xaWl0YS1vcmdhbml6YXRpb24taW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnMzLWFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkZxaWl0YS1vcmdhbml6YXRpb24taW1hZ2UlMkZhMDk0MmJiMjdmMjQ2ODhhOGVlZjdmMmM0NjBhOTE3OGY4NDYzNDYxJTJGb3JpZ2luYWwuanBnJTNGMTc4ODc2NjU4OD9peGxpYj1yYi00LjEuMSZ3PTQ0Jmg9NDQmZml0PWNyb3AmbWFzaz1jb3JuZXJzJmNvcm5lci1yYWRpdXM9OCZiZz1GRkZGRkYmYm9yZGVyPTIlMkNGRkZGRkYmZm09cG5nMzImcz01YjE0MDZmZjU2ZTZkOGRkNmE1MDk0MzhmY2VhNTM4Yw%26mark-x%3D186%26mark-y%3D515%26mark-w%3D40%26mark-h%3D40%26s%3D3d5eaa2e7285b0a15e8738d39a805de0?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9Q0xBVURFLm1kJTIwJUUzJTgxJUFCJUU2JTlCJUI4JUUzJTgxJTg0JUUzJTgxJUE2JUUzJTgyJTgyJUU1JUFFJTg4JUUzJTgyJTg5JUUzJTgyJThDJUUzJTgxJUFBJUUzJTgxJThCJUUzJTgxJUEzJUUzJTgxJTlGJUUzJTgxJUFFJUUzJTgxJUE3JUUzJTgwJTgxQ2xhdWRlJTIwQ29kZSUyMCVFMyU4MSVBRSUyMGhvb2tzJTIwJUUzJTgxJUE3JUU2JUFEJUEyJUUzJTgyJTgxJUUzJTgyJThCJUUzJTgxJTkzJUUzJTgxJUE4JUUzJTgxJUFCJUUzJTgxJTk3JUUzJTgxJTlGJnR4dC1hbGlnbj1sZWZ0JTJDdG9wJnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9NTYmdHh0LXBhZD0wJnM9NGVmYzg3ZmZhOGVjZjI5Mzk3MGZjN2QwNjFmMDUwNjg&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDB4ZW9uX2xhZ3VuYXMmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT0zNiZ0eHQtcGFkPTAmcz0wMmZkODVmMzZlNDEyODJlZWQxZjFiZThhZDUzMDgzMg&blend-x=242&blend-y=454&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&txt64=RU5TQVBJQSBFbmdpbmVlcmluZ-agquW8j-S8muekvg&txt-x=242&txt-y=539&txt-width=838&txt-clip=end%2Cellipsis&txt-color=%233A3C3C&txt-font=Hiragino%20Sans%20W6&txt-size=28&s=125a442435ea0a0afaca05a54ff3195f",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "自分の CLAUDE.md の決まりを「止める」と「知らせる」に分けて、止めるものだけを仕組みにすると、AI に安心して任せられる範囲がはっきりします。",
+   "guide": "guides/2026-12-04.html#news-5"
+  },
+  {
+   "label": "FLUX 3.1 Image",
+   "points": [
+    "生成も編集も約3秒",
+    "塗った所だけ描き直す",
+    "画像の中の文字も編集",
+    "1枚約1.5〜3セント"
+   ],
+   "details": [
+    "100万画素の画像なら約3秒、1600万画素でも短い時間で作れると公式は説明しています。",
+    "筆でなぞった範囲だけを変え、それ以外はそのまま残せます。色の指定や、箱で置き場所を決めることもできます。",
+    "画像の中の文字を変えたり、訳したり、足したりでき、元の文字の雰囲気に合わせます。",
+    "API は100万画素1枚で fast が0.015ドル、quality が0.030ドル。入力画像の分も含みます。"
+   ],
+   "url": "https://bfl.ai/blog/flux-3-1",
+   "lines": [
+    {
+     "say": "最後はクリエイティブ エーアイです。ブラック フォレスト ラボが、画像生成モデル、フラックス スリー ポイント ワンを出しました。",
+     "show": "Black Forest Labs、FLUX 3.1 Image を公開"
+    },
+    {
+     "say": "画像を作るのも直すのも、約三秒でできるのが特長です。",
+     "show": "生成も編集も約3秒"
+    },
+    {
+     "say": "筆でなぞったところだけを描き直したり、何枚かの見本を使って、同じ人や物をそろえて描いたりできます。",
+     "show": "塗った範囲だけ編集／複数の見本でそろえる"
+    },
+    {
+     "say": "画像の中の文字を変えたり、ほかの言葉に訳したりもできます。",
+     "show": "画像内の文字を変更・翻訳"
+    },
+    {
+     "say": "エーピーアイの料金は、百万画素の画像一枚で、約一・五セントから三セントです。",
+     "show": "API：1MP 1枚 $0.015〜$0.030"
+    },
+    {
+     "say": "たとえば、アプリの紹介画像で背景だけを冬の夜に変えると、季節ごとの絵が手早く作れて面白そうですね。",
+     "show": "活用例：背景だけ変えて季節の告知画像に"
+    }
+   ],
+   "link": {
+    "url": "https://bfl.ai/blog/flux-3-1",
+    "title": "Introducing FLUX 3.1 Image",
+    "site": "bfl.ai",
+    "description": "FLUX 3.1 Image is the fastest frontier image model in the world.",
+    "image": "https://bfl.ai/blog/flux-3-1/hero-collage.webp",
+    "icon": "https://bfl.ai/favicon.ico"
+   },
+   "corner": "creative",
+   "idea": "自分のアプリの紹介画像で、背景だけを塗って「冬の夜」に変えると、季節ごとの告知画像を手早く作れます。",
+   "guide": "guides/2026-12-04.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "決まりを3つに仕分ける",
+    "ファイルは変えさせない",
+    "今の設定で止まるかを確認",
+    "次に仕組みにする候補を3つ"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27",
+   "lines": [
+    {
+     "say": "今日の実験です。テーマは、クロード エムディーの決まりを、止める、知らせる、お願い、の三つに仕分けることです。",
+     "show": "今日の実験：CLAUDE.md の決まりを3つに仕分ける"
+    },
+    {
+     "say": "キータの記事のように、全部を仕組みで止める必要はありません。まずは仕分けから始めます。",
+     "show": "全部止める必要はない。まず仕分け"
+    },
+    {
+     "say": "自分のプロジェクトでクロード コードを開いて、番組ページのプロンプトを貼りつけます。",
+     "show": "Claude Code を開き、番組ページのプロンプトを送る"
+    },
+    {
+     "say": "クロード コードは、決まりを一つずつ表にして、取り返しがつかないかどうかで分けてくれます。",
+     "show": "決まりを表にし、取り返しがつくかで分類"
+    },
+    {
+     "say": "このとき、ファイルは変えさせず、表を出すだけにします。",
+     "show": "ファイルは変更しない"
+    },
+    {
+     "say": "表の中の、今の設定で本当に止まるか、という欄も見てください。止まらないものが、次に仕組みにする候補です。",
+     "show": "「今の設定で止まるか」が空欄＝次の候補"
+    },
+    {
+     "say": "全部の決まりが表に入っていて、ファイルが一つも変わっていなければ成功です。",
+     "show": "成功：全部の決まりが表に／ファイル変更なし"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27",
+    "title": "CLAUDE.md に書いても守られなかったので、Claude Code の hooks で止めることにした - Qiita",
+    "site": "Qiita",
+    "description": "CLAUDE.md に書いても守られなかったので、Claude Code の hooks で止めることにした スマホ向けゲームの Unity プロジェクトで、Claude Code に作業を任せるために組んだガードレールの話です。 結論から書くと、守ってほしいことのうち、...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkYwJTJGMjk4Mzg3MCUyRnByb2ZpbGUtaW1hZ2VzJTJGMTY2OTAxNjUwMD9peGxpYj1yYi00LjEuMSZhcj0xJTNBMSZmaXQ9Y3JvcCZtYXNrPWVsbGlwc2UmYmc9RkZGRkZGJmZtPXBuZzMyJnM9N2JkZTZmZDVmMDA4Y2EwMGYwMGRkZjliMTA0YTYxM2E%26blend-x%3D120%26blend-y%3D462%26blend-w%3D90%26blend-h%3D90%26blend-mode%3Dnormal%26mark64%3DaHR0cHM6Ly9xaWl0YS1vcmdhbml6YXRpb24taW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnMzLWFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkZxaWl0YS1vcmdhbml6YXRpb24taW1hZ2UlMkZhMDk0MmJiMjdmMjQ2ODhhOGVlZjdmMmM0NjBhOTE3OGY4NDYzNDYxJTJGb3JpZ2luYWwuanBnJTNGMTc4ODc2NjU4OD9peGxpYj1yYi00LjEuMSZ3PTQ0Jmg9NDQmZml0PWNyb3AmbWFzaz1jb3JuZXJzJmNvcm5lci1yYWRpdXM9OCZiZz1GRkZGRkYmYm9yZGVyPTIlMkNGRkZGRkYmZm09cG5nMzImcz01YjE0MDZmZjU2ZTZkOGRkNmE1MDk0MzhmY2VhNTM4Yw%26mark-x%3D186%26mark-y%3D515%26mark-w%3D40%26mark-h%3D40%26s%3D3d5eaa2e7285b0a15e8738d39a805de0?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9Q0xBVURFLm1kJTIwJUUzJTgxJUFCJUU2JTlCJUI4JUUzJTgxJTg0JUUzJTgxJUE2JUUzJTgyJTgyJUU1JUFFJTg4JUUzJTgyJTg5JUUzJTgyJThDJUUzJTgxJUFBJUUzJTgxJThCJUUzJTgxJUEzJUUzJTgxJTlGJUUzJTgxJUFFJUUzJTgxJUE3JUUzJTgwJTgxQ2xhdWRlJTIwQ29kZSUyMCVFMyU4MSVBRSUyMGhvb2tzJTIwJUUzJTgxJUE3JUU2JUFEJUEyJUUzJTgyJTgxJUUzJTgyJThCJUUzJTgxJTkzJUUzJTgxJUE4JUUzJTgxJUFCJUUzJTgxJTk3JUUzJTgxJTlGJnR4dC1hbGlnbj1sZWZ0JTJDdG9wJnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9NTYmdHh0LXBhZD0wJnM9NGVmYzg3ZmZhOGVjZjI5Mzk3MGZjN2QwNjFmMDUwNjg&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDB4ZW9uX2xhZ3VuYXMmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT0zNiZ0eHQtcGFkPTAmcz0wMmZkODVmMzZlNDEyODJlZWQxZjFiZThhZDUzMDgzMg&blend-x=242&blend-y=454&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&txt64=RU5TQVBJQSBFbmdpbmVlcmluZ-agquW8j-S8muekvg&txt-x=242&txt-y=539&txt-width=838&txt-clip=end%2Cellipsis&txt-color=%233A3C3C&txt-font=Hiragino%20Sans%20W6&txt-size=28&s=125a442435ea0a0afaca05a54ff3195f",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "experiment",
+   "name": "CLAUDE.md の決まりを「止める・知らせる・お願い」に仕分ける",
+   "guide": "guides/2026-12-04.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。コパイロットとクロード コードは、外のサービスとつながる入り口を広げました。",
+   "show": "要点①：Copilot と Claude Code が外部との接続口を拡大"
+  },
+  {
+   "say": "ジェミニは、会話の途中で、エーアイへの決まりと道具を変えられるようになりました。",
+   "show": "要点②：Gemini API、会話の途中で指示と道具を変更"
+  },
+  {
+   "say": "そして、守ってほしい決まりは、止めるものと知らせるものに分けるのがコツです。",
+   "show": "要点③：決まりは「止める」と「知らせる」に分ける"
+  },
+  {
+   "say": "今日やってみることは、クロード エムディーの決まりの仕分けです。十五分ほどでできます。",
+   "show": "今日やること：CLAUDE.md の決まりを仕分け（約15分）"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオでした。また明日お会いしましょう。",
+   "show": "AI Discovery & Build Radio　また明日"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-04.html",
+ "seconds": 431.209,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 8.688,
+   "show": "AI Discovery & Build Radio　12月4日の放送",
+   "part": 0
+  },
+  {
+   "start": 8.938,
+   "end": 16.518,
+   "show": "今日の注目：AIに外の道具や決まりを後からつなぐ",
+   "part": 0
+  },
+  {
+   "start": 16.768,
+   "end": 22.821,
+   "show": "GitHub Copilot、17サービスと新たに接続",
+   "part": 0
+  },
+  {
+   "start": 23.071,
+   "end": 31.183,
+   "show": "Gemini API、会話の途中でルールと道具を変更可能に",
+   "part": 0
+  },
+  {
+   "start": 31.433,
+   "end": 38.82,
+   "show": "後半：決まりを守らせる実践／新しい画像生成AI",
+   "part": 0
+  },
+  {
+   "start": 39.72,
+   "end": 47.622,
+   "show": "GitHub Copilot、17サービスと新たに接続可能に",
+   "part": 1
+  },
+  {
+   "start": 47.872,
+   "end": 57.27,
+   "show": "MCP＝AIと外部サービスをつなぐ共通の差し込み口",
+   "part": 1
+  },
+  {
+   "start": 57.52,
+   "end": 63.457,
+   "show": "GitHubが確認したMCPサーバー＝コネクター",
+   "part": 1
+  },
+  {
+   "start": 63.707,
+   "end": 72.26,
+   "show": "Trello・Todoist・Evernote などを追加",
+   "part": 1
+  },
+  {
+   "start": 72.51,
+   "end": 83.227,
+   "show": "アプリ・CLI・VS Codeから接続／全プランで公開プレビュー",
+   "part": 1
+  },
+  {
+   "start": 83.477,
+   "end": 93.697,
+   "show": "活用例：Todoistのタスクを開発の作業順に並べる",
+   "part": 1
+  },
+  {
+   "start": 94.597,
+   "end": 102.201,
+   "show": "Claude Code v2.1.335 リリース",
+   "part": 2
+  },
+  {
+   "start": 102.451,
+   "end": 112.465,
+   "show": "claude mcp add --web でコネクター登録（有料プラン）",
+   "part": 2
+  },
+  {
+   "start": 112.715,
+   "end": 123.754,
+   "show": "中断時に動く Interrupt フックを追加",
+   "part": 2
+  },
+  {
+   "start": 124.004,
+   "end": 129.641,
+   "show": "止めたのは人・別セッション・システムのどれかが分かる",
+   "part": 2
+  },
+  {
+   "start": 129.891,
+   "end": 138.312,
+   "show": "/claude-api harness-audit：古い書き方を点検し修正案",
+   "part": 2
+  },
+  {
+   "start": 138.562,
+   "end": 147.636,
+   "show": "活用例：自作エージェントを今のモデル向けに点検",
+   "part": 2
+  },
+  {
+   "start": 148.536,
+   "end": 158.362,
+   "show": "Gemini API、会話の途中で指示と道具を変更可能に",
+   "part": 3
+  },
+  {
+   "start": 158.612,
+   "end": 166.145,
+   "show": "従来：書き換えるとキャッシュがむだに",
+   "part": 3
+  },
+  {
+   "start": 166.395,
+   "end": 173.49,
+   "show": "新方式：system_input を途中にはさむ",
+   "part": 3
+  },
+  {
+   "start": 173.74,
+   "end": 182.906,
+   "show": "道具の追加・削除も可能／新しい指示が優先",
+   "part": 3
+  },
+  {
+   "start": 183.156,
+   "end": 192.265,
+   "show": "Gemini 4 の3モデル・プレビュー／追加料金なし",
+   "part": 3
+  },
+  {
+   "start": 192.515,
+   "end": 201.291,
+   "show": "活用例：閉店後は予約の道具だけ外す受付ボット",
+   "part": 3
+  },
+  {
+   "start": 202.191,
+   "end": 213.324,
+   "show": "Ai2、Molmo 3 を公開：立体の理解に対応",
+   "part": 4
+  },
+  {
+   "start": 213.574,
+   "end": 218.1,
+   "show": "距離・奥行き・面の向きを推定",
+   "part": 4
+  },
+  {
+   "start": 218.35,
+   "end": 225.132,
+   "show": "言葉で指した物を点・輪郭・3Dの箱で示す",
+   "part": 4
+  },
+  {
+   "start": 225.382,
+   "end": 233.645,
+   "show": "重み・データ・コードを公開／4Bと8B",
+   "part": 4
+  },
+  {
+   "start": 233.895,
+   "end": 241.359,
+   "show": "活用例：部屋の写真で模様がえの下調べ",
+   "part": 4
+  },
+  {
+   "start": 242.259,
+   "end": 251.969,
+   "show": "Qiita：守らせたい決まりを hooks で止めた話",
+   "part": 5
+  },
+  {
+   "start": 252.219,
+   "end": 259.209,
+   "show": "変更禁止のファイルを CLAUDE.md に記載",
+   "part": 5
+  },
+  {
+   "start": 259.459,
+   "end": 266.992,
+   "show": "長い作業やエラー修正の途中で書き換えられた",
+   "part": 5
+  },
+  {
+   "start": 267.242,
+   "end": 277.115,
+   "show": "PreToolUse で取り返しのつかない操作だけ止める",
+   "part": 5
+  },
+  {
+   "start": 277.365,
+   "end": 286.378,
+   "show": "それ以外は PostToolUse で知らせるだけ",
+   "part": 5
+  },
+  {
+   "start": 286.628,
+   "end": 295.758,
+   "show": "活用例：決まりを「止める」「知らせる」に分ける",
+   "part": 5
+  },
+  {
+   "start": 296.658,
+   "end": 305.789,
+   "show": "Black Forest Labs、FLUX 3.1 Image を公開",
+   "part": 6
+  },
+  {
+   "start": 306.039,
+   "end": 311.143,
+   "show": "生成も編集も約3秒",
+   "part": 6
+  },
+  {
+   "start": 311.393,
+   "end": 319.715,
+   "show": "塗った範囲だけ編集／複数の見本でそろえる",
+   "part": 6
+  },
+  {
+   "start": 319.965,
+   "end": 325.022,
+   "show": "画像内の文字を変更・翻訳",
+   "part": 6
+  },
+  {
+   "start": 325.272,
+   "end": 332.841,
+   "show": "API：1MP 1枚 $0.015〜$0.030",
+   "part": 6
+  },
+  {
+   "start": 333.091,
+   "end": 341.863,
+   "show": "活用例：背景だけ変えて季節の告知画像に",
+   "part": 6
+  },
+  {
+   "start": 342.763,
+   "end": 352.265,
+   "show": "今日の実験：CLAUDE.md の決まりを3つに仕分ける",
+   "part": 7
+  },
+  {
+   "start": 352.515,
+   "end": 360.154,
+   "show": "全部止める必要はない。まず仕分け",
+   "part": 7
+  },
+  {
+   "start": 360.404,
+   "end": 366.642,
+   "show": "Claude Code を開き、番組ページのプロンプトを送る",
+   "part": 7
+  },
+  {
+   "start": 366.892,
+   "end": 373.961,
+   "show": "決まりを表にし、取り返しがつくかで分類",
+   "part": 7
+  },
+  {
+   "start": 374.211,
+   "end": 379.072,
+   "show": "ファイルは変更しない",
+   "part": 7
+  },
+  {
+   "start": 379.322,
+   "end": 389.042,
+   "show": "「今の設定で止まるか」が空欄＝次の候補",
+   "part": 7
+  },
+  {
+   "start": 389.292,
+   "end": 395.391,
+   "show": "成功：全部の決まりが表に／ファイル変更なし",
+   "part": 7
+  },
+  {
+   "start": 396.291,
+   "end": 404.08,
+   "show": "要点①：Copilot と Claude Code が外部との接続口を拡大",
+   "part": 8
+  },
+  {
+   "start": 404.33,
+   "end": 410.647,
+   "show": "要点②：Gemini API、会話の途中で指示と道具を変更",
+   "part": 8
+  },
+  {
+   "start": 410.897,
+   "end": 416.962,
+   "show": "要点③：決まりは「止める」と「知らせる」に分ける",
+   "part": 8
+  },
+  {
+   "start": 417.212,
+   "end": 424.295,
+   "show": "今日やること：CLAUDE.md の決まりを仕分け（約15分）",
+   "part": 8
+  },
+  {
+   "start": 424.545,
+   "end": 430.609,
+   "show": "AI Discovery & Build Radio　また明日",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 39.72
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 39.72,
+   "end": 94.597
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 94.597,
+   "end": 148.536
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 148.536,
+   "end": 202.191
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 202.191,
+   "end": 242.259
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 242.259,
+   "end": 296.658
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 296.658,
+   "end": 342.763
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 342.763,
+   "end": 396.291
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 396.291,
+   "end": 431.209
+  }
+ ],
+ "made_at": "2026-12-04T07:17:13",
+ "tts": {
+  "provider": "azure",
+  "chars": 4896,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}
