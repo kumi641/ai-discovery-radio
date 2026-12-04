@@ -1,0 +1,842 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-01",
+ "title": "AIレビューは何人で見る？とAIの家計簿",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。十二月一日、火曜日の放送です。",
+   "show": "AI Discovery & Build Radio｜2026年12月1日（火）"
+  },
+  {
+   "say": "今日いちばん大事なことは、エーアイの仕事を「数えて」「何人かで見る」ことです。",
+   "show": "今日の要点：AIの仕事を数える・何人かで見る"
+  },
+  {
+   "say": "ギットハブは、何体ものエーアイにコードを見させて、結果をまとめる仕組みを公開しました。",
+   "show": "GitHub：複数のAIでコードレビュー"
+  },
+  {
+   "say": "ほかにも、紙の文書をデータに変える小さなエーアイや、エーアイへの頼み方のコツが届いています。",
+   "show": "文書を変換する小型AI、頼み方のコツも"
+  },
+  {
+   "say": "実験コーナーでは、クロード コードの使い方の家計簿をつけてみます。",
+   "show": "今日の実験：Claude Code の家計簿"
+  }
+ ],
+ "news": [
+  {
+   "label": "AIレビューは何人かで",
+   "points": [
+    "別々のAIが同じ変更を見る",
+    "違う種類のAIを混ぜると強い",
+    "結果は投票かまとめ役で整理",
+    "軽い・標準・念入りの3段階"
+   ],
+   "details": [
+    "1つのAIが不具合を見つける確率が6割なら、別々に2回見ると約84%、3回で約94%になる、という考え方です。",
+    "同じAIを繰り返すと3回ほどで効果が頭打ちになります。会社の違うAIを混ぜると、見落としの癖が違うので、より多く見つかりました。",
+    "投票は「何体が同じ指摘をしたか」で弱い指摘を消す方法です。まとめ役は、別の賢いAIが指摘を確かめて整理する方法で、手間はかかるが質が高いとしています。",
+    "作業の途中は安くて速い軽いレビュー、マージ前は念入りなレビュー、という使い分けを想定しています。"
+   ],
+   "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+   "lines": [
+    {
+     "say": "まずはギットハブからです。コードのチェックは、エーアイ一体より、何体かで見る方が強い、という話です。",
+     "show": "GitHub：AIレビューは複数で見る方が強い"
+    },
+    {
+     "say": "ギットハブ コパイロットのコードレビューでは、何体ものエーアイが、同じ変更を別々に見ています。",
+     "show": "複数のAIが同じ変更を別々にチェック"
+    },
+    {
+     "say": "一体が六割の確率で不具合を見つけるなら、二体で約八割四分、三体で約九割四分になる、という考え方です。",
+     "show": "1体60%→2体約84%→3体約94%"
+    },
+    {
+     "say": "ただし、同じエーアイを繰り返すと、見落とす場所も似てきます。違う会社のエーアイを混ぜると、もっと見つかりました。",
+     "show": "違う会社のAIを混ぜると見落としが減る"
+    },
+    {
+     "say": "最後は、何体が同じことを言ったかで数える「投票」か、別のエーアイが確かめて整理する「まとめ役」で、一つのレビューにします。",
+     "show": "投票 or まとめ役AIで1つに整理"
+    },
+    {
+     "say": "たとえば、大事な変更の前に、同じ差分をクロードと別の会社のエーアイに見せて、両方が言ったところから直すと面白そうです。",
+     "show": "使い方：2つのAIに見せて重なりから直す"
+    }
+   ],
+   "link": {
+    "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+    "site": "The GitHub Blog",
+    "description": "How Copilot code review combines independent AI reviewers to find more bugs with less noise.",
+    "image": "https://github.blog/wp-content/uploads/2026/11/85f849f54f3addc4e52244098b988f47a71aa707256a113882161675f9f1f1fe-1920x1080-1.png?fit=1920%2C1080",
+    "icon": "https://github.githubassets.com/favicon.ico"
+   },
+   "corner": "news",
+   "idea": "大事な変更をマージする前に、同じ差分をクロードと別の会社のAIに見せて、両方が指摘したところから直すと、見落としが減って面白そうです。",
+   "guide": "guides/2026-12-01.html#news-1"
+  },
+  {
+   "label": "文書をデータに変える小型AI",
+   "points": [
+    "文書の1ページを一度に変換",
+    "表・数式・読む順番も保つ",
+    "2Bと500Mの2サイズ",
+    "Apache 2.0 で公開"
+   ],
+   "details": [
+    "画像として見たページを、見出し・本文・表などの種類と並び順つきのデータに、1回で変えます。",
+    "細かい文字、複雑な表、数式、論文・決算資料・申込書・スライドなど、いろいろな文書に対応するとしています。",
+    "2B が最も正確で、500M は少しだけ精度を下げて、ずっと速く動きます。",
+    "商用でも使いやすい Apache 2.0 ライセンスです。モデルカードには、日本語などで前の版より大きく強くなったと書かれています。"
+   ],
+   "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+   "lines": [
+    {
+     "say": "次はアイビーエムです。文書のページを、表や順番を保ったままデータに変える、小さなエーアイが出ました。",
+     "show": "IBM：Granite Docling V2 公開"
+    },
+    {
+     "say": "名前はグラナイト ドックリング ブイツーです。ページを画像として見て、見出しや本文、表を、読む順番つきで取り出します。",
+     "show": "ページを見出し・本文・表に分けて変換"
+    },
+    {
+     "say": "細かい文字や複雑な表、数式、スライドなど、いろいろな文書に対応するとしています。",
+     "show": "表・数式・スライドなどに対応"
+    },
+    {
+     "say": "大きさは二種類で、正確さ重視の版と、少し精度を下げてずっと速く動く版があります。",
+     "show": "2B（正確）と500M（速い）"
+    },
+    {
+     "say": "結果はマークダウンなどに変えられます。マークダウンは、見出しや表を記号で書く、シンプルな文章の形式です。",
+     "show": "Markdown・HTML・JSON に変換可"
+    },
+    {
+     "say": "たとえば、紙のプリントや説明書を取り込んで、自分専用のエーアイに質問できる資料集にすると面白そうです。",
+     "show": "使い方：紙の資料をAIの資料集に"
+    }
+   ],
+   "link": {
+    "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+    "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+    "site": "huggingface.co",
+    "description": "A Blog post by IBM Granite on Hugging Face",
+    "image": "https://cdn-uploads.huggingface.co/production/uploads/63c64fdd77caf00391006211/w26nJ_bJx4XwNsIpoSSLJ.png",
+    "icon": null
+   },
+   "corner": "news",
+   "idea": "たとえば、紙の取扱説明書や学校のプリントをスキャンして、表や見出しを保ったままマークダウンにすると、自分用のAIに質問できる資料集が作れて面白そうです。",
+   "guide": "guides/2026-12-01.html#news-2"
+  },
+  {
+   "label": "頼むときは完了条件から",
+   "points": [
+    "条件は依頼の最初に書く",
+    "型1：成果物の形",
+    "型2：外から確かめられる状態",
+    "型3：やってはいけないこと"
+   ],
+   "details": [
+    "「何ができたら終わりか」が無いと、AIが止まる場所が毎回ずれます。筆者は、条件を先に書くと手直しの回数が平均2回前後から1回未満に減ったとしています。",
+    "何を、どこに、どの形で作るかを決めます。形が決まれば、進め方はAIが選べます。",
+    "「正しく動くこと」ではなく、「前提・操作・結果」の3点で、外から見て判定できる形にします。",
+    "「既存のファイルを上書きしない」など。筆者はこれを毎回3〜5個入れています。条件は全部で5〜8個までが目安です。"
+   ],
+   "url": "https://zenn.dev/aletheia_jp/articles/5324a1b82f7c5e",
+   "lines": [
+    {
+     "say": "ここからは実践ノウハウです。エーアイへの頼みごとは、「何ができたら終わりか」から書こう、という記事です。",
+     "show": "Zenn：依頼は「完了条件」から書く"
+    },
+    {
+     "say": "筆者は、手直しの原因をたどると、ほぼ毎回「完了の形を書いていない」ことだったそうです。",
+     "show": "手戻りの原因は完了条件の書き忘れ"
+    },
+    {
+     "say": "条件は三つの型で書きます。一つ目は、何を、どこに、どんな形で作るか。",
+     "show": "型1：成果物の形"
+    },
+    {
+     "say": "二つ目は、外から見て確かめられる状態。三つ目は、ファイルを上書きしない、などのやってはいけないことです。",
+     "show": "型2：確かめられる状態／型3：禁止事項"
+    },
+    {
+     "say": "「いい感じにまとめて」は、「見出しは三つまで、それぞれに根拠を一つ」のように、数や形に直します。",
+     "show": "形容詞は数・場所・形式・期限に直す"
+    },
+    {
+     "say": "条件を先に書くようにしてから、手直しは平均二回前後から一回未満に減ったそうです。",
+     "show": "手直し：平均2回前後→1回未満（筆者の記録）"
+    },
+    {
+     "say": "たとえば、頼む前に「これがそろえば即オーケー」を三行だけ書いて、依頼の頭に置くと面白そうです。",
+     "show": "使い方：「即OK」の3行を先に書く"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/aletheia_jp/articles/5324a1b82f7c5e",
+    "title": "AIエージェントへの依頼は「完了条件」から書く：受け入れ条件の3つの型と、曖昧な条件の直し方",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--17LTrBFV--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25B8%25E3%2581%25AE%25E4%25BE%259D%25E9%25A0%25BC%25E3%2581%25AF%25E3%2580%258C%25E5%25AE%258C%25E4%25BA%2586%25E6%259D%25A1%25E4%25BB%25B6%25E3%2580%258D%25E3%2581%258B%25E3%2582%2589%25E6%259B%25B8%25E3%2581%258F%25EF%25BC%259A%25E5%258F%2597%25E3%2581%2591%25E5%2585%25A5%25E3%2582%258C%25E6%259D%25A1%25E4%25BB%25B6%25E3%2581%25AE3%25E3%2581%25A4%25E3%2581%25AE%25E5%259E%258B%25E3%2581%25A8%25E3%2580%2581%25E6%259B%2596%25E6%2598%25A7%25E3%2581%25AA%25E6%259D%25A1%25E4%25BB%25B6%25E3%2581%25AE%25E7%259B%25B4%25E3%2581%2597%25E6%2596%25B9%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:aletheia-jp%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1hsUUJIT2dkVnZtRGRLaUNJOGFOUzIwSnBORmFhUWx6SGk5QXFMRERsZGFNV2ZBPXMyNTAtYw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "たとえば、エーアイに頼む前に「これがそろっていたら即OK」を3行だけ書いて、依頼文の頭に置くと、受け取りの手直しが減って面白そうです。",
+   "guide": "guides/2026-12-01.html#news-3"
+  },
+  {
+   "label": "エージェントの家計簿",
+   "points": [
+    "使い方と推定費用を記録",
+    "記録は自分のPCだけ",
+    "重いやり取りを見つけられる",
+    "Claude Code・Codex などに対応"
+   ],
+   "details": [
+    "セッションごとの推定費用、使った文字の量（トークン）、ツールを使った回数などを集計します。費用はトークン数と公開料金からの推定です。",
+    "Local only を選ぶと、記録は自分のパソコンに保存され、ブラウザで見られます。ただしプロンプトの本文も全文残るので、扱いに注意が必要です。",
+    "失敗したやり取り、いちばん長かったやり取り、たくさん読み込んだやり取りなどを目立たせて表示します。",
+    "Claude Code、Codex、Copilot CLI、Cursor などに対応。記録される内容はエージェントによって違うことがあります。"
+   ],
+   "url": "https://zenn.dev/mtanda/articles/20261201-agento11y-local-app",
+   "lines": [
+    {
+     "say": "続いては、クロード コードなどの使い方を、家計簿のように記録できる道具の紹介です。",
+     "show": "Zenn：エージェントの使い方を記録する"
+    },
+    {
+     "say": "グラファナ ラボが作る、無料で公開された道具で、名前はエージェント オー イレブン ワイです。",
+     "show": "Grafana Labs の OSS「agento11y」"
+    },
+    {
+     "say": "セッションごとに、だいたいいくらかかったか、どれだけ読んだり書いたりしたかを集計します。",
+     "show": "セッションごとの推定費用と量を集計"
+    },
+    {
+     "say": "ローカル オンリーを選ぶと、記録は自分のパソコンだけに残り、ブラウザで見られます。",
+     "show": "Local only：記録は自分のPCだけ"
+    },
+    {
+     "say": "失敗したやり取りや、いちばん重かったやり取りも目立たせてくれます。",
+     "show": "重い・失敗したやり取りを表示"
+    },
+    {
+     "say": "ただし、指示の本文も全部残ります。秘密の情報は、自分で気をつけて扱いましょう。",
+     "show": "注意：プロンプト本文も全文保存"
+    },
+    {
+     "say": "たとえば、一週間記録して、いちばん高くついたやり取りを一つ見直すと、自分の癖が分かって面白そうです。",
+     "show": "使い方：高くついたやり取りを見直す"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/mtanda/articles/20261201-agento11y-local-app",
+    "title": "コーディングエージェントのコストを Agent o11y の local app で可視化する",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--F04PtX4d--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2582%25B3%25E3%2583%25BC%25E3%2583%2587%25E3%2582%25A3%25E3%2583%25B3%25E3%2582%25B0%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25AE%25E3%2582%25B3%25E3%2582%25B9%25E3%2583%2588%25E3%2582%2592%2520Agent%2520o11y%2520%25E3%2581%25AE%2520local%2520app%2520%25E3%2581%25A7%25E5%258F%25AF%25E8%25A6%2596%25E5%258C%2596%25E3%2581%2599%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:mtanda%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzI5NTBiMzc4Y2MuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "たとえば、一週間記録して、いちばん高くついたやり取りを一つ見直すと、自分のエーアイの使い方の癖が分かって面白そうです。",
+   "guide": "guides/2026-12-01.html#news-4"
+  },
+  {
+   "label": "AIが書くサイトにAIレビュー",
+   "points": [
+    "毎日の更新をPR経由に変更",
+    "14日で23件の指摘",
+    "決めごと違反が7件で最多",
+    "繰り返す指摘は検査に移す"
+   ],
+   "details": [
+    "それまでは検査が通るとそのまま本番の枝に入れていました。日付ごとの枝に入れてPR（変更の提案）を作り、レビューを待つ形に変えました。",
+    "14本の毎日のPRに23件の指摘。画面を縮めると動きが止まる、など開いた直後には気づけない不具合も見つかりました。",
+    "CLAUDE.md に書いた決めごとをレビューの基準として読ませたところ、その違反の指摘が7件ありました。",
+    "5回指摘された決めごとは検査スクリプトに移し、それ以降その指摘は出なくなりました。"
+   ],
+   "url": "https://qiita.com/Subara3/items/e1bdc79c478a9bece874",
+   "lines": [
+    {
+     "say": "実践ノウハウの三つ目です。エーアイが毎日書くサイトに、エーアイのレビューを入れた記録です。",
+     "show": "Qiita：AIが書くサイトにAIレビュー"
+    },
+    {
+     "say": "筆者は、クロード コードの定期実行で、毎朝一ページずつ作品を増やすサイトを運営しています。",
+     "show": "Claude Code の定期実行で毎日更新"
+    },
+    {
+     "say": "そこにコードラビットという、変更を自動でチェックしてくれるエーアイのサービスを入れました。",
+     "show": "CodeRabbit を導入"
+    },
+    {
+     "say": "公開されたリポジトリなら無料なので、公開する前に、過去の記録から合言葉などを取り除いています。",
+     "show": "公開リポジトリは無料。公開前に秘密を掃除"
+    },
+    {
+     "say": "十四日間で二十三件の指摘があり、いちばん多いのは、クロード エムディーに書いた決めごとの違反でした。",
+     "show": "14日で23件。最多は決めごと違反7件"
+    },
+    {
+     "say": "五回指摘された決めごとは、機械の検査に移しました。すると、その指摘は出なくなったそうです。",
+     "show": "繰り返す指摘は検査スクリプトへ"
+    },
+    {
+     "say": "たとえば、自分の決めごとを、機械で確かめられるものとそうでないものに分けると、役割分担ができて面白そうです。",
+     "show": "使い方：決めごとを検査向き・レビュー向きに分ける"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/Subara3/items/e1bdc79c478a9bece874",
+    "title": "【CodeRabbit🥕】AIに193コミット書かせて放置していた毎日更新のサイトに、自動レビューを入れる回 - Qiita",
+    "site": "Qiita",
+    "description": "はじめに PULSEは、私がAIのベンチマーキングを兼ねて、１日１回更新させているサイトです。 PHPと素のJavaScriptとCanvasで作っていて、レビューを入れる前の11/5の時点で86ページありました。 Claude Codeのクラウドの定期実行（routin...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRmF2YXRhcnMyLmdpdGh1YnVzZXJjb250ZW50LmNvbSUyRnUlMkY1Nzk5MjY0OCUzRnYlM0Q0P2l4bGliPXJiLTQuMS4xJmFyPTElM0ExJmZpdD1jcm9wJm1hc2s9ZWxsaXBzZSZiZz1GRkZGRkYmZm09cG5nMzImcz1kYjcyOWI2ZDkwOTA1ODkyNmY1ZGM2Mzk3YTA0ZDM5Zg%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3D883139d47177755f6bd8854a11a893d2?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9JUUzJTgwJTkwQ29kZVJhYmJpdCVGMCU5RiVBNSU5NSVFMyU4MCU5MUFJJUUzJTgxJUFCMTkzJUUzJTgyJUIzJUUzJTgzJTlGJUUzJTgzJTgzJUUzJTgzJTg4JUU2JTlCJUI4JUUzJTgxJThCJUUzJTgxJTlCJUUzJTgxJUE2JUU2JTk0JUJFJUU3JUJEJUFFJUUzJTgxJTk3JUUzJTgxJUE2JUUzJTgxJTg0JUUzJTgxJTlGJUU2JUFGJThFJUU2JTk3JUE1JUU2JTlCJUI0JUU2JTk2JUIwJUUzJTgxJUFFJUUzJTgyJUI1JUUzJTgyJUE0JUUzJTgzJTg4JUUzJTgxJUFCJUUzJTgwJTgxJUU4JTg3JUFBJUU1JThCJTk1JUUzJTgzJUFDJUUzJTgzJTkzJUUzJTgzJUE1JUUzJTgzJUJDJUUzJTgyJTkyJUU1JTg1JUE1JUUzJTgyJThDJUUzJTgyJThCJUU1JTlCJTlFJnR4dC1hbGlnbj1sZWZ0JTJDdG9wJnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9NTYmdHh0LXBhZD0wJnM9ZGJhYWUzOTIzOWMwYWUzNGI2YjIxYjUxODQwYmFiMGU&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDBTdWJhcmEzJnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9MzYmdHh0LXBhZD0wJnM9ZmY2NDBlMjFmODk4MzJjNTMzYTEyMTI1MjY1NzEyYWY&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=7b1d0cea83d4e875f8f5394f69efac5c",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "たとえば、自分の CLAUDE.md の決めごとを「機械で確かめられるもの」と「レビューでしか見られないもの」に分けると、検査とレビューの役割分担ができて面白そうです。",
+   "guide": "guides/2026-12-01.html#news-5"
+  },
+  {
+   "label": "Canvaの自社画像AI",
+   "points": [
+    "Craft：配置を考えてから描く",
+    "Brush：デザインを直すAI",
+    "評価を学習に戻す",
+    "MCPでAIアシスタントから使える"
+   ],
+   "details": [
+    "Canva が一から作った初の自社モデル。読みやすさやコントラストなど9項目の採点基準を、学習に戻しています。Canva AI の Dream Lab で世界中から使えます。",
+    "デザインの文字や配置などを直すモデル。「Craft が絵を作り、Brush がその周りのデザインを整える」と説明しています。Pro プランで利用できます。",
+    "評価をいいね・よくないねだけでなく、エディタでの利用者の操作から好みを読み取っているとしています。",
+    "Canva の MCP（AIアシスタントと外部サービスをつなぐ共通の窓口）は一般提供になり、製品と同じ機能が使えるとしています。"
+   ],
+   "url": "https://latent.space/p/canva/",
+   "lines": [
+    {
+     "say": "最後はクリエイティブ エーアイです。キャンバが、自分たちで一から作った画像のエーアイについて語りました。",
+     "show": "Latent Space：Canva の自社画像AI"
+    },
+    {
+     "say": "画像を作るクラフトは、描く前に、文字や絵をどこに置くかを先に考えます。",
+     "show": "Craft：配置を計画してから描く"
+    },
+    {
+     "say": "読みやすさや色の差など、九つの点で採点して、その結果を学習に戻しているそうです。",
+     "show": "9項目の採点基準を学習に反映"
+    },
+    {
+     "say": "もう一つのブラッシュは、できたデザインの文字や配置を整えるエーアイです。",
+     "show": "Brush：デザインを整えるAI"
+    },
+    {
+     "say": "また、エーアイアシスタントから、つなぐ窓口を通してキャンバの機能を使えるようになったそうです。",
+     "show": "Canva の MCP が一般提供に"
+    },
+    {
+     "say": "インタビュー記事なので、細かい条件は公式のページで確かめてください。",
+     "show": "※インタビュー記事。条件は公式で確認"
+    },
+    {
+     "say": "たとえば、自分の曲や動画の告知画像を、文字の位置まで指定して作り、読みやすさを比べると面白そうです。",
+     "show": "使い方：文字入り告知画像を作り比べ"
+    }
+   ],
+   "link": {
+    "url": "https://latent.space/p/canva/",
+    "title": "How Canva Competes in the AI Era: Models, Evals & MCP — Latent Space",
+    "site": "Latent Space",
+    "description": "We talk to Canva’s head of AI Research about its new AI models: Craft, which plans and generates images; and Brush, which edits designs.",
+    "image": "https://latent.space/og/card/post/canva/426b879a91da9daf6c4b329d6b5844f389ea0593dab12ed88d54786b5b09c91f.png",
+    "icon": "https://latent.space/favicon.png"
+   },
+   "corner": "creative",
+   "idea": "たとえば、自分の曲や動画の告知画像を、タイトルの文字の位置まで指定して作らせ、文字が読みやすいか比べてみると面白そうです。",
+   "guide": "guides/2026-12-01.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "Local only で手元だけに記録",
+    "いちばん重いやり取りを探す",
+    "頼み方を直して2回目と比べる",
+    "本文も残るので秘密は扱わない"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md",
+   "lines": [
+    {
+     "say": "今日の実験です。クロード コードの家計簿をつけて、重い頼み方を一つ直してみましょう。",
+     "show": "今日の実験：Claude Code の家計簿"
+    },
+    {
+     "say": "まず、エージェント オー イレブン ワイを入れて、記録を手元だけに残すモードで、クロード コードを起動します。",
+     "show": "agento11y claude --local で起動"
+    },
+    {
+     "say": "いつもの頼み方で、小さな作業を一つ頼みます。終わったら、ブラウザで記録の画面を開きます。",
+     "show": "小さな作業を頼み、記録画面を開く"
+    },
+    {
+     "say": "推定の費用と、読み書きした量をメモして、いちばん重かったやり取りがなぜ重かったか、一行で書きます。",
+     "show": "費用と量をメモ、重かった理由を1行"
+    },
+    {
+     "say": "次に、読む場所を指定したり、完了条件を先に書いたりして、同じくらいの作業をもう一度頼みます。",
+     "show": "頼み方を直してもう一度"
+    },
+    {
+     "say": "二回の数字を並べられたら成功です。数字が下がらなくても、理由が一行書ければ合格です。",
+     "show": "成功：2回分の数字と理由1行"
+    },
+    {
+     "say": "記録には指示の本文も残ります。秘密の情報を使わない練習用のフォルダで試してください。",
+     "show": "注意：練習用フォルダで試す"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md",
+    "title": "agento11y/plugins/agento11y/README.md at main · grafana/agento11y",
+    "site": "GitHub",
+    "description": "Actually Useful Agent Observability. Contribute to grafana/agento11y development by creating an account on GitHub.",
+    "image": "https://opengraph.githubassets.com/e5b094a2462ae39f6e4af6b0c101219775d0acb09ad899d1eeecba73e5db0d8b/grafana/agento11y",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "experiment",
+   "name": "Claude Code の家計簿をつけて、重い頼み方を1つ直す",
+   "guide": "guides/2026-12-01.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。エーアイのレビューは、違う種類のエーアイで何回か見ると、見落としが減ります。",
+   "show": "要点1：違うAIで複数回レビュー"
+  },
+  {
+   "say": "頼むときは「何ができたら終わりか」を先に書く。そして、使った量は記録して振り返る。",
+   "show": "要点2：完了条件を先に／使った量を記録"
+  },
+  {
+   "say": "今日やってみることは、クロード コードの家計簿をつけて、重い頼み方を一つ直すことです。",
+   "show": "今日やること：家計簿をつけて1つ直す"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオ、また明日お会いしましょう。",
+   "show": "AI Discovery & Build Radio　また明日"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-01.html",
+ "seconds": 459.815,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 9.706,
+   "show": "AI Discovery & Build Radio｜2026年12月1日（火）",
+   "part": 0
+  },
+  {
+   "start": 9.956,
+   "end": 16.449,
+   "show": "今日の要点：AIの仕事を数える・何人かで見る",
+   "part": 0
+  },
+  {
+   "start": 16.699,
+   "end": 23.585,
+   "show": "GitHub：複数のAIでコードレビュー",
+   "part": 0
+  },
+  {
+   "start": 23.835,
+   "end": 31.268,
+   "show": "文書を変換する小型AI、頼み方のコツも",
+   "part": 0
+  },
+  {
+   "start": 31.518,
+   "end": 36.947,
+   "show": "今日の実験：Claude Code の家計簿",
+   "part": 0
+  },
+  {
+   "start": 37.846,
+   "end": 47.094,
+   "show": "GitHub：AIレビューは複数で見る方が強い",
+   "part": 1
+  },
+  {
+   "start": 47.344,
+   "end": 54.645,
+   "show": "複数のAIが同じ変更を別々にチェック",
+   "part": 1
+  },
+  {
+   "start": 54.895,
+   "end": 64.837,
+   "show": "1体60%→2体約84%→3体約94%",
+   "part": 1
+  },
+  {
+   "start": 65.087,
+   "end": 74.6,
+   "show": "違う会社のAIを混ぜると見落としが減る",
+   "part": 1
+  },
+  {
+   "start": 74.85,
+   "end": 85.0,
+   "show": "投票 or まとめ役AIで1つに整理",
+   "part": 1
+  },
+  {
+   "start": 85.25,
+   "end": 95.26,
+   "show": "使い方：2つのAIに見せて重なりから直す",
+   "part": 1
+  },
+  {
+   "start": 96.16,
+   "end": 105.116,
+   "show": "IBM：Granite Docling V2 公開",
+   "part": 2
+  },
+  {
+   "start": 105.366,
+   "end": 115.169,
+   "show": "ページを見出し・本文・表に分けて変換",
+   "part": 2
+  },
+  {
+   "start": 115.419,
+   "end": 122.428,
+   "show": "表・数式・スライドなどに対応",
+   "part": 2
+  },
+  {
+   "start": 122.678,
+   "end": 130.25,
+   "show": "2B（正確）と500M（速い）",
+   "part": 2
+  },
+  {
+   "start": 130.5,
+   "end": 139.794,
+   "show": "Markdown・HTML・JSON に変換可",
+   "part": 2
+  },
+  {
+   "start": 140.044,
+   "end": 148.847,
+   "show": "使い方：紙の資料をAIの資料集に",
+   "part": 2
+  },
+  {
+   "start": 149.747,
+   "end": 158.636,
+   "show": "Zenn：依頼は「完了条件」から書く",
+   "part": 3
+  },
+  {
+   "start": 158.886,
+   "end": 166.701,
+   "show": "手戻りの原因は完了条件の書き忘れ",
+   "part": 3
+  },
+  {
+   "start": 166.951,
+   "end": 174.414,
+   "show": "型1：成果物の形",
+   "part": 3
+  },
+  {
+   "start": 174.664,
+   "end": 183.818,
+   "show": "型2：確かめられる状態／型3：禁止事項",
+   "part": 3
+  },
+  {
+   "start": 184.068,
+   "end": 192.219,
+   "show": "形容詞は数・場所・形式・期限に直す",
+   "part": 3
+  },
+  {
+   "start": 192.469,
+   "end": 199.564,
+   "show": "手直し：平均2回前後→1回未満（筆者の記録）",
+   "part": 3
+  },
+  {
+   "start": 199.814,
+   "end": 208.306,
+   "show": "使い方：「即OK」の3行を先に書く",
+   "part": 3
+  },
+  {
+   "start": 209.206,
+   "end": 216.069,
+   "show": "Zenn：エージェントの使い方を記録する",
+   "part": 4
+  },
+  {
+   "start": 216.319,
+   "end": 223.344,
+   "show": "Grafana Labs の OSS「agento11y」",
+   "part": 4
+  },
+  {
+   "start": 223.594,
+   "end": 230.087,
+   "show": "セッションごとの推定費用と量を集計",
+   "part": 4
+  },
+  {
+   "start": 230.337,
+   "end": 237.2,
+   "show": "Local only：記録は自分のPCだけ",
+   "part": 4
+  },
+  {
+   "start": 237.45,
+   "end": 242.843,
+   "show": "重い・失敗したやり取りを表示",
+   "part": 4
+  },
+  {
+   "start": 243.093,
+   "end": 251.077,
+   "show": "注意：プロンプト本文も全文保存",
+   "part": 4
+  },
+  {
+   "start": 251.327,
+   "end": 260.019,
+   "show": "使い方：高くついたやり取りを見直す",
+   "part": 4
+  },
+  {
+   "start": 260.919,
+   "end": 268.719,
+   "show": "Qiita：AIが書くサイトにAIレビュー",
+   "part": 5
+  },
+  {
+   "start": 268.969,
+   "end": 276.785,
+   "show": "Claude Code の定期実行で毎日更新",
+   "part": 5
+  },
+  {
+   "start": 277.035,
+   "end": 283.666,
+   "show": "CodeRabbit を導入",
+   "part": 5
+  },
+  {
+   "start": 283.916,
+   "end": 291.866,
+   "show": "公開リポジトリは無料。公開前に秘密を掃除",
+   "part": 5
+  },
+  {
+   "start": 292.116,
+   "end": 299.932,
+   "show": "14日で23件。最多は決めごと違反7件",
+   "part": 5
+  },
+  {
+   "start": 300.182,
+   "end": 308.33,
+   "show": "繰り返す指摘は検査スクリプトへ",
+   "part": 5
+  },
+  {
+   "start": 308.58,
+   "end": 317.506,
+   "show": "使い方：決めごとを検査向き・レビュー向きに分ける",
+   "part": 5
+  },
+  {
+   "start": 318.406,
+   "end": 326.785,
+   "show": "Latent Space：Canva の自社画像AI",
+   "part": 6
+  },
+  {
+   "start": 327.035,
+   "end": 333.482,
+   "show": "Craft：配置を計画してから描く",
+   "part": 6
+  },
+  {
+   "start": 333.732,
+   "end": 341.151,
+   "show": "9項目の採点基準を学習に反映",
+   "part": 6
+  },
+  {
+   "start": 341.401,
+   "end": 347.245,
+   "show": "Brush：デザインを整えるAI",
+   "part": 6
+  },
+  {
+   "start": 347.495,
+   "end": 354.937,
+   "show": "Canva の MCP が一般提供に",
+   "part": 6
+  },
+  {
+   "start": 355.187,
+   "end": 360.95,
+   "show": "※インタビュー記事。条件は公式で確認",
+   "part": 6
+  },
+  {
+   "start": 361.2,
+   "end": 369.71,
+   "show": "使い方：文字入り告知画像を作り比べ",
+   "part": 6
+  },
+  {
+   "start": 370.61,
+   "end": 378.167,
+   "show": "今日の実験：Claude Code の家計簿",
+   "part": 7
+  },
+  {
+   "start": 378.417,
+   "end": 386.192,
+   "show": "agento11y claude --local で起動",
+   "part": 7
+  },
+  {
+   "start": 386.442,
+   "end": 394.937,
+   "show": "小さな作業を頼み、記録画面を開く",
+   "part": 7
+  },
+  {
+   "start": 395.187,
+   "end": 403.419,
+   "show": "費用と量をメモ、重かった理由を1行",
+   "part": 7
+  },
+  {
+   "start": 403.669,
+   "end": 412.036,
+   "show": "頼み方を直してもう一度",
+   "part": 7
+  },
+  {
+   "start": 412.286,
+   "end": 420.502,
+   "show": "成功：2回分の数字と理由1行",
+   "part": 7
+  },
+  {
+   "start": 420.752,
+   "end": 428.932,
+   "show": "注意：練習用フォルダで試す",
+   "part": 7
+  },
+  {
+   "start": 429.832,
+   "end": 438.176,
+   "show": "要点1：違うAIで複数回レビュー",
+   "part": 8
+  },
+  {
+   "start": 438.426,
+   "end": 446.713,
+   "show": "要点2：完了条件を先に／使った量を記録",
+   "part": 8
+  },
+  {
+   "start": 446.963,
+   "end": 453.93,
+   "show": "今日やること：家計簿をつけて1つ直す",
+   "part": 8
+  },
+  {
+   "start": 454.18,
+   "end": 459.215,
+   "show": "AI Discovery & Build Radio　また明日",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 37.846
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 37.846,
+   "end": 96.16
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 96.16,
+   "end": 149.747
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 149.747,
+   "end": 209.206
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 209.206,
+   "end": 260.919
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 260.919,
+   "end": 318.406
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 318.406,
+   "end": 370.61
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 370.61,
+   "end": 429.832
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 429.832,
+   "end": 459.815
+  }
+ ],
+ "made_at": "2026-12-01T07:16:40",
+ "tts": {
+  "provider": "azure",
+  "chars": 5077,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}

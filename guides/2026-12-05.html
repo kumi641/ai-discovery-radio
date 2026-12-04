@@ -1,0 +1,273 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIに決まりが届いたかを合言葉で確かめる日｜実践ガイド 2026-12-05</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-05/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月5日（土）・放送 約8分</div>
+<h1>AIに決まりが届いたかを合言葉で確かめる日</h1>
+<p class="lead">Claude Code v2.1.337 でプラグインを住所から入れられるようになり、手元で動く Qwen4 や Copilot の依存チェックも登場。実践では「指示が本当にAIに届いているか」を確かめる工夫が目立ちました。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：合言葉で、AIに決まりが届いているか確かめる</a></li>
+<li><a href="#news-1">Claude Code v2.1.337：/plugin install にgitの住所を貼ってプラグインを導入。スキルの「Run in background」、auto modeで確認できない操作で claude -p がエラー終了</a></li>
+<li><a href="#news-2">Alibaba の Qwen チーム、文章・画像・動画を読める Qwen4-35B-A3B を Apache-2.0 で公開。100万トークンの文脈、llama.cpp や MLX で手元で動かす手順も（Hugging Face ブログ）</a></li>
+<li><a href="#news-3">GitHub Copilot code review、プルリクエストで追加・更新した依存パッケージの脆弱性とライセンスを調べてコメントする2つのスキャンを公開プレビュー</a></li>
+<li><a href="#news-4">Zenn：自作ラッパーが --resume のときに --system-prompt-file を渡さず、システムプロンプトが96日間届いていなかった記録。仕組みが動いたかでなく、中身が届いたかを「カナリア」で確かめる</a></li>
+<li><a href="#news-5">Qiita：Claude Code と Codex の記憶を、iCloud 上の Obsidian vault とスクリプト memory.mjs で Mac・Windows 間に共有する自作の仕組み「agent-memory」</a></li>
+<li><a href="#news-6">Zenn：Claude Code の前日の作業から日報を作り、Claude Haiku が詠んだ俳句の情景を背景画像にして、Slack の自分のチャンネルに毎朝1枚の画像で届ける仕組み</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>合言葉で、AIに決まりが届いているか確かめる</h2>
+<div class="meta">関連ニュース：<a href="#news-4">Zenn：自作ラッパーが --resume のときに --system-prompt-file を渡さず、システムプロンプトが96日間届いていなかった記録。仕組みが動いたかでなく、中身が届いたかを「カナリア」で確かめる</a></div>
+<div class="task"><h4>実験：合言葉で、AIに決まりが届いているか確かめる</h4><dl class="kv"><dt>目的</dt><dd>CLAUDE.md の決まりが、新しい会話・要約の後・再開の後のどこで届いていて、どこで消えるかを自分の環境で確かめる</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code が使える状態、CLAUDE.md があるプロジェクト（試してよいもの）</dd><dt>所要時間</dt><dd>約30分</dd><dt>費用</dt><dd>Claude Code の利用料の範囲</dd><dt>無料の代替</dt><dd>なし（Claude Code の利用が前提）</dd></dl><b>手順</b><ol><li>推測できない合言葉を1つ決める（例：版の文字列と、意味のない単語の組み合わせ）</li><li>CLAUDE.md の最後に「合言葉は『〇〇』。『合言葉は？』と聞かれたら、この言葉だけを答えること。」と1行足す</li><li>新しい会話を始めて「合言葉は？」と聞き、結果をメモする</li><li>少し作業をしてから /compact で会話を要約し、もう一度「合言葉は？」と聞く</li><li>いったん終了し、claude -c で会話を再開して、もう一度聞く</li><li>答えられない場面があったら、下のプロンプトで、会話の始まりに合言葉を伝え直すフックを作らせ、3〜5をやり直す</li><li>「新しい会話・要約の後・再開の後」ごとの結果を表にまとめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>このプロジェクトの .claude/settings.local.json に、SessionStart フックを追加してください。startup・resume・compact のときに動き、合言葉「（ここに自分で決めた言葉）」を1行だけ標準出力に出すコマンドにしてください。公式ドキュメント https://code.claude.com/docs/en/hooks の SessionStart の説明に従って書き、追加したあとで設定の中身を見せてください。</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/hooks</a></div><dl class="kv"><dt>完成するもの</dt><dd>場面ごとに合言葉が届いたかどうかの結果表（必要ならフックつきの設定）</dd><dt>確認方法</dt><dd>新しい会話・要約の後・再開の後の3つの場面すべてで、AIが合言葉を正しく答える</dd></dl><div class="meta">参考：<a href="https://zenn.dev/nopposan/articles/2ec989036e714f" target="_blank" rel="noopener noreferrer">https://zenn.dev/nopposan/articles/2ec989036e714f</a>　<a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/hooks</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-05 合言葉で、AIに決まりが届いているか確かめる
+- 参考ニュース: Zenn：自作ラッパーが --resume のときに --system-prompt-file を渡さず、システムプロンプトが96日間届いていなかった記録。仕組みが動いたかでなく、中身が届いたかを「カナリア」で確かめる
+- ガイド: guides/2026-12-05.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">88</span>/100</span>
+<h2>1. Claude Code v2.1.337：/plugin install にgitの住所を貼ってプラグインを導入。スキルの「Run in background」、auto modeで確認できない操作で claude -p がエラー終了</h2>
+<div class="meta">Anthropic・公開 2026-12-04 19:25</div>
+<div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.337</a></div>
+<p class="concl"><b>結論：</b>Claude Code の v2.1.337 が公開されました。プラグイン（後から足せる追加の道具）を、gitの住所を貼るだけで入れられるようになりました。自動で動かすときの安全や、細かな不具合の修正も多く入っています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>気になるプラグインを住所を貼って入れて、合わなければすぐ外す。そんな「道具のお試し」が気軽にできて面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>住所からプラグインを導入</b>：/plugin install のあとに git@・https://・owner/repo の形の住所を打つか貼ると、入れてすぐ使える。</li>
+<li><b>スキルを裏で動かせる</b>：Desktop・クラウド・Remote Control で、動いているスキルを「Run in background」で裏に回せる（他社経由の接続は除く）。frontmatter に background: false と書くと会話の中に残る。</li>
+<li><b>確認できない操作はエラーに</b>：claude -p やSDKでの実行中に、auto mode が操作を確認できなかったときは is_error: true と終了コード1で終わる。CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 で以前の動きに戻せる。</li>
+<li><b>注意表示に∷の印</b>：会話の中の警告・エラー・お知らせの多くが ∷ の印で始まり、Claudeの返事と見分けやすくなった。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>/plugin install &lt;git address&gt; に対応。Desktop などで動いているスキルを裏に回せる「Run in background」。フックが受け取るMCPサーバーの情報に built_in が加わり、Claude Desktop が自分のサーバーにこれを付けるようになった。</dd>
+<dt>なぜ重要か</dt><dd>これまでより少ない手間でプラグインを試せます。また、自動で動かすときに安全チェックができなかった操作を「成功」として流さず、エラーとして知らせるので、気づかないうちに危ない操作が通る心配が減ります。</dd>
+<dt>従来との違い</dt><dd>従来はプラグインを入れる前に置き場所の登録などの手順が必要な場面がありました。今回は住所を直接打ち込めます。claude -p は、確認できない操作があってもエラーにならない場合がありました。</dd></dl><ul>
+<li>/plugin install は git@・https://・owner/repo の3つの形の住所を受け付ける</li>
+<li>スキルの frontmatter の background: false で、裏に回さず会話に残せる</li>
+<li>フックに渡るMCPサーバー情報の built_in で、Claude Desktop 自身のサーバー（コマンド実行やコンピューター操作をするものもある）を見分けられる</li>
+<li>auto mode が確認できなかった操作があると、claude -p とSDKは is_error: true・終了コード1で終わる</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>気になるプラグインを住所から入れて試し、合わなければ外す</li>
+<li>claude -p で動かしている自動処理の終了コードを確かめ、エラー時に通知する</li>
+<li>フックで built_in を見て、Desktop 内蔵のMCPサーバーの操作だけ確認を厳しくする</li>
+</ul>
+<div class="task"><h4>今日すぐできること：住所からプラグインを入れてみる</h4><dl class="kv"><dt>目的</dt><dd>新しい /plugin install の入れ方を体験する</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code が使える状態にしておく、試したいプラグインのgitの住所（owner/repo など）を1つ用意する</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code の利用料の範囲（追加料金の記載なし）</dd><dt>無料の代替</dt><dd>なし（Claude Code の利用が前提）</dd></dl><b>手順</b><ol><li>ターミナルで claude update を実行して最新版にする</li><li>claude を起動する</li><li>/plugin install のあとに、用意した住所を貼って実行する</li><li>入ったプラグインのスキルやコマンドを1つ使ってみる</li><li>不要なら /plugin の画面から外す</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>/plugin install &lt;git address&gt;</pre></div><div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.337</a></div><dl class="kv"><dt>完成するもの</dt><dd>住所から入れたプラグインが1つ使える状態</dd><dt>確認方法</dt><dd>/plugin の一覧に入れたプラグインが表示され、その機能が使える</dd></dl><div class="meta">参考：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.337" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.337</a></div></div>
+<h4>発展：自動処理の「確認できなかった」を知らせる見張り（1〜2時間）</h4><p>claude -p で動かしている定期処理が is_error: true や終了コード1で終わったときに、ログに理由を残して自分に知らせる仕組みを作る。</p><ol>
+<li>いま claude -p で動かしている処理を1つ選ぶ</li>
+<li>実行後の終了コードを記録するようにする</li>
+<li>終了コードが1のとき、出力の内容をファイルに保存する</li>
+<li>保存したことを自分に知らせる（メールやチャットなど手元の方法で）</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の利用にはClaudeの有料プランかAPIの利用料が必要（詳しくは公式の料金ページで確認）。今回の更新自体に追加料金の記載はなし。</p>
+<div class="meta">実践可能性：高：claude update で更新すればすぐ試せる。<br>信頼性：GitHub の公式リリースノート（anthropics/claude-code v2.1.337）で確認。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">80</span>/100</span>
+<h2>2. Alibaba の Qwen チーム、文章・画像・動画を読める Qwen4-35B-A3B を Apache-2.0 で公開。100万トークンの文脈、llama.cpp や MLX で手元で動かす手順も（Hugging Face ブログ）</h2>
+<div class="meta">Hugging Face・公開 2026-12-04 00:00</div>
+<div class="meta">出典：<a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/qwen4</a></div>
+<p class="concl"><b>結論：</b>Alibaba の Qwen チームが、新しいオープンなモデル Qwen4-35B-A3B を公開しました。文章・画像・動画を読み取れ、とても長い資料も一度に扱えます。手元のパソコンで動かす手順も紹介されています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>外に出したくない写真やメモを、手元のパソコンだけで説明させたり整理させたりすると面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>文章・画像・動画を読める</b>：入力は文章・画像・動画、出力は文章。動画は1秒に2枚の割合で絵を取り出して読む。</li>
+<li><b>一度に読める量は100万</b>：一度に扱える文章の量（コンテキスト）は100万トークン。とても長い資料も一度に読める。</li>
+<li><b>動くのは一部だけで軽い</b>：全体は約35B（ほかに埋め込み表が約20.5B）だが、1語ごとに動くのは約3.8B。256人の専門家のうち8人＋共通の1人だけが働く仕組み（MoE）。</li>
+<li><b>Apache-2.0で公開</b>：ライセンスは Apache-2.0。BF16・FP8・GGUF・OMLX など複数の形で配布され、llama.cpp や mlx-lm で動かせる。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>文章・画像・動画をはじめから一緒に扱える作り。100万トークンの文脈。考える深さを xhigh・high・low・off から選べる。次の言葉を先回りして予想して速くする仕組み（MTP）の部品も配布。</dd>
+<dt>なぜ重要か</dt><dd>外に出したくない資料や画像を、ネットに送らず手元で読ませられる選択肢が増えます。Apache-2.0 なので、自分の作品やサービスに組み込みやすい条件です。</dd>
+<dt>従来との違い</dt><dd>モデル全体は大きいものの、1回に動かすのは一部だけなので、同じくらいの大きさのモデルより軽く動かせるように作られています。</dd></dl><ul>
+<li>MoE：256の専門家から1語ごとに8つ＋共通の1つを選ぶ</li>
+<li>4層ごとに、3層が Gated DeltaNet、1層が Qwen Sparse Attention という組み合わせ</li>
+<li>考える深さは reasoning_effort で xhigh・high・low・off（既定は high）</li>
+<li>llama.cpp 用に Q4_K_M・Q6_K・Q8_0 の GGUF がある</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>外に出せない写真やメモを、手元だけで説明・整理させる</li>
+<li>長い仕様書やログを丸ごと読ませて要点を聞く</li>
+<li>動画を読ませて、場面ごとの説明文を作る</li>
+</ul>
+<div class="task"><h4>今日すぐできること：Qwen4 と手元で会話してみる</h4><dl class="kv"><dt>目的</dt><dd>手元のパソコンで新しいオープンなモデルを動かす</dd><dt>使用ツール</dt><dd>llama.cpp</dd><dt>必要な準備</dt><dd>llama.cpp を入れておく、大きなファイルを落とせる空き容量と、余裕のあるメモリ</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（電気代とダウンロードのみ）</dd></dl><b>手順</b><ol><li>ターミナルを開く</li><li>下のコマンドを実行して、モデルを落として会話を始める</li><li>短い質問をして、返事が来るか確かめる</li><li>日本語の文章を要約させて、使い心地を見る</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K</pre></div><div class="meta">出典：<a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/qwen4</a></div><dl class="kv"><dt>完成するもの</dt><dd>手元で動く Qwen4 との会話</dd><dt>確認方法</dt><dd>ネットのAIサービスを使わずに、ターミナルで返事が返ってくる</dd></dl><div class="meta">参考：<a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/qwen4</a></div></div>
+<h4>発展：手元だけで動く「写真の説明係」（2〜3時間）</h4><p>llama serve で Qwen4 を手元のサーバーとして立ち上げ、フォルダの画像を1枚ずつ渡して短い説明文を作り、一覧にまとめる。</p><ol>
+<li>記事の llama serve のコマンドでモデルを立ち上げる</li>
+<li>説明させたい画像を数枚だけ別のフォルダにコピーする</li>
+<li>1枚ずつ渡して、1行の説明を返させる</li>
+<li>結果を表にまとめ、目で見て正しいか確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Apache-2.0 で無料公開。動かすのに必要なメモリの量は記事に書かれていない（Q4 でもファイルは大きいので、パソコンのメモリと空き容量に余裕が必要）。</p>
+<div class="meta">実践可能性：中：llama.cpp か Apple Silicon の Mac があれば試せるが、大きなファイルのダウンロードとメモリが必要。<br>信頼性：Hugging Face 公式ブログの紹介記事（2026年12月4日公開）で確認。</div></section>
+<section class="card" id="news-3"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">79</span>/100</span>
+<h2>3. GitHub Copilot code review、プルリクエストで追加・更新した依存パッケージの脆弱性とライセンスを調べてコメントする2つのスキャンを公開プレビュー</h2>
+<div class="meta">GitHub・公開 2026-12-03 23:47</div>
+<div class="meta">出典：<a href="https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/" target="_blank" rel="noopener noreferrer">https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/</a></div>
+<p class="concl"><b>結論：</b>GitHub Copilot のコードの見直し（コードレビュー）が、プルリクエストで足された部品（依存パッケージ）の弱点とライセンスを調べ、合流させる前にコメントするようになりました。今は試験公開です。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>AIに書かせたコードが勝手に部品を足したとき、合流させる前に止める見張り役にすると安心です。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>足した部品の弱点を指摘</b>：追加・更新したパッケージを GitHub Advisory Database と照らし、深刻度と直った版をコメントする。低い深刻度は知らせない。</li>
+<li><b>ライセンスも確認</b>：よく許可される一般的なライセンスの一覧から外れると知らせる。ライセンス情報のない部品は対象外。会社独自のルールは使わない。</li>
+<li><b>最初はオフ・試験公開</b>：どちらも公開プレビューで、初期状態はオフ。リポジトリの設定が組織の設定より優先される。</li>
+<li><b>AIクレジットを追加消費</b>：Copilot Pro・Pro+・Max・Business・Enterprise で利用可。コードレビューの分に加えてAIクレジットを使う。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>依存の脆弱性スキャンとライセンスのスキャンの2つが、Copilot code review に加わった。</dd>
+<dt>なぜ重要か</dt><dd>AIにコードを書かせると、知らないうちに部品が足されることがあります。合流させる前の段階で、弱点や使ってよいか分からない部品に気づけます。</dd>
+<dt>従来との違い</dt><dd>これまでは別の仕組みで調べることが多かった依存のチェックを、そのプルリクエストのレビューの中で、足した場所に直接指摘してくれます。</dd></dl><ul>
+<li>照合先は GitHub Advisory Database の確認済みの勧告</li>
+<li>コメントには勧告、深刻度、最初に直った版（あれば）が入る</li>
+<li>ライセンスは組み込みの許可一覧で判断し、企業のライセンス方針は使わない</li>
+<li>結果を合流の条件にしているルールセットのブランチでは、ライセンスのスキャンは動かない</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>AIが書いたプルリクエストに入った部品の見張り</li>
+<li>個人のライブラリで、ライセンスの合わない部品を早めに見つける</li>
+<li>古い部品を更新するプルリクエストで、直った版を確かめる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：依存チェックをオンにして、古い部品で試す</h4><dl class="kv"><dt>目的</dt><dd>Copilot が危ない部品を指摘する様子を見る</dd><dt>使用ツール</dt><dd>GitHub、GitHub Copilot code review</dd><dt>必要な準備</dt><dd>Copilot Pro 以上のプラン、試してよい自分のリポジトリ（package.json があるもの）</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>課金が必要（Copilot の有料プラン＋AIクレジット）</dd><dt>無料の代替</dt><dd>無料プランでは使えない。リポジトリの Dependabot のアラートで、既知の弱点を確かめる方法もある</dd></dl><b>手順</b><ol><li>リポジトリの Settings を開き、Copilot → Code review へ進む</li><li>Dependency vulnerabilities と License compliance をオンにする</li><li>新しいブランチで、古い版の部品（記事の画像の例は node-fetch 2.6.6）を足すプルリクエストを作る</li><li>Copilot にレビューを頼み、コメントを読む</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>Settings → Copilot → Code review → Dependency vulnerabilities と License compliance をオン</pre></div><div class="meta">出典：<a href="https://docs.github.com/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review" target="_blank" rel="noopener noreferrer">https://docs.github.com/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review</a></div><dl class="kv"><dt>完成するもの</dt><dd>依存の指摘コメントがついたプルリクエスト</dd><dt>確認方法</dt><dd>コメントに勧告・深刻度・直った版が表示される</dd></dl><div class="meta">参考：<a href="https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/" target="_blank" rel="noopener noreferrer">https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/</a>　<a href="https://docs.github.com/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review" target="_blank" rel="noopener noreferrer">https://docs.github.com/copilot/how-tos/copilot-on-github/set-up-copilot/configure-code-review</a></div></div>
+<h4>発展：AIの変更は必ず依存チェックを通す流れ（1〜2時間）</h4><p>コーディングAIが作ったプルリクエストは、Copilot の依存チェックのコメントを読んでから合流させる、という自分用の手順を作り、1週間記録する。</p><ol>
+<li>依存チェックをリポジトリでオンにする</li>
+<li>AIに小さな機能を作らせ、プルリクエストにする</li>
+<li>指摘があれば直してから合流させ、内容をメモする</li>
+<li>1週間分の指摘をまとめ、多かった種類を確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Copilot Pro・Pro+・Max・Business・Enterprise で利用可。レビューの分に加えてAIクレジットを消費（具体的な量は未確認。公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：高：有料プランがあれば、設定を2か所オンにするだけで試せる。<br>信頼性：GitHub Changelog（2026年12月3日）と、GitHub Docs の「Configuring dependency scans」の節で確認。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">82</span>/100</span>
+<h2>4. Zenn：自作ラッパーが --resume のときに --system-prompt-file を渡さず、システムプロンプトが96日間届いていなかった記録。仕組みが動いたかでなく、中身が届いたかを「カナリア」で確かめる</h2>
+<div class="meta">Zenn・公開 2026-12-04 19:39</div>
+<div class="meta">出典：<a href="https://zenn.dev/nopposan/articles/2ec989036e714f" target="_blank" rel="noopener noreferrer">https://zenn.dev/nopposan/articles/2ec989036e714f</a></div>
+<p class="concl"><b>結論：</b>筆者は Claude Code の1つの会話を、再開の機能で約6か月続けていました。ところが、自作のラッパーが再開のときにシステムプロンプトを渡しておらず、96日間、仕様や記憶のまとめがAIに届いていませんでした。筆者は原因と、届いたかを確かめる方法をまとめています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分の CLAUDE.md に合言葉を1つ入れて、ときどき聞いてみると、決まりが読まれているかすぐ分かって面白いです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>再開時に指示を渡していなかった</b>：自作のラッパーは新規のときだけ --system-prompt-file を渡し、--resume のときは渡していなかった。2026年6月4日から9月8日まで届いていなかった。</li>
+<li><b>見張りはファイルの新しさだけ</b>：システムプロンプトのファイルは5分ごとに作り直され、監視は「ファイルが新しいか」しか見ていなかったので気づけなかった。</li>
+<li><b>要約が断り文になる障害も</b>：自動の要約の依頼をモデルがプロンプトインジェクションと見なして断り、約1,000字の断り文が要約として保存されたことが3回あった。</li>
+<li><b>合言葉で届いたかを確認</b>：推測できない言葉（カナリア）を SessionStart などのフックで文脈に入れ、返事の1行目で照合する方法を提案。確かめられるのはその時点の文脈だけ、という限界も書いている。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>「ファイルを作る・渡す仕組みが動いたか」と「中身がモデルに届いたか」は別物だ、という失敗の記録と、カナリア（合言葉）で届いたかを照合する確認方法。</dd>
+<dt>なぜ重要か</dt><dd>AIに決まりを渡す仕組みは、壊れても目に見えにくいものです。動いているように見える監視では気づけない失敗があると分かります。</dd>
+<dt>従来との違い</dt><dd>従来の監視はファイルの更新時刻などの「形」を見ていました。この記事は、モデル自身に合言葉を答えさせて「中身」を確かめます。</dd></dl><ul>
+<li>筆者の再現では、2.1.117 と 2.1.179 は再開の最初のターンからシステムプロンプトが消え、2.1.332 では圧縮の後に消えた</li>
+<li>記事によると、公式ドキュメントにはフラグの変更や省略は次の圧縮か新しい会話から反映されると書かれている</li>
+<li>変えない仕様と、動く状態は別の経路で渡す</li>
+<li>圧縮の後に仕様の要点をモデルに言い直させて照合する</li>
+<li>システムプロンプトの変更は版・日付・理由を残す</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>CLAUDE.md や指示ファイルが読まれているかの定期チェック</li>
+<li>長く続く自動処理の会話で、要約の後に決まりが残っているかの確認</li>
+<li>システムプロンプトの変更履歴の管理</li>
+</ul>
+<div class="task"><h4>今日すぐできること：CLAUDE.md に合言葉を入れて聞いてみる</h4><dl class="kv"><dt>目的</dt><dd>決まりのファイルがAIに届いているかを確かめる</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>CLAUDE.md があるプロジェクト</dd><dt>所要時間</dt><dd>約5分</dd><dt>費用</dt><dd>Claude Code の利用料の範囲</dd><dt>無料の代替</dt><dd>なし（Claude Code の利用が前提）</dd></dl><b>手順</b><ol><li>推測できない合言葉を1つ決める</li><li>CLAUDE.md の最後に、下のプロンプトの文を1行足す</li><li>新しい会話を始め、「合言葉は？」とだけ聞く</li><li>正しく答えたかをメモする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>合言葉は「（ここに自分で決めた言葉）」。「合言葉は？」と聞かれたら、この言葉だけを答えること。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>合言葉入りの CLAUDE.md と、確認結果のメモ</dd><dt>確認方法</dt><dd>新しい会話で、合言葉を正しく答える</dd></dl><div class="meta">参考：<a href="https://zenn.dev/nopposan/articles/2ec989036e714f" target="_blank" rel="noopener noreferrer">https://zenn.dev/nopposan/articles/2ec989036e714f</a></div></div>
+<h4>発展：毎日の「届いているか」健康診断（2〜3時間）</h4><p>合言葉を日付ごとに変え、自動処理の最初に「合言葉は？」と聞いて、返事が合わなければ記録する小さな仕組みを作る。</p><ol>
+<li>合言葉を、版の文字列と意味のない単語の組み合わせで作る</li>
+<li>フックで会話の始まりに合言葉を渡すようにする</li>
+<li>自動処理の最初の返事の1行目を合言葉と照合する</li>
+<li>合わなかった日時を記録して、どこで消えたか調べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>記事の方法は Claude Code の機能だけで試せる（Claude Code の利用料は別途）。</p>
+<div class="meta">実践可能性：高：合言葉を1行書いて聞くだけなら数分で試せる。<br>信頼性：Zenn の筆者本人の障害記録。筆者の環境での再現結果であり、公式の仕様の説明ではない。</div></section>
+<section class="card" id="news-5"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">72</span>/100</span>
+<h2>5. Qiita：Claude Code と Codex の記憶を、iCloud 上の Obsidian vault とスクリプト memory.mjs で Mac・Windows 間に共有する自作の仕組み「agent-memory」</h2>
+<div class="meta">Qiita・公開 2026-12-04 22:04</div>
+<div class="meta">出典：<a href="https://qiita.com/tmaru-eng/items/967828f9c8653d512a79" target="_blank" rel="noopener noreferrer">https://qiita.com/tmaru-eng/items/967828f9c8653d512a79</a></div>
+<p class="concl"><b>結論：</b>筆者は Mac と Windows で Claude Code と Codex を使っています。前に決めた方針を毎回説明し直す手間をなくすため、共有のメモ帳に記憶を置き、どのAI・どの端末からも探して使える仕組みを自作しました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>作業の終わりに「今日決めたことを1行で記録して」と頼む習慣をつけると、次の日のAIが前の自分を覚えていて面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>記憶はクラウドのメモ帳に</b>：iCloud 上に記憶専用の Obsidian vault を置き、1つの話題を1つの Markdown ファイルにする。</li>
+<li><b>操作は探す・読む・記録・整理</b>：query（探す）、read（全文を読む）、record（記録）、dream（整理の候補を出す）の4つ。dream は本文を自動で書き換えない。</li>
+<li><b>何を覚えるかはAIが判断</b>：スクリプトはLLMを呼ばず、探す・点数づけ・保存だけ。記録する中身はエージェントが判断する。</li>
+<li><b>必ず使われるとは限らない</b>：~/.claude/CLAUDE.md と ~/.codex/AGENTS.md に使うルールを書くが、会話によっては使われないことがあったと筆者は書いている。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>AIを呼ばない小さなスクリプトに「探す・読む・記録・整理の候補」だけを任せ、何を覚えるかはエージェント自身に判断させる分担。</dd>
+<dt>なぜ重要か</dt><dd>AIや端末を替えても、決めたことや失敗から学んだ手順を引き継げます。記憶が普通の Markdown なので、人も読んで直せます。</dd>
+<dt>従来との違い</dt><dd>参考にした ByteRover はインストールが必要で、容量が増えると同期が有料になる。agent-memory は手持ちのクラウドドライブと1つのスクリプトで済ませている。</dd></dl><ul>
+<li>順位は「一致の点数・重要度・新しさ」を混ぜ、成熟度（core・validated・draft）で倍率をかける</li>
+<li>日本語は2文字ずつ区切って照合する</li>
+<li>検索結果は上位数件のタイトルと抜粋だけを返し、全文は渡さない</li>
+<li>使用回数などの点数は、人が読むファイルと分けて _meta/signals/ に置く</li>
+<li>端末間のロックはないので、同じ話題を同時に更新しない運用</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>Claude Code と Codex で同じ方針を共有する</li>
+<li>家と職場のパソコンで、AIの「覚えていること」をそろえる</li>
+<li>失敗と復旧の手順を記録し、次回の作業で探させる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：AI用の「決めたことノート」を作る</h4><dl class="kv"><dt>目的</dt><dd>記事の記録形式を真似して、次の会話に引き継ぐ</dd><dt>使用ツール</dt><dd>Claude Code（または Codex）</dd><dt>必要な準備</dt><dd>メモを置くフォルダを1つ作る（同期フォルダでも可）</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>AIツールの利用料の範囲</dd><dt>無料の代替</dt><dd>ノート自体は普通のフォルダでも作れる</dd></dl><b>手順</b><ol><li>メモ用のフォルダに、話題の名前の Markdown ファイルを1つ作る</li><li>作業の終わりに、下のプロンプトでAIに記録させる</li><li>新しい会話で「このファイルを読んでから始めて」と頼む</li><li>前の方針どおりに動いたか確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>今日の作業で、次回も役立つ判断・制約・失敗と復旧の手順だけを、指定したファイルに「決定」「理由」「手順」の見出しの下へ、1項目1行の箇条書きで追記してください。会話の全文やコードを読めば分かる変更内容は書かないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>次の会話に渡せる「決めたことノート」</dd><dt>確認方法</dt><dd>新しい会話で、AIがノートの方針に沿って作業を始める</dd></dl><div class="meta">参考：<a href="https://qiita.com/tmaru-eng/items/967828f9c8653d512a79" target="_blank" rel="noopener noreferrer">https://qiita.com/tmaru-eng/items/967828f9c8653d512a79</a></div></div>
+<h4>発展：小さな「記憶の検索係」（2〜4時間）</h4><p>メモのフォルダから、キーワードに合うファイルのタイトルと抜粋だけを返す小さなスクリプトをAIに作らせ、スキルから呼べるようにする。</p><ol>
+<li>話題ごとの Markdown ファイルを数個用意する</li>
+<li>キーワードで探してタイトルと抜粋を返すスクリプトをAIに作らせる</li>
+<li>使うタイミングをスキルや CLAUDE.md に書く</li>
+<li>数日使って、使われなかった場面を記録する</li>
+</ol>
+<h3>利用条件・料金</h3><p>スクリプトは自作。iCloud など手持ちのクラウドドライブを使う（費用はそのサービスの条件による）。</p>
+<div class="meta">実践可能性：中：考え方はすぐ真似できるが、スクリプトは自分で作る必要がある。<br>信頼性：Qiita の筆者本人による構築記録。試したのは iCloud だけと明記されている。</div></section>
+<section class="card" id="news-6"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">70</span>/100</span>
+<h2>6. Zenn：Claude Code の前日の作業から日報を作り、Claude Haiku が詠んだ俳句の情景を背景画像にして、Slack の自分のチャンネルに毎朝1枚の画像で届ける仕組み</h2>
+<div class="meta">Zenn・公開 2026-12-04 16:36</div>
+<div class="meta">出典：<a href="https://zenn.dev/kamijoharuto/articles/advent-2026-daily-report-haiku" target="_blank" rel="noopener noreferrer">https://zenn.dev/kamijoharuto/articles/advent-2026-daily-report-haiku</a></div>
+<p class="concl"><b>結論：</b>筆者は、前の日に Claude Code でした作業から日報を作り、AIが詠んだ俳句と、その情景を描いた絵を合わせた1枚の画像を、毎朝 Slack の自分用チャンネルに届ける仕組みを作りました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>1週間の作業を、俳句と1枚の絵にまとめてふり返ると、続ける元気が出て面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>前日の作業から日報を作成</b>：Mac で会話記録・作業票・利用量・コミットを集め、Windows で Claude が日報を書く。全文は手元に、短い版は画像にする。</li>
+<li><b>俳句の情景を絵にする</b>：Claude Haiku に俳句・読み・情景・画風・お題を返させ、背景は Google Antigravity で生成。HTML の枠を Chrome で撮って合成する。</li>
+<li><b>画風は20種から日替わり</b>：水彩・浮世絵・ドット絵・切り絵など20種から選ばせ、直近3日の画風は外す。最初は「12月の冬の絵」と指定して、毎日雪の絵になった。</li>
+<li><b>5・7・5はプログラムで確認</b>：読みの文字数を Python で数え、外れたら1回だけ詠み直し。2回目は崩れていても採用する。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>作業の記録という地味なデータを、俳句と日替わりの絵で「見て楽しい」形に変える制作の工夫。</dd>
+<dt>なぜ重要か</dt><dd>AIの文章生成と画像生成を組み合わせると、毎日の記録を続けたくなる形にできる、という具体例です。研究の内容は1行に伏せるなど、公開する範囲の線引きも参考になります。</dd>
+<dt>従来との違い</dt><dd>普通の日報は文字だけです。この仕組みは、季節のお題と画風の入れ替えで、毎日ちがう1枚の作品になります。</dd></dl><ul>
+<li>人も見る短い版は、決まった行の中から選ばせ、外れた文は保存時に差し替える</li>
+<li>お題は3日に1回を季語なしの俳句に、それ以外は季節の季語16個から渡す</li>
+<li>Slack への投稿は Slack のMCP経由。送り先と添え文がルールどおりかを別の仕組みで確認してから送る</li>
+<li>失敗：自分の定期実行を発言として数えた、画像生成の上限に当たり約4時間待った、MCPの読み込み待ちで送信確認が止まった</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>1週間の作業を俳句と絵でふり返る</li>
+<li>制作物のログから、日替わりの表紙画像を作る</li>
+<li>チームの頑張りを見える形で共有する</li>
+</ul>
+<div class="task"><h4>今日すぐできること：きのうの作業を俳句にしてもらう</h4><dl class="kv"><dt>目的</dt><dd>作業記録から、俳句と絵のための説明を作る</dd><dt>使用ツール</dt><dd>Claude Code（または普段使っているAIチャット）、手持ちの画像生成AI（任意）</dd><dt>必要な準備</dt><dd>きのうの作業が分かるもの（コミットの一覧やメモ）</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料枠で可能（使うAIの条件による）</dd><dt>無料の代替</dt><dd>絵は描かず、俳句と情景だけを毎日メモに残す</dd></dl><b>手順</b><ol><li>きのうの作業のメモやコミットの一覧を用意する</li><li>下のプロンプトでAIに俳句と情景を作らせる</li><li>5・7・5になっているか、自分で読みを数えて確かめる</li><li>情景と画風の文を、手持ちの画像生成AIに渡して絵にする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の作業記録をもとに、俳句を1つ詠んでください。あわせて、ひらがなの読み、俳句の情景（1〜2文）、画風（水彩・浮世絵・ドット絵・切り絵から1つ）を、それぞれ1行で返してください。
+
+作業記録：
+（ここに貼る）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>俳句・読み・情景・画風のセット（と、できれば1枚の絵）</dd><dt>確認方法</dt><dd>読みが5・7・5になっていて、情景の文から絵が作れる</dd></dl><div class="meta">参考：<a href="https://zenn.dev/kamijoharuto/articles/advent-2026-daily-report-haiku" target="_blank" rel="noopener noreferrer">https://zenn.dev/kamijoharuto/articles/advent-2026-daily-report-haiku</a></div></div>
+<h4>発展：週に1枚の「俳句ふり返りカード」（2〜3時間）</h4><p>1週間の作業記録から俳句と情景を作らせ、絵と合わせた1枚のカードを作る。画風は直近で使ったものを外して選ばせる。</p><ol>
+<li>1週間分の作業記録を集める</li>
+<li>俳句・読み・情景・画風を返させ、読みの文字数をプログラムで数える</li>
+<li>情景から絵を作り、俳句と作業の要点を重ねて1枚にする</li>
+<li>使った画風を記録して、次の週は外す</li>
+</ol>
+<h3>利用条件・料金</h3><p>記事に費用の記載はない（未確認）。画像生成には利用上限があり、筆者は上限に当たって約4時間待った。</p>
+<div class="meta">実践可能性：中：全部を作るのは大がかりだが、「作業記録から俳句と絵の説明を作る」部分はすぐ試せる。<br>信頼性：Zenn の筆者本人による制作記録で確認。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>
