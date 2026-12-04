@@ -814,5 +814,53 @@
   "publisher": "Black Forest Labs",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+  "title": "Claude Code v2.1.337：/plugin install にgitの住所を貼ってプラグインを導入。スキルの「Run in background」、auto modeで確認できない操作で claude -p がエラー終了",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://huggingface.co/blog/qwen4",
+  "title": "Alibaba の Qwen チーム、文章・画像・動画を読める Qwen4-35B-A3B を Apache-2.0 で公開。100万トークンの文脈、llama.cpp や MLX で手元で動かす手順も（Hugging Face ブログ）",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+  "title": "GitHub Copilot code review、プルリクエストで追加・更新した依存パッケージの脆弱性とライセンスを調べてコメントする2つのスキャンを公開プレビュー",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://zenn.dev/nopposan/articles/2ec989036e714f",
+  "title": "Zenn：自作ラッパーが --resume のときに --system-prompt-file を渡さず、システムプロンプトが96日間届いていなかった記録。仕組みが動いたかでなく、中身が届いたかを「カナリア」で確かめる",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "合言葉で、AIに決まりが届いているか確かめる"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://qiita.com/tmaru-eng/items/967828f9c8653d512a79",
+  "title": "Qiita：Claude Code と Codex の記憶を、iCloud 上の Obsidian vault とスクリプト memory.mjs で Mac・Windows 間に共有する自作の仕組み「agent-memory」",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://zenn.dev/kamijoharuto/articles/advent-2026-daily-report-haiku",
+  "title": "Zenn：Claude Code の前日の作業から日報を作り、Claude Haiku が詠んだ俳句の情景を背景画像にして、Slack の自分のチャンネルに毎朝1枚の画像で届ける仕組み",
+  "publisher": "Zenn",
+  "corner": "creative",
+  "experiment": null
  }
 ]
