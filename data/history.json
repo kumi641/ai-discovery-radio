@@ -766,5 +766,53 @@
   "publisher": "ComfyUI",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+  "title": "GitHub Copilot、GitHubが確認したMCPサーバー「コネクター」に Azure DevOps・Trello・Todoist など17サービスを追加（公開プレビュー）",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+  "title": "Claude Code v2.1.335：MCPサーバーを claude.ai のコネクターに登録する claude mcp add --web、中断時の Interrupt フック、harness-audit を追加",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+  "title": "Google、Gemini API の Interactions API で、会話の途中にシステム指示と使える関数を変える system_input をプレビュー公開（プロンプトキャッシュを保ったまま）",
+  "publisher": "Google",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://huggingface.co/blog/allenai/molmo3",
+  "title": "Ai2、画像と動画を理解するオープンなモデル Molmo 3（4B・8B）を公開。奥行きや距離の推定、点・輪郭・3Dの箱での指し示しに対応し、学習データとコードも公開",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27",
+  "title": "Qiita：CLAUDE.md に書いても守られなかった変更禁止のルールを、Claude Code の hooks で止めた Unity 開発の記録。止めるのは取り返しのつかない操作だけ、残りは知らせるだけ",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": "CLAUDE.md の決まりを「止める・知らせる・お願い」に仕分ける"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://bfl.ai/blog/flux-3-1",
+  "title": "Black Forest Labs、画像の生成と編集を約3秒で行う FLUX 3.1 Image を公開。範囲を塗って直す編集、複数の見本でそろえる描写、文字の編集、最大16MPに対応",
+  "publisher": "Black Forest Labs",
+  "corner": "creative",
+  "experiment": null
  }
 ]

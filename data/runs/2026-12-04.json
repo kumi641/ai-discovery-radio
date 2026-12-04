@@ -1,0 +1,598 @@
+{
+ "date": "2026-12-04",
+ "made_at": "2026-12-04T07:17:13",
+ "seconds": 431.209,
+ "tts": {
+  "provider": "azure",
+  "chars": 4896,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 56,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.6
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 6,
+   "sec": 7.0
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.1
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 10.2
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 8,
+   "sec": 0.3
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.4
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 5.3
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 2.6
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 5.4
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.7
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.5
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.8
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.2
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.4
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.2
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.8
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.5
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.2
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.1
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.3
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_2f4e54ac26",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 13,
+    "reliability": 25,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "公式チェンジログと公式ドキュメントで確認でき、個人でも今日つないで試せる。"
+  },
+  {
+   "candidate_id": "c_708d098abf",
+   "fetched": true,
+   "scores": {
+    "practice": 28,
+    "novelty": 13,
+    "reliability": 25,
+    "relevance": 20
+   },
+   "selected": true,
+   "reason": "Claude Code の公式リリースノートで、MCP のコネクター登録や新しいフック、エージェントの点検機能を確認できた。"
+  },
+  {
+   "candidate_id": "c_507ce3c342",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 8,
+    "reliability": 20,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "要約から企業の管理画面向けの変更が中心と分かり、個人の実践につながりにくいので見送り。"
+  },
+  {
+   "candidate_id": "c_36c7f1e7a2",
+   "fetched": true,
+   "scores": {
+    "practice": 24,
+    "novelty": 16,
+    "reliability": 24,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "Google の公式ブログとドキュメントで仕組みと制限を確認でき、エージェント開発に直結する。"
+  },
+  {
+   "candidate_id": "c_0e28fd2de1",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 3,
+    "reliability": 20,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "企業向けプランのプレビュー終了の告知で、個人には影響が小さい。"
+  },
+  {
+   "candidate_id": "c_10f701649d",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 6,
+    "reliability": 15,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "CSV の大きなファイルの取り込み機能で、AI との関係が薄い。"
+  },
+  {
+   "candidate_id": "c_71405e64ef",
+   "fetched": true,
+   "scores": {
+    "practice": 6,
+    "novelty": 10,
+    "reliability": 22,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "ファッションブランド向けの製品で料金も非公開。同じ発表元の FLUX 3.1 を優先した。"
+  },
+  {
+   "candidate_id": "c_c794660dc5",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 16,
+    "reliability": 23,
+    "relevance": 12
+   },
+   "selected": true,
+   "reason": "重み・データ・コードが公開されたオープンなモデルで、デモやモデル配布ページも確認できた。"
+  },
+  {
+   "candidate_id": "c_60c4674200",
+   "fetched": true,
+   "scores": {
+    "practice": 26,
+    "novelty": 14,
+    "reliability": 23,
+    "relevance": 15
+   },
+   "selected": true,
+   "reason": "公式ブログとドキュメントで機能と料金を確認でき、制作にすぐ使える画像生成AI。"
+  },
+  {
+   "candidate_id": "c_d3dbdf2927",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 6,
+    "reliability": 14,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "データからグラフを提案するプラグインの紹介で、AI の話題とは言い切れず、過去にも関連回を扱った。"
+  },
+  {
+   "candidate_id": "c_692a4e7c5f",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 20,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "GitHub Actions のセキュリティ設定の変更で、AI との関係がない。"
+  },
+  {
+   "candidate_id": "c_a7ba952ed8",
+   "fetched": false,
+   "scores": {
+    "practice": 4,
+    "novelty": 4,
+    "reliability": 18,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "大企業どうしの提携の話で、個人の制作に使いにくい。"
+  },
+  {
+   "candidate_id": "c_d477ee79a8",
+   "fetched": true,
+   "scores": {
+    "practice": 14,
+    "novelty": 12,
+    "reliability": 22,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "音声認識の評価の話で興味深いが、今日は本数と分野のバランスを優先して見送り。"
+  },
+  {
+   "candidate_id": "c_42823a1970",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 4,
+    "reliability": 15,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "11月のまとめ記事で、個別の新しい情報が少ない。"
+  },
+  {
+   "candidate_id": "c_288c279da1",
+   "fetched": false,
+   "scores": {
+    "practice": 4,
+    "novelty": 3,
+    "reliability": 15,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "変更内容の説明がないアルファ版のリリース。"
+  },
+  {
+   "candidate_id": "c_a9e7718118",
+   "fetched": false,
+   "scores": {
+    "practice": 4,
+    "novelty": 3,
+    "reliability": 15,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "変更内容の説明がないアルファ版のリリース。"
+  },
+  {
+   "candidate_id": "c_c82ebf9496",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 14,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "AI と関係の薄いソフトの更新。"
+  },
+  {
+   "candidate_id": "c_69a7a6e56b",
+   "fetched": true,
+   "scores": {
+    "practice": 6,
+    "novelty": 16,
+    "reliability": 12,
+    "relevance": 16
+   },
+   "selected": false,
+   "reason": "大学の研究ブログの提案で、ツールはまだ公開されておらず、個人が試せない。"
+  },
+  {
+   "candidate_id": "c_64cff47a11",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 10,
+    "reliability": 18,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "量子計算の専門的な話で、個人の制作から遠い。"
+  },
+  {
+   "candidate_id": "c_ec02305e0a",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 8,
+    "reliability": 18,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "研究の考え方の説明で、実践につながりにくい。"
+  },
+  {
+   "candidate_id": "c_057639727e",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 6,
+    "reliability": 12,
+    "relevance": 17
+   },
+   "selected": false,
+   "reason": "役に立つ体験談だが、同じテーマの Qiita 記事を本編にし、こちらは実験の参考にした。"
+  },
+  {
+   "candidate_id": "c_9cb70ed4fd",
+   "fetched": true,
+   "scores": {
+    "practice": 27,
+    "novelty": 9,
+    "reliability": 15,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "実際の開発で決まりを「止める」と「知らせる」に分けた運用が具体的で、今日の実験につなげやすい。"
+  },
+  {
+   "candidate_id": "c_c93e6d7976",
+   "fetched": false,
+   "scores": {
+    "practice": 12,
+    "novelty": 6,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "要約から内容がはっきりせず、本数も足りているので見送り。"
+  },
+  {
+   "candidate_id": "c_89c5d2b005",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 10,
+    "reliability": 15,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "同じ発表元の Molmo 3 を優先した。"
+  },
+  {
+   "candidate_id": "c_0bc637d93d",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 4,
+    "reliability": 18,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "GitHub の製品紹介が中心で、同じ発表元のコネクターを優先した。"
+  },
+  {
+   "candidate_id": "c_97eeb16efc",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 6,
+    "reliability": 18,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "暗号の移行についての共同声明で、AI を使った制作の話ではない。"
+  },
+  {
+   "candidate_id": "c_472e764eb8",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 5,
+    "reliability": 18,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "有料プラン向けの一般利用者の機能で、関心領域から遠い。"
+  },
+  {
+   "candidate_id": "c_27013ee30f",
+   "fetched": true,
+   "scores": {
+    "practice": 8,
+    "novelty": 10,
+    "reliability": 18,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "研究用のベースモデルで、会話用には調整されていないため、個人がすぐ使いにくい。"
+  },
+  {
+   "candidate_id": "c_386f9e1a00",
+   "fetched": true,
+   "scores": {
+    "practice": 3,
+    "novelty": 12,
+    "reliability": 15,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "重みはまだ公開されておらず、とても大きく個人では動かせない。"
+  },
+  {
+   "candidate_id": "c_de23576704",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 4,
+    "reliability": 8,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "意見記事で、実践につながらない。"
+  },
+  {
+   "candidate_id": "c_96485fdd85",
+   "fetched": true,
+   "scores": {
+    "practice": 18,
+    "novelty": 4,
+    "reliability": 8,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "公式資料への参照がなく、過去にもスキルの回を扱った。"
+  },
+  {
+   "candidate_id": "c_f16e849615",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 10,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "二次情報の解説で、一次情報が候補にない。"
+  },
+  {
+   "candidate_id": "c_e095c6061f",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 4,
+    "reliability": 6,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "架空の物語で、実践につながらない。"
+  }
+ ],
+ "warnings": []
+}
