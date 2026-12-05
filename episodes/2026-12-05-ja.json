@@ -1,0 +1,842 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-05",
+ "title": "AIに決まりが届いたかを合言葉で確かめる日",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。今日は二〇二六年十二月五日、土曜日です。",
+   "show": "AI Discovery & Build Radio｜2026年12月5日（土）"
+  },
+  {
+   "say": "今日いちばん大事なのは、エーアイに渡したつもりの決まりが、本当に届いているかを確かめる話です。",
+   "show": "今日の注目：AIに決まりは本当に届いている？"
+  },
+  {
+   "say": "ほかにも、クロードコードの新しい版、手元のパソコンで動く新しいエーアイ、ギットハブの見張り役の新機能を紹介します。",
+   "show": "Claude Code新版・Qwen4・Copilotの依存チェック"
+  },
+  {
+   "say": "実践のコーナーでは、エーアイの記憶を共有する工夫と、俳句と絵つきで届く日報を取り上げます。",
+   "show": "AIの記憶の共有／俳句と絵つきの日報"
+  },
+  {
+   "say": "最後の実験では、合言葉を使って、エーアイに決まりが届いているかを確かめます。",
+   "show": "今日の実験：合言葉で届いたかを確かめる"
+  }
+ ],
+ "news": [
+  {
+   "label": "Claude Code v2.1.337",
+   "points": [
+    "住所からプラグインを導入",
+    "スキルを裏で動かせる",
+    "確認できない操作はエラーに",
+    "注意表示に∷の印"
+   ],
+   "details": [
+    "/plugin install のあとに git@・https://・owner/repo の形の住所を打つか貼ると、入れてすぐ使える。",
+    "Desktop・クラウド・Remote Control で、動いているスキルを「Run in background」で裏に回せる（他社経由の接続は除く）。frontmatter に background: false と書くと会話の中に残る。",
+    "claude -p やSDKでの実行中に、auto mode が操作を確認できなかったときは is_error: true と終了コード1で終わる。CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1 で以前の動きに戻せる。",
+    "会話の中の警告・エラー・お知らせの多くが ∷ の印で始まり、Claudeの返事と見分けやすくなった。"
+   ],
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+   "lines": [
+    {
+     "say": "まずはクロードコードの新しい版、バージョン ツー ポイント ワン ポイント サンビャクサンジュウナナです。プラグインを、住所を貼るだけで入れられるようになりました。",
+     "show": "Claude Code v2.1.337：住所を貼ってプラグイン導入"
+    },
+    {
+     "say": "プラグインとは、クロードコードに後から足せる追加の道具のことです。",
+     "show": "プラグイン＝後から足せる追加の道具"
+    },
+    {
+     "say": "ギットの住所や、ギットハブの「持ち主と名前」の形を打ち込むか貼れば、入れてすぐ使えます。",
+     "show": "/plugin install <git address>"
+    },
+    {
+     "say": "デスクトップ版やクラウドでは、動いているスキルを裏に回して、会話を続けられるようにもなりました。",
+     "show": "スキルを「Run in background」で裏に"
+    },
+    {
+     "say": "もう一つは安全の話です。自動モードで安全チェックができなかった操作があると、自動実行はエラーとして終わるようになりました。",
+     "show": "確認できない操作→claude -p はエラー終了"
+    },
+    {
+     "say": "気づかないうちに、危ない操作が通ってしまう心配が減ります。",
+     "show": "見落としを防ぐ変更"
+    },
+    {
+     "say": "たとえば、気になるプラグインを住所で入れて試し、合わなければすぐ外す。そんな道具のお試しが気軽になって面白そうですね。",
+     "show": "使い方：プラグインを気軽にお試し"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+    "title": "Release v2.1.337 · anthropics/claude-code",
+    "site": "GitHub",
+    "description": "What's changed\n\nAdded overflowY=\"scroll\" for a mod's pane, unbound chords in ui.key, a spinner for a running Progress, and clickable file paths in a mod's Markdown\nAdded /plugin install <git addres...",
+    "image": "https://opengraph.githubassets.com/87cd073b77aa139aeeecd3fe6e183b208f05bd5e5960ba125470011076e9f9bb/anthropics/claude-code/releases/tag/v2.1.337",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "news",
+   "idea": "気になるプラグインを住所を貼って入れて、合わなければすぐ外す。そんな「道具のお試し」が気軽にできて面白そうです。",
+   "guide": "guides/2026-12-05.html#news-1"
+  },
+  {
+   "label": "Qwen4が手元で動く",
+   "points": [
+    "文章・画像・動画を読める",
+    "一度に読める量は100万",
+    "動くのは一部だけで軽い",
+    "Apache-2.0で公開"
+   ],
+   "details": [
+    "入力は文章・画像・動画、出力は文章。動画は1秒に2枚の割合で絵を取り出して読む。",
+    "一度に扱える文章の量（コンテキスト）は100万トークン。とても長い資料も一度に読める。",
+    "全体は約35B（ほかに埋め込み表が約20.5B）だが、1語ごとに動くのは約3.8B。256人の専門家のうち8人＋共通の1人だけが働く仕組み（MoE）。",
+    "ライセンスは Apache-2.0。BF16・FP8・GGUF・OMLX など複数の形で配布され、llama.cpp や mlx-lm で動かせる。"
+   ],
+   "url": "https://huggingface.co/blog/qwen4",
+   "lines": [
+    {
+     "say": "次は、手元のパソコンでも動かせる新しいエーアイです。アリババのクウェンチームが、クウェン フォーを公開しました。",
+     "show": "Alibaba Qwen チームが Qwen4 を公開"
+    },
+    {
+     "say": "文章だけでなく、画像や動画も読み取れます。一度に覚えておける文章の量もとても多く、長い資料を丸ごと読めます。",
+     "show": "文章・画像・動画に対応、文脈は100万トークン"
+    },
+    {
+     "say": "中身は、たくさんの専門家の中から、毎回数人だけが働く仕組みです。",
+     "show": "MoE：専門家の一部だけが働く"
+    },
+    {
+     "say": "全体は大きくても、一回に動く部分は小さいので、軽く動くように作られています。",
+     "show": "全体約35B、1回に動くのは約3.8B"
+    },
+    {
+     "say": "条件はアパッチ ツー ポイント ゼロで、自分の作品にも組み込みやすい形です。手元で動かす手順も記事に載っています。",
+     "show": "Apache-2.0／llama.cpp・MLXの手順あり"
+    },
+    {
+     "say": "たとえば、外に出したくない写真やメモを、手元のパソコンだけで説明させたり整理させたりすると面白そうですね。",
+     "show": "使い方：外に出せない資料を手元で整理"
+    }
+   ],
+   "link": {
+    "url": "https://huggingface.co/blog/qwen4",
+    "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+    "site": "huggingface.co",
+    "description": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+    "image": "https://huggingface.co/blog/assets/qwen4/thumbnail.png",
+    "icon": null
+   },
+   "corner": "news",
+   "idea": "外に出したくない写真やメモを、手元のパソコンだけで説明させたり整理させたりすると面白そうです。",
+   "guide": "guides/2026-12-05.html#news-2"
+  },
+  {
+   "label": "Copilotが危ない部品を指摘",
+   "points": [
+    "足した部品の弱点を指摘",
+    "ライセンスも確認",
+    "最初はオフ・試験公開",
+    "AIクレジットを追加消費"
+   ],
+   "details": [
+    "追加・更新したパッケージを GitHub Advisory Database と照らし、深刻度と直った版をコメントする。低い深刻度は知らせない。",
+    "よく許可される一般的なライセンスの一覧から外れると知らせる。ライセンス情報のない部品は対象外。会社独自のルールは使わない。",
+    "どちらも公開プレビューで、初期状態はオフ。リポジトリの設定が組織の設定より優先される。",
+    "Copilot Pro・Pro+・Max・Business・Enterprise で利用可。コードレビューの分に加えてAIクレジットを使う。"
+   ],
+   "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+   "lines": [
+    {
+     "say": "三つ目です。ギットハブ コパイロットのコードの見直し機能が、危ない部品を見つけてくれるようになりました。",
+     "show": "Copilot code review が依存の弱点を指摘"
+    },
+    {
+     "say": "今のアプリは、ほかの人が作った部品をたくさん組み合わせて作ります。",
+     "show": "アプリは部品（パッケージ）の組み合わせ"
+    },
+    {
+     "say": "新しい部品を足す変更を出すと、その部品に知られた弱点がないか、使ってよい約束かを調べてコメントしてくれます。",
+     "show": "脆弱性とライセンスの2つのスキャン"
+    },
+    {
+     "say": "弱点があれば、直った版の番号も教えてくれます。",
+     "show": "深刻度と、直った版を表示"
+    },
+    {
+     "say": "今は試験公開で、最初はオフです。有料プランで使え、エーアイのクレジットを余分に使います。",
+     "show": "公開プレビュー・初期オフ・Pro以上"
+    },
+    {
+     "say": "たとえば、エーアイに書かせたコードが勝手に部品を足したとき、合流させる前に止める見張り役にすると安心ですね。",
+     "show": "使い方：AIが足した部品の見張り役"
+    }
+   ],
+   "link": {
+    "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+    "title": "Copilot code review: Dependency vulnerability and license compliance scans",
+    "site": "The GitHub Blog",
+    "description": "Copilot code review can now flag a risky dependency in the pull request that adds it, so you can fix it before you merge. Both scans are in public preview and subject to change.",
+    "image": "https://blog.github.com/media/changelog/copilot-code-review-dependency-scans/header.jpeg",
+    "icon": "https://blog.github.com/favicon.svg"
+   },
+   "corner": "news",
+   "idea": "AIに書かせたコードが勝手に部品を足したとき、合流させる前に止める見張り役にすると安心です。",
+   "guide": "guides/2026-12-05.html#news-3"
+  },
+  {
+   "label": "指示が96日届かなかった",
+   "points": [
+    "再開時に指示を渡していなかった",
+    "見張りはファイルの新しさだけ",
+    "要約が断り文になる障害も",
+    "合言葉で届いたかを確認"
+   ],
+   "details": [
+    "自作のラッパーは新規のときだけ --system-prompt-file を渡し、--resume のときは渡していなかった。2026年6月4日から9月8日まで届いていなかった。",
+    "システムプロンプトのファイルは5分ごとに作り直され、監視は「ファイルが新しいか」しか見ていなかったので気づけなかった。",
+    "自動の要約の依頼をモデルがプロンプトインジェクションと見なして断り、約1,000字の断り文が要約として保存されたことが3回あった。",
+    "推測できない言葉（カナリア）を SessionStart などのフックで文脈に入れ、返事の1行目で照合する方法を提案。確かめられるのはその時点の文脈だけ、という限界も書いている。"
+   ],
+   "url": "https://zenn.dev/nopposan/articles/2ec989036e714f",
+   "lines": [
+    {
+     "say": "ここからはエンジニアの実践ノウハウです。エーアイに渡したつもりの指示が、九十六日間届いていなかったという記録です。",
+     "show": "Zenn：指示が96日間届いていなかった"
+    },
+    {
+     "say": "筆者は、クロードコードの一つの会話を、再開の機能を使って約六か月続けていました。",
+     "show": "1つの会話を --resume で約6か月"
+    },
+    {
+     "say": "自作の道具が、最初の起動のときだけ決まりのファイルを渡し、再開のときは渡していませんでした。",
+     "show": "原因：再開時に指示ファイルを渡していない"
+    },
+    {
+     "say": "ファイルは五分ごとに作り直されていて、見張りは「ファイルが新しいか」しか見ていませんでした。だから気づけなかったのです。",
+     "show": "監視は「ファイルの新しさ」だけ"
+    },
+    {
+     "say": "教訓は、仕組みが動いたかではなく、中身がエーアイに届いたかを確かめることです。",
+     "show": "教訓：動いたか、ではなく届いたか"
+    },
+    {
+     "say": "そのために、推測できない合言葉を混ぜておき、エーアイの返事で照合する方法を紹介しています。",
+     "show": "合言葉（カナリア）で照合する"
+    },
+    {
+     "say": "たとえば、自分のクロード エムディーに合言葉を一つ入れて、ときどき聞いてみると、読まれているかすぐ分かって面白いですね。",
+     "show": "使い方：CLAUDE.mdに合言葉を1つ"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/nopposan/articles/2ec989036e714f",
+    "title": "Claude Code の --resume で、システムプロンプトが 96 日届いていなかった話",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--FmZ_6619--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%2520--resume%2520%25E3%2581%25A7%25E3%2580%2581%25E3%2582%25B7%25E3%2582%25B9%25E3%2583%2586%25E3%2583%25A0%25E3%2583%2597%25E3%2583%25AD%25E3%2583%25B3%25E3%2583%2597%25E3%2583%2588%25E3%2581%258C%252096%2520%25E6%2597%25A5%25E5%25B1%258A%25E3%2581%2584%25E3%2581%25A6%25E3%2581%2584%25E3%2581%25AA%25E3%2581%258B%25E3%2581%25A3%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:NoppoSan%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2RmMTUxZTlkMmUuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "自分の CLAUDE.md に合言葉を1つ入れて、ときどき聞いてみると、決まりが読まれているかすぐ分かって面白いです。",
+   "guide": "guides/2026-12-05.html#news-4"
+  },
+  {
+   "label": "AIの記憶を端末で共有",
+   "points": [
+    "記憶はクラウドのメモ帳に",
+    "操作は探す・読む・記録・整理",
+    "何を覚えるかはAIが判断",
+    "必ず使われるとは限らない"
+   ],
+   "details": [
+    "iCloud 上に記憶専用の Obsidian vault を置き、1つの話題を1つの Markdown ファイルにする。",
+    "query（探す）、read（全文を読む）、record（記録）、dream（整理の候補を出す）の4つ。dream は本文を自動で書き換えない。",
+    "スクリプトはLLMを呼ばず、探す・点数づけ・保存だけ。記録する中身はエージェントが判断する。",
+    "~/.claude/CLAUDE.md と ~/.codex/AGENTS.md に使うルールを書くが、会話によっては使われないことがあったと筆者は書いている。"
+   ],
+   "url": "https://qiita.com/tmaru-eng/items/967828f9c8653d512a79",
+   "lines": [
+    {
+     "say": "続いては、クロードとコーデックスの記憶を、マックとウィンドウズで共有する仕組みです。",
+     "show": "Qiita：ClaudeとCodexの記憶を端末間で共有"
+    },
+    {
+     "say": "エーアイやパソコンを替えるたびに、前に決めた方針を説明し直すのが面倒だったのがきっかけです。",
+     "show": "きっかけ：毎回の説明し直しが面倒"
+    },
+    {
+     "say": "記憶は、クラウドに置いたメモのフォルダに、話題ごとのファイルとして保存します。",
+     "show": "iCloud上のObsidian vaultに話題ごと保存"
+    },
+    {
+     "say": "道具は、探す、読む、記録する、整理の候補を出す、の四つだけです。",
+     "show": "query・read・record・dream の4操作"
+    },
+    {
+     "say": "何を覚えるかはエーアイが決め、道具は探して保存するだけ。この分担が分かりやすいところです。",
+     "show": "判断はAI、検索と保存はスクリプト"
+    },
+    {
+     "say": "ただ、指示を書いても、エーアイが必ず記憶を使うとは限らないと、筆者は正直に書いています。",
+     "show": "注意：必ず使われるとは限らない"
+    },
+    {
+     "say": "たとえば、作業の終わりに「今日決めたことを一行で記録して」と頼む習慣をつけると、次の日のエーアイが前の自分を覚えていて面白そうですね。",
+     "show": "使い方：毎日「決めたこと」を1行記録"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/tmaru-eng/items/967828f9c8653d512a79",
+    "title": "ClaudeとCodexの記憶を、複数端末で共有する仕組みを試してみた - Qiita",
+    "site": "Qiita",
+    "description": "はじめに こちらは エーピーコミュニケーションズ Advent Calendar 2026 5日目の記事です。 こんにちは、@tmaru-engです。 普段からAIエージェントについてはClaude CodeとCodexを、MacとWindowsの両方で使っていますが、同...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkYwJTJGMzkzOTkwNiUyRnByb2ZpbGUtaW1hZ2VzJTJGMTc5MzQ4NjM5OT9peGxpYj1yYi00LjEuMSZhcj0xJTNBMSZmaXQ9Y3JvcCZtYXNrPWVsbGlwc2UmYmc9RkZGRkZGJmZtPXBuZzMyJnM9OWFkMjhiMWVkMzkwNzNiMzlhMjg5ZWI0MzNjYjhkYzY%26blend-x%3D120%26blend-y%3D462%26blend-w%3D90%26blend-h%3D90%26blend-mode%3Dnormal%26mark64%3DaHR0cHM6Ly9xaWl0YS1vcmdhbml6YXRpb24taW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnMzLWFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkZxaWl0YS1vcmdhbml6YXRpb24taW1hZ2UlMkZiMGQ3ZGVkNzNhNjAzYjJkNjhkMDQyZDg2NWI0N2FkOGQ2OGZkOGY3JTJGb3JpZ2luYWwuanBnJTNGMTU4NjQ5NTY2Nj9peGxpYj1yYi00LjEuMSZ3PTQ0Jmg9NDQmZml0PWNyb3AmbWFzaz1jb3JuZXJzJmNvcm5lci1yYWRpdXM9OCZiZz1GRkZGRkYmYm9yZGVyPTIlMkNGRkZGRkYmZm09cG5nMzImcz1mMTYzMTBlM2JlN2FhZmFkNDAzNjMzZGVjMjk1NDlhYQ%26mark-x%3D186%26mark-y%3D515%26mark-w%3D40%26mark-h%3D40%26s%3Dc0880314b955104a40e043ee06b526bf?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9Q2xhdWRlJUUzJTgxJUE4Q29kZXglRTMlODElQUUlRTglQTglOTglRTYlODYlQjYlRTMlODIlOTIlRTMlODAlODElRTglQTQlODclRTYlOTUlQjAlRTclQUIlQUYlRTYlOUMlQUIlRTMlODElQTclRTUlODUlQjElRTYlOUMlODklRTMlODElOTklRTMlODIlOEIlRTQlQkIlOTUlRTclQjUlODQlRTMlODElQkYlRTMlODIlOTIlRTglQTklQTYlRTMlODElOTclRTMlODElQTYlRTMlODElQkYlRTMlODElOUYmdHh0LWFsaWduPWxlZnQlMkN0b3AmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT01NiZ0eHQtcGFkPTAmcz1kZGYyMmJmMDdjOGZmMGMyNmFlNDkxNDhmNTc2NjU5NQ&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDB0bWFydS1lbmcmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT0zNiZ0eHQtcGFkPTAmcz0xYTNhZjkwNzMyZWFhOTNjMjIyMGE0YTFjM2UyY2I0Yw&blend-x=242&blend-y=454&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&txt64=5qCq5byP5Lya56S-44Ko44O844OU44O844Kz44Of44Ol44OL44Kx44O844K344On44Oz44K6&txt-x=242&txt-y=539&txt-width=838&txt-clip=end%2Cellipsis&txt-color=%233A3C3C&txt-font=Hiragino%20Sans%20W6&txt-size=28&s=dad10135899643b9e2e19cb86b21daf2",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "作業の終わりに「今日決めたことを1行で記録して」と頼む習慣をつけると、次の日のAIが前の自分を覚えていて面白そうです。",
+   "guide": "guides/2026-12-05.html#news-5"
+  },
+  {
+   "label": "俳句と絵つきのAI日報",
+   "points": [
+    "前日の作業から日報を作成",
+    "俳句の情景を絵にする",
+    "画風は20種から日替わり",
+    "5・7・5はプログラムで確認"
+   ],
+   "details": [
+    "Mac で会話記録・作業票・利用量・コミットを集め、Windows で Claude が日報を書く。全文は手元に、短い版は画像にする。",
+    "Claude Haiku に俳句・読み・情景・画風・お題を返させ、背景は Google Antigravity で生成。HTML の枠を Chrome で撮って合成する。",
+    "水彩・浮世絵・ドット絵・切り絵など20種から選ばせ、直近3日の画風は外す。最初は「12月の冬の絵」と指定して、毎日雪の絵になった。",
+    "読みの文字数を Python で数え、外れたら1回だけ詠み直し。2回目は崩れていても採用する。"
+   ],
+   "url": "https://zenn.dev/kamijoharuto/articles/advent-2026-daily-report-haiku",
+   "lines": [
+    {
+     "say": "最後はクリエイティブエーアイです。毎朝、エーアイが作った日報が、俳句と絵つきで届く仕組みです。",
+     "show": "Zenn：俳句と絵つきのAI日報"
+    },
+    {
+     "say": "前の日にクロードコードでした作業を集めて、クロードが日報を書きます。",
+     "show": "前日の作業記録からClaudeが日報を作成"
+    },
+    {
+     "say": "さらにクロード ハイクが俳句を詠み、その情景をもとに背景の絵を作って、一枚の画像にしてスラックに送ります。",
+     "show": "Claude Haikuの俳句→情景の絵→Slackへ"
+    },
+    {
+     "say": "画風は二十種類から選ばせ、直近三日に使ったものは外します。最初は毎日、雪の絵ばかりになったそうです。",
+     "show": "画風は20種から日替わり"
+    },
+    {
+     "say": "五・七・五になっているかは、プログラムで読みの文字数を数えて確かめます。",
+     "show": "5・7・5はPythonで確認"
+    },
+    {
+     "say": "たとえば、一週間の作業を俳句と一枚の絵にまとめてふり返ると、続ける元気が出て面白そうですね。",
+     "show": "使い方：1週間を俳句と絵でふり返る"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/kamijoharuto/articles/advent-2026-daily-report-haiku",
+    "title": "【アドベントカレンダー4日目】AIで自分の日報を送ってもらうことで、自分の頑張りを楽しく可視化した話",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--uIyk5W_M--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E3%2580%2590%25E3%2582%25A2%25E3%2583%2589%25E3%2583%2599%25E3%2583%25B3%25E3%2583%2588%25E3%2582%25AB%25E3%2583%25AC%25E3%2583%25B3%25E3%2583%2580%25E3%2583%25BC4%25E6%2597%25A5%25E7%259B%25AE%25E3%2580%2591AI%25E3%2581%25A7%25E8%2587%25AA%25E5%2588%2586%25E3%2581%25AE%25E6%2597%25A5%25E5%25A0%25B1%25E3%2582%2592%25E9%2580%2581%25E3%2581%25A3%25E3%2581%25A6%25E3%2582%2582%25E3%2582%2589%25E3%2581%2586%25E3%2581%2593%25E3%2581%25A8%25E3%2581%25A7%25E3%2580%2581%25E8%2587%25AA%25E5%2588%2586%25E3%2581%25AE%25E9%25A0%2591%25E5%25BC%25B5%25E3%2582%258A%25E3%2582%2592%25E6%25A5%25BD%25E3%2581%2597%25E3%2581%258F%25E5%258F%25AF%25E8%25A6%2596%25E5%258C%2596%25E3%2581%2597%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%25AF%25E3%2582%258B%25E3%2581%2598%25E3%2582%2587%25E3%2583%25BC%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzE2YWQwMTA3YmEuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "creative",
+   "idea": "1週間の作業を、俳句と1枚の絵にまとめてふり返ると、続ける元気が出て面白そうです。",
+   "guide": "guides/2026-12-05.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "CLAUDE.mdに合言葉を1行",
+    "新規・要約後・再開後に聞く",
+    "消えたらフックで伝え直す",
+    "結果を表にまとめる"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://zenn.dev/nopposan/articles/2ec989036e714f",
+   "lines": [
+    {
+     "say": "今日の実験です。テーマは、合言葉で、エーアイに決まりが届いているかを確かめることです。",
+     "show": "今日の実験：合言葉で届いたかを確かめる"
+    },
+    {
+     "say": "まず、推測できない合言葉を決めて、クロードコードの決まりのファイルに一行で書きます。",
+     "show": "CLAUDE.mdに合言葉を1行足す"
+    },
+    {
+     "say": "次に、新しい会話で「合言葉は？」と聞きます。答えられれば、決まりは届いています。",
+     "show": "新しい会話で「合言葉は？」"
+    },
+    {
+     "say": "さらに、会話を要約して短くした後と、会話を再開した後にも、同じように聞いてみます。",
+     "show": "/compact の後、claude -c の後にも聞く"
+    },
+    {
+     "say": "答えられない場面があったら、会話の始まりに合言葉を伝え直す仕掛け、つまりフックを、クロードコードに作ってもらいます。",
+     "show": "消えたら SessionStart フックで伝え直す"
+    },
+    {
+     "say": "フックとは、決まったタイミングで自動で動く小さな命令のことです。",
+     "show": "フック＝決まった時に自動で動く命令"
+    },
+    {
+     "say": "どこで合言葉が消えるかが分かれば、決まりの渡し方を見直すきっかけになります。",
+     "show": "結果を表にして、渡し方を見直す"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/nopposan/articles/2ec989036e714f",
+    "title": "Claude Code の --resume で、システムプロンプトが 96 日届いていなかった話",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--FmZ_6619--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2581%25AE%2520--resume%2520%25E3%2581%25A7%25E3%2580%2581%25E3%2582%25B7%25E3%2582%25B9%25E3%2583%2586%25E3%2583%25A0%25E3%2583%2597%25E3%2583%25AD%25E3%2583%25B3%25E3%2583%2597%25E3%2583%2588%25E3%2581%258C%252096%2520%25E6%2597%25A5%25E5%25B1%258A%25E3%2581%2584%25E3%2581%25A6%25E3%2581%2584%25E3%2581%25AA%25E3%2581%258B%25E3%2581%25A3%25E3%2581%259F%25E8%25A9%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:NoppoSan%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2RmMTUxZTlkMmUuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "experiment",
+   "name": "合言葉で、AIに決まりが届いているか確かめる",
+   "guide": "guides/2026-12-05.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。エーアイに渡した決まりは、届いているかを確かめるまで安心できません。",
+   "show": "要点：決まりは「届いたか」まで確かめる"
+  },
+  {
+   "say": "クロードコードはプラグインが入れやすくなり、手元で動く新しいエーアイも登場しました。",
+   "show": "Claude Code新版／手元で動くQwen4"
+  },
+  {
+   "say": "ギットハブ コパイロットは、危ない部品を合流前に見つけてくれるようになりました。",
+   "show": "Copilotが依存の弱点を指摘"
+  },
+  {
+   "say": "今日やってみることは、決まりのファイルに合言葉を一行入れて、エーアイに聞いてみることです。",
+   "show": "今日やること：CLAUDE.mdに合言葉"
+  },
+  {
+   "say": "以上、エーアイ ディスカバリー アンド ビルド ラジオでした。また明日。",
+   "show": "AI Discovery & Build Radio　また明日"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-05.html",
+ "seconds": 461.11,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 10.47,
+   "show": "AI Discovery & Build Radio｜2026年12月5日（土）",
+   "part": 0
+  },
+  {
+   "start": 10.72,
+   "end": 18.517,
+   "show": "今日の注目：AIに決まりは本当に届いている？",
+   "part": 0
+  },
+  {
+   "start": 18.767,
+   "end": 28.536,
+   "show": "Claude Code新版・Qwen4・Copilotの依存チェック",
+   "part": 0
+  },
+  {
+   "start": 28.786,
+   "end": 36.617,
+   "show": "AIの記憶の共有／俳句と絵つきの日報",
+   "part": 0
+  },
+  {
+   "start": 36.867,
+   "end": 43.776,
+   "show": "今日の実験：合言葉で届いたかを確かめる",
+   "part": 0
+  },
+  {
+   "start": 44.676,
+   "end": 55.914,
+   "show": "Claude Code v2.1.337：住所を貼ってプラグイン導入",
+   "part": 1
+  },
+  {
+   "start": 56.164,
+   "end": 61.476,
+   "show": "プラグイン＝後から足せる追加の道具",
+   "part": 1
+  },
+  {
+   "start": 61.726,
+   "end": 69.122,
+   "show": "/plugin install <git address>",
+   "part": 1
+  },
+  {
+   "start": 69.372,
+   "end": 76.84,
+   "show": "スキルを「Run in background」で裏に",
+   "part": 1
+  },
+  {
+   "start": 77.09,
+   "end": 87.643,
+   "show": "確認できない操作→claude -p はエラー終了",
+   "part": 1
+  },
+  {
+   "start": 87.893,
+   "end": 92.881,
+   "show": "見落としを防ぐ変更",
+   "part": 1
+  },
+  {
+   "start": 93.131,
+   "end": 103.443,
+   "show": "使い方：プラグインを気軽にお試し",
+   "part": 1
+  },
+  {
+   "start": 104.343,
+   "end": 113.683,
+   "show": "Alibaba Qwen チームが Qwen4 を公開",
+   "part": 2
+  },
+  {
+   "start": 113.933,
+   "end": 124.164,
+   "show": "文章・画像・動画に対応、文脈は100万トークン",
+   "part": 2
+  },
+  {
+   "start": 124.414,
+   "end": 130.571,
+   "show": "MoE：専門家の一部だけが働く",
+   "part": 2
+  },
+  {
+   "start": 130.821,
+   "end": 138.032,
+   "show": "全体約35B、1回に動くのは約3.8B",
+   "part": 2
+  },
+  {
+   "start": 138.282,
+   "end": 148.177,
+   "show": "Apache-2.0／llama.cpp・MLXの手順あり",
+   "part": 2
+  },
+  {
+   "start": 148.427,
+   "end": 157.3,
+   "show": "使い方：外に出せない資料を手元で整理",
+   "part": 2
+  },
+  {
+   "start": 158.2,
+   "end": 166.473,
+   "show": "Copilot code review が依存の弱点を指摘",
+   "part": 3
+  },
+  {
+   "start": 166.723,
+   "end": 172.417,
+   "show": "アプリは部品（パッケージ）の組み合わせ",
+   "part": 3
+  },
+  {
+   "start": 172.667,
+   "end": 181.832,
+   "show": "脆弱性とライセンスの2つのスキャン",
+   "part": 3
+  },
+  {
+   "start": 182.082,
+   "end": 186.503,
+   "show": "深刻度と、直った版を表示",
+   "part": 3
+  },
+  {
+   "start": 186.753,
+   "end": 195.167,
+   "show": "公開プレビュー・初期オフ・Pro以上",
+   "part": 3
+  },
+  {
+   "start": 195.417,
+   "end": 204.163,
+   "show": "使い方：AIが足した部品の見張り役",
+   "part": 3
+  },
+  {
+   "start": 205.063,
+   "end": 214.912,
+   "show": "Zenn：指示が96日間届いていなかった",
+   "part": 4
+  },
+  {
+   "start": 215.162,
+   "end": 222.457,
+   "show": "1つの会話を --resume で約6か月",
+   "part": 4
+  },
+  {
+   "start": 222.707,
+   "end": 230.375,
+   "show": "原因：再開時に指示ファイルを渡していない",
+   "part": 4
+  },
+  {
+   "start": 230.625,
+   "end": 240.382,
+   "show": "監視は「ファイルの新しさ」だけ",
+   "part": 4
+  },
+  {
+   "start": 240.632,
+   "end": 247.194,
+   "show": "教訓：動いたか、ではなく届いたか",
+   "part": 4
+  },
+  {
+   "start": 247.444,
+   "end": 255.217,
+   "show": "合言葉（カナリア）で照合する",
+   "part": 4
+  },
+  {
+   "start": 255.467,
+   "end": 264.614,
+   "show": "使い方：CLAUDE.mdに合言葉を1つ",
+   "part": 4
+  },
+  {
+   "start": 265.514,
+   "end": 272.249,
+   "show": "Qiita：ClaudeとCodexの記憶を端末間で共有",
+   "part": 5
+  },
+  {
+   "start": 272.499,
+   "end": 280.099,
+   "show": "きっかけ：毎回の説明し直しが面倒",
+   "part": 5
+  },
+  {
+   "start": 280.349,
+   "end": 286.587,
+   "show": "iCloud上のObsidian vaultに話題ごと保存",
+   "part": 5
+  },
+  {
+   "start": 286.837,
+   "end": 293.411,
+   "show": "query・read・record・dream の4操作",
+   "part": 5
+  },
+  {
+   "start": 293.661,
+   "end": 301.876,
+   "show": "判断はAI、検索と保存はスクリプト",
+   "part": 5
+  },
+  {
+   "start": 302.126,
+   "end": 310.065,
+   "show": "注意：必ず使われるとは限らない",
+   "part": 5
+  },
+  {
+   "start": 310.315,
+   "end": 321.794,
+   "show": "使い方：毎日「決めたこと」を1行記録",
+   "part": 5
+  },
+  {
+   "start": 322.694,
+   "end": 331.259,
+   "show": "Zenn：俳句と絵つきのAI日報",
+   "part": 6
+  },
+  {
+   "start": 331.509,
+   "end": 337.108,
+   "show": "前日の作業記録からClaudeが日報を作成",
+   "part": 6
+  },
+  {
+   "start": 337.358,
+   "end": 346.096,
+   "show": "Claude Haikuの俳句→情景の絵→Slackへ",
+   "part": 6
+  },
+  {
+   "start": 346.346,
+   "end": 355.883,
+   "show": "画風は20種から日替わり",
+   "part": 6
+  },
+  {
+   "start": 356.133,
+   "end": 362.498,
+   "show": "5・7・5はPythonで確認",
+   "part": 6
+  },
+  {
+   "start": 362.748,
+   "end": 370.931,
+   "show": "使い方：1週間を俳句と絵でふり返る",
+   "part": 6
+  },
+  {
+   "start": 371.831,
+   "end": 379.99,
+   "show": "今日の実験：合言葉で届いたかを確かめる",
+   "part": 7
+  },
+  {
+   "start": 380.24,
+   "end": 387.323,
+   "show": "CLAUDE.mdに合言葉を1行足す",
+   "part": 7
+  },
+  {
+   "start": 387.573,
+   "end": 395.594,
+   "show": "新しい会話で「合言葉は？」",
+   "part": 7
+  },
+  {
+   "start": 395.844,
+   "end": 403.396,
+   "show": "/compact の後、claude -c の後にも聞く",
+   "part": 7
+  },
+  {
+   "start": 403.646,
+   "end": 412.985,
+   "show": "消えたら SessionStart フックで伝え直す",
+   "part": 7
+  },
+  {
+   "start": 413.235,
+   "end": 418.535,
+   "show": "フック＝決まった時に自動で動く命令",
+   "part": 7
+  },
+  {
+   "start": 418.785,
+   "end": 425.024,
+   "show": "結果を表にして、渡し方を見直す",
+   "part": 7
+  },
+  {
+   "start": 425.924,
+   "end": 433.794,
+   "show": "要点：決まりは「届いたか」まで確かめる",
+   "part": 8
+  },
+  {
+   "start": 434.044,
+   "end": 440.733,
+   "show": "Claude Code新版／手元で動くQwen4",
+   "part": 8
+  },
+  {
+   "start": 440.983,
+   "end": 447.001,
+   "show": "Copilotが依存の弱点を指摘",
+   "part": 8
+  },
+  {
+   "start": 447.251,
+   "end": 454.427,
+   "show": "今日やること：CLAUDE.mdに合言葉",
+   "part": 8
+  },
+  {
+   "start": 454.677,
+   "end": 460.51,
+   "show": "AI Discovery & Build Radio　また明日",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 44.676
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 44.676,
+   "end": 104.343
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 104.343,
+   "end": 158.2
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 158.2,
+   "end": 205.063
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 205.063,
+   "end": 265.514
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 265.514,
+   "end": 322.694
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 322.694,
+   "end": 371.831
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 371.831,
+   "end": 425.924
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 425.924,
+   "end": 461.11
+  }
+ ],
+ "made_at": "2026-12-05T07:17:56",
+ "tts": {
+  "provider": "azure",
+  "chars": 5133,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}
