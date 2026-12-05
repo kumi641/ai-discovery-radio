@@ -1,0 +1,812 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-03",
+ "title": "許可していないのに動く？AI自動化の落とし穴",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。十二月三日、木曜日の放送です。",
+   "show": "AI Discovery & Build Radio 12月3日（木）"
+  },
+  {
+   "say": "今日いちばん大事なのは、エーアイに仕事を自動で任せるときの、見えない落とし穴です。",
+   "show": "今日の主役：AI自動化の見えない落とし穴"
+  },
+  {
+   "say": "クロード コードの使用量の九十九パーセントが入力だった話と、許可していない道具が動いた話を取り上げます。",
+   "show": "使用量の99%は入力／許可外の道具が動いた話"
+  },
+  {
+   "say": "ほかに、ギットハブの使用量の新しい見え方、ブラウザを操作するオープンなエーアイ、画像生成ツールの更新もお届けします。",
+   "show": "GitHubの使用量API、MolmoWeb 2、ComfyUIも"
+  }
+ ],
+ "news": [
+  {
+   "label": "Claude Code 2.1.334",
+   "points": [
+    "自動要約の大きさを/configで",
+    "1Mモデルは約400Kで要約",
+    "REVIEW.mdをフォルダごとに"
+   ],
+   "details": [
+    "/config に Auto-compact window の行が加わり、/autocompact が設定する大きさを見て変えられる。",
+    "一度に100万トークン覚えられる多くのモデルで、自動要約の目安が約40万近くに変わる（順次展開。-p や SDK も対象）。",
+    "手元の /code-review が、変更のあるフォルダより上の階層にある REVIEW.md にも従うようになった。"
+   ],
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+   "lines": [
+    {
+     "say": "まずは、指示すると自分で手順を考えて作業を進めてくれるエーアイ、クロード コードの新しい版、二点一点三三四です。",
+     "show": "Claude Code v2.1.334"
+    },
+    {
+     "say": "ひとことで言うと、会話が長くなったときに自動でまとめるタイミングを、見て変えやすくなりました。",
+     "show": "結論：自動要約のタイミングを見て変えやすく"
+    },
+    {
+     "say": "クロード コードは会話が長くなると、昔のやりとりを短い要約にまとめて、覚えておく量を減らします。",
+     "show": "長い会話は自動で要約される"
+    },
+    {
+     "say": "今回、設定画面のコンフィグに、その要約を始める大きさを見て変えられる行が加わりました。",
+     "show": "/config に Auto-compact window の行"
+    },
+    {
+     "say": "また、一度にたくさん覚えられるモデルでは、要約の目安が約四十万トークン近くに変わります。トークンは、エーアイが文章を数える単位です。",
+     "show": "1Mモデルの自動要約は約400K近くに（順次）"
+    },
+    {
+     "say": "ほかに、フォルダごとに置いたレビューの決まりごとのファイルを、コードレビューが読むようになりました。",
+     "show": "/code-review がフォルダ別 REVIEW.md に対応"
+    },
+    {
+     "say": "たとえば、長い作業の前にコンフィグでこの値を確かめておくと、使用量の急な増え方を防ぎやすくて面白いですね。",
+     "show": "使い方：長い作業の前に要約の目安を確認"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+    "title": "Release v2.1.334 · anthropics/claude-code",
+    "site": "GitHub",
+    "description": "What's changed\n\nAdded a search box to /model when the list has more than 25 models, matching names and model IDs; press ↓ for s and number keys (#99239) (#107237)\nWindows: Added /desktop and claude...",
+    "image": "https://opengraph.githubassets.com/042c634aedb3b79b87a554f1c5a41349ea04b39106f7925a307a745f7b888f58/anthropics/claude-code/releases/tag/v2.1.334",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "news",
+   "idea": "長い作業を始める前に /config で自動要約の大きさを確かめておくと、会話が膨らみすぎて使用量が急に増えるのを防ぎやすくなります。",
+   "guide": "guides/2026-12-03.html#news-1"
+  },
+  {
+   "label": "GitHub、AI使用量をモデル別に",
+   "points": [
+    "使用量をトークン数で取得",
+    "6種類の数を返す",
+    "個人プランでも見られる"
+   ],
+   "details": [
+    "AI credit の使用量を返す API が、モデルごとのトークン数も返すようになった。",
+    "入力・出力・画像の入力・画像の出力・キャッシュ読み込み・キャッシュ書き込みの6つ。",
+    "個人向け Copilot の利用者も見られる。データは概ね2026年12月1日の使用分から。"
+   ],
+   "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+   "lines": [
+    {
+     "say": "次はギットハブです。エーアイの使用量を、モデルごとのトークン数で取り出せるようになりました。",
+     "show": "GitHub：AI使用量をモデル別トークン数で取得"
+    },
+    {
+     "say": "プログラムからギットハブを呼び出すための窓口、エーピーアイで、使用量のデータに六種類の数が加わりました。",
+     "show": "AI credit usage API に6種類のトークン数"
+    },
+    {
+     "say": "入力と出力、画像の入力と出力、それに、一度送った文章を使い回す仕組み、キャッシュの読み書きの量です。",
+     "show": "入力・出力・画像入出力・キャッシュ読み書き"
+    },
+    {
+     "say": "個人向けのコパイロットの利用者も見られます。データは、だいたい十二月一日の使用分からです。",
+     "show": "個人プランも可。データは概ね12/1分から"
+    },
+    {
+     "say": "どのモデルで、どこにトークンを使ったかが分かるので、使い方を見直す手がかりになります。",
+     "show": "どのモデルで何に使ったかが見える"
+    },
+    {
+     "say": "たとえば、毎週月曜にこの数を取り出して、先週より増えたモデルを知らせる仕組みにすると、使いすぎに早く気づけて面白そうです。",
+     "show": "使い方：週1回、増えたモデルを自動で知らせる"
+    }
+   ],
+   "link": {
+    "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+    "title": "Per-model token breakdown in the AI usage REST API",
+    "site": "The GitHub Blog",
+    "description": "You can now get a per-model breakdown of the tokens behind your AI credits from the GitHub REST API. The following AI credit usage endpoints return token counts:",
+    "image": "https://blog.github.com/changelog-social/improvements.jpg",
+    "icon": "https://blog.github.com/favicon.svg"
+   },
+   "corner": "news",
+   "idea": "毎週月曜にこの API から数を取り出し、先週より増えたモデルを1行で知らせる仕組みにすると、使いすぎに早く気づけます。",
+   "guide": "guides/2026-12-03.html#news-2"
+  },
+  {
+   "label": "MolmoWeb 2 公開",
+   "points": [
+    "画面を見てブラウザ操作",
+    "実サイトで強化学習",
+    "重みとコードを公開"
+   ],
+   "details": [
+    "クリック・入力・スクロール・移動を組み合わせ、長い手順のネット作業をこなすエージェント。",
+    "教師ありの学習のあと、実際のウェブサイト上で強化学習をして成績が上がった。",
+    "モデルの重み、学習データ、学習コード、評価の仕組みまで公開。GitHub のコードは Apache 2.0。"
+   ],
+   "url": "https://huggingface.co/blog/allenai/molmoweb2",
+   "lines": [
+    {
+     "say": "三つ目は、研究所のエーアイツーが公開した、モルモウェブ ツーです。",
+     "show": "Ai2「MolmoWeb 2」"
+    },
+    {
+     "say": "ひとことで言うと、画面を見ながらブラウザを操作するエーアイを、中身ごと公開したものです。",
+     "show": "結論：ブラウザ操作AIを中身ごと公開"
+    },
+    {
+     "say": "クリックや入力、スクロールを自分で組み合わせて、長い手順のネット作業をこなします。",
+     "show": "クリック・入力・スクロールで長い作業"
+    },
+    {
+     "say": "実際のサイトで練習させる強化学習、つまり、うまくいったら褒めて伸ばす学び方で、成績が上がりました。",
+     "show": "実サイトでの強化学習で成功率が向上"
+    },
+    {
+     "say": "モデルの重みや学習データ、学習の仕組みまで公開されていて、研究や改良の土台になります。",
+     "show": "重み・データ・学習コードを公開"
+    },
+    {
+     "say": "ただし、動かすには強力なグラフィックボードが要るので、個人ですぐ試すのは少し難しいです。",
+     "show": "動かすには高性能GPUが必要"
+    }
+   ],
+   "link": {
+    "url": "https://huggingface.co/blog/allenai/molmoweb2",
+    "title": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+    "site": "huggingface.co",
+    "description": "A Blog post by Ai2 on Hugging Face",
+    "image": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/Tb7Gm0zs0ibw3PsL9fTyU.png",
+    "icon": null
+   },
+   "corner": "news",
+   "idea": null,
+   "guide": "guides/2026-12-03.html#news-3"
+  },
+  {
+   "label": "claude -p の落とし穴4つ",
+   "points": [
+    "許可外でも動く道具がある",
+    "止めたのに「成功」扱い",
+    "親のトークンが読めた",
+    "版ごとに打ち直す"
+   ],
+   "details": [
+    "--allowedTools に Read だけを渡しても、確認の要らないコマンド（date）は動いた。公式ドキュメントにも同じ説明がある。",
+    "SIGINT で止めると終了コード0。SIGTERM なら143。完了は result イベントで判定する。",
+    "モデルの Bash は親の環境変数を受け継ぐ。CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 で名前が _TOKEN で終わる変数が消えた。",
+    "振る舞いは Claude Code の版で変わりうるので、版が上がったら確かめ直す。"
+   ],
+   "url": "https://zenn.dev/usagit/articles/fb43046996fbf0",
+   "lines": [
+    {
+     "say": "ここからは、エンジニアの実践ノウハウです。",
+     "show": "エンジニアの実践ノウハウ"
+    },
+    {
+     "say": "ゼンの記事、クロード マイナス ピーを自動で回すときの落とし穴四つ、です。",
+     "show": "Zenn：claude -p を自動で回すときの落とし穴4つ"
+    },
+    {
+     "say": "ひとことで言うと、許可リストに書いていない道具でも、確認の要らないコマンドは動いてしまう、という話です。",
+     "show": "結論：許可していなくても動くものがある"
+    },
+    {
+     "say": "筆者は読む道具だけを許可したのに、日付を出すコマンドが動いたそうです。公式の説明にも、確認の要らない道具は動くとあります。",
+     "show": "Readだけ許可→dateが動いた（公式説明とも一致）"
+    },
+    {
+     "say": "ほかに、途中で止めたのに成功と記録された件や、親のプログラムに置いた合言葉が、エーアイから読めた件も紹介されています。",
+     "show": "途中停止が成功扱い／親のトークンが読めた"
+    },
+    {
+     "say": "筆者は、道具そのものを絞る指定を足し、止め方を変え、合言葉を隠す設定を使って対策しました。",
+     "show": "対策：道具を絞る・止め方を変える・変数を隠す"
+    },
+    {
+     "say": "たとえば、自分の自動化の仕組みをこの四つの点で見直すと、知らないうちに開いている穴が見つかりそうで面白いですね。",
+     "show": "使い方：自分の自動化を4点で点検"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/usagit/articles/fb43046996fbf0",
+    "title": "claude -p を自動で回すときの落とし穴 4 つ",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--eaMbkyzh--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:claude%2520-p%2520%25E3%2582%2592%25E8%2587%25AA%25E5%258B%2595%25E3%2581%25A7%25E5%259B%259E%25E3%2581%2599%25E3%2581%25A8%25E3%2581%258D%25E3%2581%25AE%25E8%2590%25BD%25E3%2581%25A8%25E3%2581%2597%25E7%25A9%25B4%25204%2520%25E3%2581%25A4%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%25A6%25E3%2582%25B5%25E3%2582%25AE%25E3%2583%2583%25E3%2583%2588%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2I4OTE3MjZmODcuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "自分の自動化スクリプトを、この4つの点（許可・止め方・環境変数・サンドボックス）で見直すと、知らないうちに開いている穴が見つかります。",
+   "guide": "guides/2026-12-03.html#news-4"
+  },
+  {
+   "label": "使用量の99%は入力",
+   "points": [
+    "使用量の99%超が入力",
+    "原因は3つ",
+    "送る量が半分以下に"
+   ],
+   "details": [
+    "Claude Code は毎回それまでの会話を送り直すため、1週間で使ったトークンの99%超が入力、出力は約0.3%だった。",
+    "自動要約が1M近くまで始まらない、画面の写真が会話に残る、会話を閉じない、の3つ。",
+    "1回に送る量の中央値は、9月の29.6万から11月下旬の11.6万に減った。"
+   ],
+   "url": "https://qiita.com/yoshikoma/items/72f90303973ab478ebc2",
+   "lines": [
+    {
+     "say": "次はキータの記事、クロード コードの使用量、九十九パーセントは入力でした、です。",
+     "show": "Qiita：Claude Code の使用量、99%は入力"
+    },
+    {
+     "say": "ひとことで言うと、使用量を減らすには、エーアイに毎回送る量を減らすのが一番効く、という話です。",
+     "show": "結論：毎回送る量を減らすのが一番効く"
+    },
+    {
+     "say": "クロード コードは話しかけるたびに、それまでの会話を丸ごと送り直します。一週間分を数えると、九十九パーセント以上が入力でした。",
+     "show": "毎回送り直す→1週間で99%超が入力"
+    },
+    {
+     "say": "原因は三つ。自動の要約が始まるのが遅いこと、画面の写真が会話に残り続けること、そして、閉じない会話です。",
+     "show": "原因：要約が遅い・画像が残る・会話を閉じない"
+    },
+    {
+     "say": "筆者は作業ごとに会話をリセットし、写真は別のエーアイに見せて文字だけ受け取り、要約の目安を二十万に固定しました。",
+     "show": "対策：/clear、画像は別AIへ、要約は20万で"
+    },
+    {
+     "say": "その結果、一回に送る量の真ん中の値は、約三十万から約十二万へ減りました。",
+     "show": "1回の送信量の中央値 29.6万→11.6万"
+    },
+    {
+     "say": "たとえば、作業が一つ終わるたびに会話をリセットする習慣をつけるだけでも、上限に当たりにくくなって面白そうです。",
+     "show": "使い方：作業ごとに /clear する習慣"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/yoshikoma/items/72f90303973ab478ebc2",
+    "title": "Claude Code の使用量、99% は\"入力\"でした - Qiita",
+    "site": "Qiita",
+    "description": "この記事は はじめてのアドベントカレンダー Advent Calendar 2026 の3日目の記事です。 PHP で Web サービスを開発しているエンジニアです。 これまで情報発信をしたことがなかったのですが、エンジニアとして何か形に残してみたいと思い、 初めてアドベン...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnMzLWFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkZxaWl0YS1pbWFnZS1zdG9yZSUyRjAlMkYxMTgxMDMlMkY4ZTE1YzEzNzFjYzhlMmVjNTVjMDdlNjI1ZDEyMDE2YTM4NGY0MWRmJTJGeF9sYXJnZS5wbmclM0YxNzk0MzEwODA0P2l4bGliPXJiLTQuMS4xJmFyPTElM0ExJmZpdD1jcm9wJm1hc2s9ZWxsaXBzZSZiZz1GRkZGRkYmZm09cG5nMzImcz05YzZkNDlkYzUzZGExOTYzYmI3MGQ1OTQwMDI3YmYwMw%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3Db5748296551c265aef7741cc5b73cc6b?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9Q2xhdWRlJTIwQ29kZSUyMCVFMyU4MSVBRSVFNCVCRCVCRiVFNyU5NCVBOCVFOSU4NyU4RiVFMyU4MCU4MTk5JTI1JTIwJUUzJTgxJUFGJTIyJUU1JTg1JUE1JUU1JThBJTlCJTIyJUUzJTgxJUE3JUUzJTgxJTk3JUUzJTgxJTlGJnR4dC1hbGlnbj1sZWZ0JTJDdG9wJnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9NTYmdHh0LXBhZD0wJnM9ZGU1NGYwZTQ5YmY1NTg1ZTA1ZDYzYjMzYWQyN2UyZGU&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDB5b3NoaWtvbWEmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT0zNiZ0eHQtcGFkPTAmcz05NGE5ZGUyYmU4MGVjYmM5ODI2NmVkMGNjOGNjMDI3NQ&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=cbfb2455b10b51481aea97f4179780d1",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "作業が一つ終わるたびに /clear で会話を区切る習慣をつけるだけでも、使用量の上限に当たりにくくなります。",
+   "guide": "guides/2026-12-03.html#news-5"
+  },
+  {
+   "label": "ComfyUI v0.47.0",
+   "points": [
+    "外部AIの部品が大幅に増加",
+    "画像・効果音・3Dに対応",
+    "生成途中の文章が見える"
+   ],
+   "details": [
+    "Ideogram、ElevenLabs、Tripo、Creatify、Gemini、OpenAI などの部品（Partner Nodes）が追加・更新された。",
+    "Ideogram 4.6 の画像生成・編集、ElevenLabs の効果音 SFX v3、Tripo の Smart UV ノードと H3.5 モデルなど。",
+    "TextGenerateV2 ノードで、文章が作られる途中から表示されるようになった。"
+   ],
+   "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+   "lines": [
+    {
+     "say": "最後はクリエイティブエーアイ。画像や動画を、部品をつないで作るツール、コンフィー ユーアイの新しい版、ゼロ点四十七です。",
+     "show": "クリエイティブAI：ComfyUI v0.47.0"
+    },
+    {
+     "say": "ひとことで言うと、外部の生成エーアイを呼び出す部品が、たくさん増えました。",
+     "show": "結論：外部の生成AIを呼ぶ部品が大幅に増加"
+    },
+    {
+     "say": "画像生成のアイデオグラム四点六、イレブンラボの効果音の新しい版、立体モデル向けのトリポの部品などです。",
+     "show": "Ideogram 4.6、ElevenLabs SFX v3、Tripo など"
+    },
+    {
+     "say": "文章を作る部品では、書いている途中の文章が見えるようになりました。",
+     "show": "TextGenerateV2 で生成途中の文章を表示"
+    },
+    {
+     "say": "これらの外部の部品は、前払いのクレジットが必要で、無料では使えない点に注意してください。",
+     "show": "Partner Nodes は前払いクレジット制"
+    },
+    {
+     "say": "たとえば、画像を作る部品と効果音を作る部品を一つの流れにつなぐと、短い動画の素材がまとめて作れて面白そうです。",
+     "show": "使い方：画像と効果音を1つの流れで作る"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+    "title": "Release v0.47.0 · Comfy-Org/ComfyUI",
+    "site": "GitHub",
+    "description": "What's Changed\n\nAdd Partner Node PR title check by @christian-byrne in #16918\nPreserve frontend contract evidence in CodeRabbit reviews by @christian-byrne in #17173\n[Partner Nodes] feat(Tripo): ad...",
+    "image": "https://opengraph.githubassets.com/971d44321cb576b4ece1e4757eda13217e6c3790c5a6e806e6dfa3d6e09ecb3d/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "creative",
+   "idea": "画像を作る部品と効果音を作る部品を1つの流れにつなぐと、短い動画の素材を一度にまとめて作れます。",
+   "guide": "guides/2026-12-03.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "Readだけ許可して2つ頼む",
+    "日付は答えた？",
+    "ファイルはできた？",
+    "結果が本当の許可リスト"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://code.claude.com/docs/en/headless",
+   "lines": [
+    {
+     "say": "では、今日の実験です。テーマは、許可していないのに動くものを、自分の目で確かめる、です。",
+     "show": "今日の実験：許可していないのに動くものを確かめる"
+    },
+    {
+     "say": "使うのは、クロード コードを一回だけ動かして終わる、マイナス ピーという使い方です。",
+     "show": "claude -p（1回だけ動かす使い方）"
+    },
+    {
+     "say": "まず空のフォルダを作ります。そこで、読む道具だけを許可して、日付を調べるよう頼みます。",
+     "show": "空フォルダで Read だけ許可して date を頼む"
+    },
+    {
+     "say": "次に、同じ許可のまま、空のファイルを作るよう頼みます。",
+     "show": "同じ許可で、空ファイル作成を頼む"
+    },
+    {
+     "say": "日付は答えられたか。ファイルはできたか。二つの結果を比べて、メモに残しましょう。",
+     "show": "日付は答えた？ファイルはできた？"
+    },
+    {
+     "say": "このメモが、あなたの自動化の本当の許可リストになります。所要時間は十五分ほどです。",
+     "show": "結果＝自分の自動化の「本当の許可リスト」"
+    }
+   ],
+   "link": {
+    "url": "https://code.claude.com/docs/en/headless",
+    "title": "Run Claude Code programmatically - Claude Code Docs",
+    "site": "Claude Code Docs",
+    "description": "Use the Agent SDK to run Claude Code programmatically from the CLI, Python, or TypeScript.",
+    "image": "https://claude-code.mintlify.site/docs/_mintlify/api/og/v2?division=Automation&title=Run+Claude+Code+programmatically&description=Use+the+Agent+SDK+to+run+Claude+Code+programmatically+from+the+CLI%2C+Python%2C+or+TypeScript.&theme=e2d30309a4005a9870b526a1&signature=223c9af04cb655e88d515b8fac10bb6341cd5feffd97a9afb4f916caff375746",
+    "icon": "https://code.claude.com/docs/mintlify-assets/_mintlify/favicons/claude-code/pLsy-mRpNksna2sx/_generated/favicon/android-chrome-192x192.png"
+   },
+   "corner": "experiment",
+   "name": "許可していないのに動くものを確かめる",
+   "guide": "guides/2026-12-03.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。",
+   "show": "今日の要点"
+  },
+  {
+   "say": "エーアイの使用量は、出力より入力で決まります。作業ごとに会話を区切りましょう。",
+   "show": "使用量は入力で決まる。作業ごとに区切る"
+  },
+  {
+   "say": "そして、許可リストは、書いたものだけが動くとは限りません。自分で確かめることが大切です。",
+   "show": "許可リストの外でも動くものがある"
+  },
+  {
+   "say": "今日やってみることは、クロード マイナス ピーで、許可していない操作が動くかを確かめる実験です。",
+   "show": "今日の実験：claude -p の許可を確かめる"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオ、また明日お会いしましょう。",
+   "show": "AI Discovery & Build Radio また明日"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-03.html",
+ "seconds": 450.983,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 9.533,
+   "show": "AI Discovery & Build Radio 12月3日（木）",
+   "part": 0
+  },
+  {
+   "start": 9.783,
+   "end": 16.53,
+   "show": "今日の主役：AI自動化の見えない落とし穴",
+   "part": 0
+  },
+  {
+   "start": 16.78,
+   "end": 25.278,
+   "show": "使用量の99%は入力／許可外の道具が動いた話",
+   "part": 0
+  },
+  {
+   "start": 25.528,
+   "end": 35.566,
+   "show": "GitHubの使用量API、MolmoWeb 2、ComfyUIも",
+   "part": 0
+  },
+  {
+   "start": 36.466,
+   "end": 46.187,
+   "show": "Claude Code v2.1.334",
+   "part": 1
+  },
+  {
+   "start": 46.437,
+   "end": 53.625,
+   "show": "結論：自動要約のタイミングを見て変えやすく",
+   "part": 1
+  },
+  {
+   "start": 53.875,
+   "end": 61.999,
+   "show": "長い会話は自動で要約される",
+   "part": 1
+  },
+  {
+   "start": 62.249,
+   "end": 69.702,
+   "show": "/config に Auto-compact window の行",
+   "part": 1
+  },
+  {
+   "start": 69.952,
+   "end": 81.768,
+   "show": "1Mモデルの自動要約は約400K近くに（順次）",
+   "part": 1
+  },
+  {
+   "start": 82.018,
+   "end": 88.742,
+   "show": "/code-review がフォルダ別 REVIEW.md に対応",
+   "part": 1
+  },
+  {
+   "start": 88.992,
+   "end": 98.185,
+   "show": "使い方：長い作業の前に要約の目安を確認",
+   "part": 1
+  },
+  {
+   "start": 99.085,
+   "end": 106.921,
+   "show": "GitHub：AI使用量をモデル別トークン数で取得",
+   "part": 2
+  },
+  {
+   "start": 107.171,
+   "end": 115.537,
+   "show": "AI credit usage API に6種類のトークン数",
+   "part": 2
+  },
+  {
+   "start": 115.787,
+   "end": 125.091,
+   "show": "入力・出力・画像入出力・キャッシュ読み書き",
+   "part": 2
+  },
+  {
+   "start": 125.341,
+   "end": 133.373,
+   "show": "個人プランも可。データは概ね12/1分から",
+   "part": 2
+  },
+  {
+   "start": 133.623,
+   "end": 140.463,
+   "show": "どのモデルで何に使ったかが見える",
+   "part": 2
+  },
+  {
+   "start": 140.713,
+   "end": 151.037,
+   "show": "使い方：週1回、増えたモデルを自動で知らせる",
+   "part": 2
+  },
+  {
+   "start": 151.937,
+   "end": 157.49,
+   "show": "Ai2「MolmoWeb 2」",
+   "part": 3
+  },
+  {
+   "start": 157.74,
+   "end": 164.854,
+   "show": "結論：ブラウザ操作AIを中身ごと公開",
+   "part": 3
+  },
+  {
+   "start": 165.104,
+   "end": 171.896,
+   "show": "クリック・入力・スクロールで長い作業",
+   "part": 3
+  },
+  {
+   "start": 172.146,
+   "end": 180.752,
+   "show": "実サイトでの強化学習で成功率が向上",
+   "part": 3
+  },
+  {
+   "start": 181.002,
+   "end": 188.664,
+   "show": "重み・データ・学習コードを公開",
+   "part": 3
+  },
+  {
+   "start": 188.914,
+   "end": 196.692,
+   "show": "動かすには高性能GPUが必要",
+   "part": 3
+  },
+  {
+   "start": 197.592,
+   "end": 201.353,
+   "show": "エンジニアの実践ノウハウ",
+   "part": 4
+  },
+  {
+   "start": 201.603,
+   "end": 207.644,
+   "show": "Zenn：claude -p を自動で回すときの落とし穴4つ",
+   "part": 4
+  },
+  {
+   "start": 207.894,
+   "end": 216.156,
+   "show": "結論：許可していなくても動くものがある",
+   "part": 4
+  },
+  {
+   "start": 216.406,
+   "end": 227.205,
+   "show": "Readだけ許可→dateが動いた（公式説明とも一致）",
+   "part": 4
+  },
+  {
+   "start": 227.455,
+   "end": 237.474,
+   "show": "途中停止が成功扱い／親のトークンが読めた",
+   "part": 4
+  },
+  {
+   "start": 237.724,
+   "end": 246.262,
+   "show": "対策：道具を絞る・止め方を変える・変数を隠す",
+   "part": 4
+  },
+  {
+   "start": 246.512,
+   "end": 255.429,
+   "show": "使い方：自分の自動化を4点で点検",
+   "part": 4
+  },
+  {
+   "start": 256.329,
+   "end": 263.456,
+   "show": "Qiita：Claude Code の使用量、99%は入力",
+   "part": 5
+  },
+  {
+   "start": 263.706,
+   "end": 272.085,
+   "show": "結論：毎回送る量を減らすのが一番効く",
+   "part": 5
+  },
+  {
+   "start": 272.335,
+   "end": 283.55,
+   "show": "毎回送り直す→1週間で99%超が入力",
+   "part": 5
+  },
+  {
+   "start": 283.8,
+   "end": 294.193,
+   "show": "原因：要約が遅い・画像が残る・会話を閉じない",
+   "part": 5
+  },
+  {
+   "start": 294.443,
+   "end": 304.205,
+   "show": "対策：/clear、画像は別AIへ、要約は20万で",
+   "part": 5
+  },
+  {
+   "start": 304.455,
+   "end": 311.862,
+   "show": "1回の送信量の中央値 29.6万→11.6万",
+   "part": 5
+  },
+  {
+   "start": 312.112,
+   "end": 321.24,
+   "show": "使い方：作業ごとに /clear する習慣",
+   "part": 5
+  },
+  {
+   "start": 322.14,
+   "end": 332.837,
+   "show": "クリエイティブAI：ComfyUI v0.47.0",
+   "part": 6
+  },
+  {
+   "start": 333.087,
+   "end": 339.175,
+   "show": "結論：外部の生成AIを呼ぶ部品が大幅に増加",
+   "part": 6
+  },
+  {
+   "start": 339.425,
+   "end": 348.485,
+   "show": "Ideogram 4.6、ElevenLabs SFX v3、Tripo など",
+   "part": 6
+  },
+  {
+   "start": 348.735,
+   "end": 354.475,
+   "show": "TextGenerateV2 で生成途中の文章を表示",
+   "part": 6
+  },
+  {
+   "start": 354.725,
+   "end": 362.244,
+   "show": "Partner Nodes は前払いクレジット制",
+   "part": 6
+  },
+  {
+   "start": 362.494,
+   "end": 372.312,
+   "show": "使い方：画像と効果音を1つの流れで作る",
+   "part": 6
+  },
+  {
+   "start": 373.212,
+   "end": 381.336,
+   "show": "今日の実験：許可していないのに動くものを確かめる",
+   "part": 7
+  },
+  {
+   "start": 381.586,
+   "end": 388.125,
+   "show": "claude -p（1回だけ動かす使い方）",
+   "part": 7
+  },
+  {
+   "start": 388.375,
+   "end": 396.627,
+   "show": "空フォルダで Read だけ許可して date を頼む",
+   "part": 7
+  },
+  {
+   "start": 396.877,
+   "end": 401.979,
+   "show": "同じ許可で、空ファイル作成を頼む",
+   "part": 7
+  },
+  {
+   "start": 402.229,
+   "end": 410.516,
+   "show": "日付は答えた？ファイルはできた？",
+   "part": 7
+  },
+  {
+   "start": 410.766,
+   "end": 418.659,
+   "show": "結果＝自分の自動化の「本当の許可リスト」",
+   "part": 7
+  },
+  {
+   "start": 419.559,
+   "end": 421.631,
+   "show": "今日の要点",
+   "part": 8
+  },
+  {
+   "start": 421.881,
+   "end": 429.322,
+   "show": "使用量は入力で決まる。作業ごとに区切る",
+   "part": 8
+  },
+  {
+   "start": 429.572,
+   "end": 437.709,
+   "show": "許可リストの外でも動くものがある",
+   "part": 8
+  },
+  {
+   "start": 437.959,
+   "end": 445.098,
+   "show": "今日の実験：claude -p の許可を確かめる",
+   "part": 8
+  },
+  {
+   "start": 445.348,
+   "end": 450.383,
+   "show": "AI Discovery & Build Radio また明日",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 36.466
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 36.466,
+   "end": 99.085
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 99.085,
+   "end": 151.937
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 151.937,
+   "end": 197.592
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 197.592,
+   "end": 256.329
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 256.329,
+   "end": 322.14
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 322.14,
+   "end": 373.212
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 373.212,
+   "end": 419.559
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 419.559,
+   "end": 450.983
+  }
+ ],
+ "made_at": "2026-12-03T07:17:31",
+ "tts": {
+  "provider": "azure",
+  "chars": 4961,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}

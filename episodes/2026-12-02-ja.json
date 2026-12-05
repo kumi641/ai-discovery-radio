@@ -1,0 +1,770 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-02",
+ "title": "AIへの決まりごとはファイルに書こう",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。十二月二日、水曜日の放送です。",
+   "show": "AI Discovery & Build Radio　12月2日（水）"
+  },
+  {
+   "say": "今日いちばん大事なのは、エーアイに仕事を任せるときの決まりごとを、ファイルに書いておく流れです。",
+   "show": "今日の主役：AIへの決まりごとをファイルに書く"
+  },
+  {
+   "say": "クロードコードの手元のコードレビューが、見直しの基準を書いたファイルを読むようになりました。",
+   "show": "Claude Code の /code-review が REVIEW.md に対応"
+  },
+  {
+   "say": "ほかに、無料で公開された調べもの用のエーアイ、エージェントの設定のコツ、エーアイ同士の引き継ぎ方も紹介します。",
+   "show": "調べものAI・設定のコツ・AI間の引き継ぎも"
+  }
+ ],
+ "news": [
+  {
+   "label": "手元のレビューがREVIEW.md対応",
+   "points": [
+    "手元のレビューがREVIEW.mdに従う",
+    "既定ブランチの一番上のファイル",
+    "動くエージェントを1つだけ停止"
+   ],
+   "details": [
+    "/code-review が、レビュー用の決まりごとを書いた REVIEW.md を読むようになりました（リリースノート）。",
+    "読むのはリポジトリの既定のブランチにある、一番上の階層の REVIEW.md です。",
+    "複数のエージェントが同時に動く作業で、1つだけを止めてほかは続けられるようになりました。"
+   ],
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+   "lines": [
+    {
+     "say": "まずは最新ニュース。クロードコードの新しい版で、手元のコードレビューが、レビュー ドット エムディーというファイルを読むようになりました。",
+     "show": "Claude Code v2.1.333：/code-review が REVIEW.md に対応"
+    },
+    {
+     "say": "クロードコードは、指示すると自分で手順を考えて作業を進めてくれるエーアイ、つまりエージェントです。",
+     "show": "Claude Code＝自分で手順を考えて動くAI"
+    },
+    {
+     "say": "レビュー ドット エムディーは、コードを見直すときの決まりごとを書くファイルです。何を重く見るか、何は見なくていいかを書けます。",
+     "show": "REVIEW.md＝レビューの決まりごとを書くファイル"
+    },
+    {
+     "say": "これまではチーム向けの有料のレビューの仕組みが読むファイルでした。リリースノートによると、今回から手元のレビューも、このファイルに従います。",
+     "show": "これまでは有料のチーム向けサービス用だった"
+    },
+    {
+     "say": "もう一つ、いくつものエージェントが同時に動く作業で、一つだけを止めて、ほかは続けられるようにもなりました。",
+     "show": "動いているエージェントを1つだけ停止できる"
+    },
+    {
+     "say": "たとえば、自分のルールを一枚にまとめておけば、一人で作っていても、毎回同じ目線でエーアイにチェックしてもらえて面白そうですね。",
+     "show": "自分のルールで毎回同じ目線のチェックを"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+    "title": "Release v2.1.333 · anthropics/claude-code",
+    "site": "GitHub",
+    "description": "What's changed\n\nAdded REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch\nAdded the ability for Claude to stop one running agent of a ...",
+    "image": "https://opengraph.githubassets.com/8774c9f3dfc09aba6055837a61bda2df4254cc54092ca4c4d47b95932c28a27f/anthropics/claude-code/releases/tag/v2.1.333",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "news",
+   "idea": "自分のルールを REVIEW.md に1枚まとめておけば、一人で作っていても、毎回同じ目線でAIにチェックしてもらえます。",
+   "guide": "guides/2026-12-02.html#news-1"
+  },
+  {
+   "label": "調べものAI DR Tulu 2",
+   "points": [
+    "調べもの用AIを無料公開",
+    "練習用の検索環境で育てた",
+    "費用は本物のウェブの約260分の1"
+   ],
+   "details": [
+    "Ai2 が、何度も検索して答えをまとめるエージェント DR-Tulu2-4B を公開しました。コードは Apache 2.0。",
+    "資料の集まりから問題と採点基準を作り、手元の検索で練習させる DR-Anything という仕組みを使いました。",
+    "検索の費用は 17.52 ドル対 4,548 ドルで、成績は本物のウェブで練習したときと同じかそれ以上でした。"
+   ],
+   "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+   "lines": [
+    {
+     "say": "次は、調べもの専門のエーアイです。研究機関のエーアイツーが、ディーアール トゥルー ツーを無料で公開しました。",
+     "show": "Ai2、調べもの用AI「DR Tulu 2」を公開"
+    },
+    {
+     "say": "これは、何度も検索して、答えをまとめてくれるエージェントです。大きな会社のモデルより、ずっと小さいモデルです。",
+     "show": "何度も検索して答えをまとめる小さなAI"
+    },
+    {
+     "say": "新しいのは育て方です。本物のウェブではなく、資料から作った、検索のまねをする練習場で練習させました。",
+     "show": "本物のウェブでなく練習用の検索環境で学習"
+    },
+    {
+     "say": "その結果、検索にかかる費用は約二百六十分の一。それでも成績は、本物のウェブで練習したときと同じか、それ以上だったそうです。",
+     "show": "費用は約260分の1、成績は同等以上"
+    },
+    {
+     "say": "公開されたエージェントの中では、十の試験のうち九つで一番だったと発表しています。",
+     "show": "10の評価のうち9つでオープン勢トップ（発表元）"
+    },
+    {
+     "say": "たとえば、自分が集めた資料だけを調べさせれば、自分専用の調べもの係が作れるかもしれませんね。",
+     "show": "自分の資料専用の調べもの係に"
+    }
+   ],
+   "link": {
+    "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+    "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+    "site": "huggingface.co",
+    "description": "A Blog post by Ai2 on Hugging Face",
+    "image": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/QQq0wmkssD9S-AMbK1H9Q.png",
+    "icon": null
+   },
+   "corner": "news",
+   "idea": "自分が集めた資料だけを検索の対象にすれば、自分専用の調べもの係が作れるかもしれません。",
+   "guide": "guides/2026-12-02.html#news-2"
+  },
+  {
+   "label": "設定だけでエージェント改善",
+   "points": [
+    "モデルは同じ、設定だけで改善",
+    "道具の候補を先にしぼる",
+    "1回ずつ結果を見て次を決める"
+   ],
+   "details": [
+    "同じモデル（GPT-OSS-120B）のまま、AIの周りの仕組みの設定を変えて成績を上げました。",
+    "似た道具が何百もあると選び間違えるので、選ぶ前に候補を数個にしぼる段階を入れました。",
+    "まとめて計画するのをやめ、道具を1回使うたびに結果を見て次を決める形にしました。"
+   ],
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "lines": [
+    {
+     "say": "ここからは実践ノウハウ。アイビーエムの研究チームが、エーアイのモデルは変えずに、周りの設定だけで成績を大きく上げた話を公開しました。",
+     "show": "IBM：モデルは同じ、設定だけでエージェント改善"
+    },
+    {
+     "say": "使ったのは、無料で公開されているエージェントの仕組み、クーガです。",
+     "show": "オープンソースのエージェント CUGA"
+    },
+    {
+     "say": "コツは三つ。一つ目は、道具が多すぎるとエーアイが迷うので、選ぶ前に候補を数個にしぼることです。",
+     "show": "①道具の候補を先にしぼる"
+    },
+    {
+     "say": "二つ目は、道具を一回使うたびに結果を見て、次を決めさせること。三つ目は、最後の答えの形を決めて、整えてから出すことです。",
+     "show": "②1回ずつ結果を見る ③答えの形を整える"
+    },
+    {
+     "say": "いくつかの段階を踏む問題では、正解の割合が約二割から、五割ちょっとまで上がりました。",
+     "show": "多段階の問題：約19%→52.8%"
+    },
+    {
+     "say": "たとえば、自分のエージェントに道具をたくさん持たせているなら、一覧をしぼるだけで、間違いが減るか試すと面白そうです。",
+     "show": "まずは道具の一覧をしぼってみる"
+    }
+   ],
+   "link": {
+    "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+    "title": "Harness Engineering Through Configuration: What VAKRA Taught CUGA",
+    "site": "huggingface.co",
+    "description": "A Blog post by IBM Research on Hugging Face",
+    "image": "https://cdn-uploads.huggingface.co/production/uploads/648aad9d4b0743d63f8b4c7f/OFJ9xeeZWJLjyj_G7Gh2e.png",
+    "icon": null
+   },
+   "corner": "practice",
+   "idea": "自分のエージェントに道具をたくさん持たせているなら、まず一覧をしぼるだけで間違いが減るか試すと面白そうです。",
+   "guide": "guides/2026-12-02.html#news-3"
+  },
+  {
+   "label": "AI間の引き継ぎ文書のコツ",
+   "points": [
+    "会話でなく引き継ぎ文書を渡す",
+    "事実と予想を見出しで分ける",
+    "確認した範囲と日付を書く"
+   ],
+   "details": [
+    "計画を立てたAIに、ステータス・経緯・確認済み事項などの見出しで文書を書かせて渡します。",
+    "確かめたことは「確認済み事項」、予想は「懸念事項」「提案」に分け、混ぜないようにします。",
+    "「重複なし」だけでは確定扱いされるので、いつ・どこまで調べたかを添えます。"
+   ],
+   "url": "https://zenn.dev/genda_jp/articles/070f2a56262518",
+   "lines": [
+    {
+     "say": "次はゼンの記事。クロードで立てた計画を、別のエーアイのコーデックスに渡すときのコツです。",
+     "show": "Zenn：Claude の計画を Codex に渡すコツ"
+    },
+    {
+     "say": "会話をそのまま貼るのではなく、計画したエーアイに、引き継ぎ用の文書を書かせて渡します。",
+     "show": "会話でなく「引き継ぎ文書」を書かせる"
+    },
+    {
+     "say": "大事なのは、確かめた事実と、ただの予想を、別々の見出しに分けることです。",
+     "show": "確認済み事項と、懸念・提案を分ける"
+    },
+    {
+     "say": "重なりはなかった、と書くときも、いつ、どこまで調べたかを書きます。すると受け取った側が、確かめ直せます。",
+     "show": "確認した範囲と日付を書く"
+    },
+    {
+     "say": "著者の例では、受け取ったエーアイが調べ直して、同じ問題を直す提案が、すでにあるのを見つけました。",
+     "show": "受け取ったAIが既存の修正を発見"
+    },
+    {
+     "say": "たとえば、作業を明日に持ちこすとき、自分あての引き継ぎ文書を書かせておくと、すぐ再開できて便利そうですね。",
+     "show": "翌日の自分への引き継ぎにも"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/genda_jp/articles/070f2a56262518",
+    "title": "Claudeの計画とCodexの実装をつなぐ引き継ぎ文：AI間の引き継ぎで推測が事実にすり替わるのを防ぐ",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--GJ8dlqJs--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%25E3%2581%25AE%25E8%25A8%2588%25E7%2594%25BB%25E3%2581%25A8Codex%25E3%2581%25AE%25E5%25AE%259F%25E8%25A3%2585%25E3%2582%2592%25E3%2581%25A4%25E3%2581%25AA%25E3%2581%2590%25E5%25BC%2595%25E3%2581%258D%25E7%25B6%2599%25E3%2581%258E%25E6%2596%2587%25EF%25BC%259AAI%25E9%2596%2593%25E3%2581%25AE%25E5%25BC%2595%25E3%2581%258D%25E7%25B6%2599%25E3%2581%258E%25E3%2581%25A7%25E6%258E%25A8%25E6%25B8%25AC%25E3%2581%258C%25E4%25BA%258B%25E5%25AE%259F%25E3%2581%25AB%25E3%2581%2599%25E3%2582%258A%25E6%259B%25BF%25E3%2582%258F%25E3%2582%258B%25E3%2581%25AE%25E3%2582%2592%25E9%2598%25B2%25E3%2581%2590%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:ikenyal%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzNiM2M1MjhkNjguanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:GENDA%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2I5MzI2NGQ4NzcuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "作業を翌日に持ちこすとき、自分あての引き継ぎ文書をAIに書かせておけば、次の日すぐに再開できて便利です。",
+   "guide": "guides/2026-12-02.html#news-4"
+  },
+  {
+   "label": "スキルの説明が消えると？",
+   "points": [
+    "スキル一覧には量の上限がある",
+    "名前で分かるスキルは呼ばれた",
+    "日本語は上限を多く使う"
+   ],
+   "details": [
+    "一覧の上限はAIが一度に覚えておける量の1%で、超えると使用回数の少ない順に説明が外れます（公式）。",
+    "説明が消えても名前から用途が分かれば呼ばれ、「資料の修正」は 4回中0回になりました。",
+    "筆者の実測では文字数を表示幅で数えていて、日本語は最大で約2倍の量を使います。"
+   ],
+   "url": "https://qiita.com/katsuya_tanaka/items/121e090e4125ce50e286",
+   "lines": [
+    {
+     "say": "三つ目はキータの記事。スキルの説明文が消えたら、スキルは呼ばれなくなるのかを確かめた実験です。",
+     "show": "Qiita：スキルの説明が削られたら呼ばれる？"
+    },
+    {
+     "say": "スキルは、エーアイに渡す作業の手順書です。クロードコードは、スキルの名前と説明の一覧をエーアイに見せています。",
+     "show": "スキル＝AIに渡す作業の手順書"
+    },
+    {
+     "say": "公式ドキュメントによると、この一覧の量には上限があり、超えると、あまり使わないスキルから説明が外されます。",
+     "show": "上限を超えると使わないスキルから説明が外れる"
+    },
+    {
+     "say": "実験では、名前で用途が分かるスキルは、説明がなくても呼ばれました。でも、資料の修正というスキルは、一度も呼ばれなくなりました。",
+     "show": "「資料の修正」は説明なしで4回中0回"
+    },
+    {
+     "say": "著者の測り方では、日本語の説明は、英語の最大二倍ほど、上限を使っていたそうです。",
+     "show": "日本語は上限を最大約2倍使う（筆者の実測）"
+    },
+    {
+     "say": "たとえば、自分のスキルの名前を、見ただけで何をするか分かる名前にしておくと安心ですね。",
+     "show": "スキル名は見ただけで分かる名前に"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/katsuya_tanaka/items/121e090e4125ce50e286",
+    "title": "配布したスキルは、description が削られた場合でも期待通り呼ばれるのか？ - Qiita",
+    "site": "Qiita",
+    "description": "この記事は リンクアンドモチベーション Advent Calendar 2026 の 12/2 の投稿です。 はじめに 株式会社リンクアンドモチベーションの田中です。 業務で使う Claude のスキルをプラグインにまとめ、社内メンバーに配っています。 ただ、受け取った側...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkYwJTJGMTc2MTQ2OSUyRnByb2ZpbGUtaW1hZ2VzJTJGMTczMDY5NTg0MD9peGxpYj1yYi00LjEuMSZhcj0xJTNBMSZmaXQ9Y3JvcCZtYXNrPWVsbGlwc2UmYmc9RkZGRkZGJmZtPXBuZzMyJnM9MzFhYzdiMzcwMDc5ZmRhMTQ4YmU4MTZiZWJjNGJjZTU%26blend-x%3D120%26blend-y%3D462%26blend-w%3D90%26blend-h%3D90%26blend-mode%3Dnormal%26mark64%3DaHR0cHM6Ly9xaWl0YS1vcmdhbml6YXRpb24taW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnMzLWFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkZxaWl0YS1vcmdhbml6YXRpb24taW1hZ2UlMkY4ZTg5MDE1NzkxNDQ3NzAxZWIyOTYzMzIwYmQzMDMwNDI4ZDFhOTdhJTJGb3JpZ2luYWwuanBnJTNGMTU0MjI0NTkwOT9peGxpYj1yYi00LjEuMSZ3PTQ0Jmg9NDQmZml0PWNyb3AmbWFzaz1jb3JuZXJzJmNvcm5lci1yYWRpdXM9OCZiZz1GRkZGRkYmYm9yZGVyPTIlMkNGRkZGRkYmZm09cG5nMzImcz04MmY1ZjRiZDAwMDQwZWNhOTIxZjkxODgxZTg2NDRjOA%26mark-x%3D186%26mark-y%3D515%26mark-w%3D40%26mark-h%3D40%26s%3D7a0ea74106017398f217ebb4368da2ea?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9JUU5JTg1JThEJUU1JUI4JTgzJUUzJTgxJTk3JUUzJTgxJTlGJUUzJTgyJUI5JUUzJTgyJUFEJUUzJTgzJUFCJUUzJTgxJUFGJUUzJTgwJTgxZGVzY3JpcHRpb24lMjAlRTMlODElOEMlRTUlODklOEElRTMlODIlODklRTMlODIlOEMlRTMlODElOUYlRTUlQTAlQjQlRTUlOTAlODglRTMlODElQTclRTMlODIlODIlRTYlOUMlOUYlRTUlQkUlODUlRTklODAlOUElRTMlODIlOEElRTUlOTElQkMlRTMlODElQjAlRTMlODIlOEMlRTMlODIlOEIlRTMlODElQUUlRTMlODElOEIlRUYlQkMlOUYmdHh0LWFsaWduPWxlZnQlMkN0b3AmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT01NiZ0eHQtcGFkPTAmcz02NTI0N2YzNmUyNmI5NjZkZjRlOTIzZDlmM2M2MmQ1OQ&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDBrYXRzdXlhX3RhbmFrYSZ0eHQtY29sb3I9JTIzM0EzQzNDJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTM2JnR4dC1wYWQ9MCZzPTYzZjM4Y2Q4YjA2NWU3MWE0MTQ2ODA5YTM4ZGY0OGEw&blend-x=242&blend-y=454&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&txt64=5qCq5byP5Lya56S-44Oq44Oz44Kv44Ki44Oz44OJ44Oi44OB44OZ44O844K344On44OzIA&txt-x=242&txt-y=539&txt-width=838&txt-clip=end%2Cellipsis&txt-color=%233A3C3C&txt-font=Hiragino%20Sans%20W6&txt-size=28&s=439bac00ec82605f63dcf42faa7a2fce",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "自分のスキルの名前を、見ただけで何をするか分かる名前に変えておくと、説明が外れても呼ばれやすくなります。",
+   "guide": "guides/2026-12-02.html#news-5"
+  },
+  {
+   "label": "Remotionにエージェント用指示文",
+   "points": [
+    "エフェクト用のAI向け指示文",
+    "Whisperで手元の音声を文字に",
+    "静止画の書き出しが無料に"
+   ],
+   "details": [
+    "Studio のエフェクトを選ぶ画面に、自分用のエフェクトをエージェントに作らせる指示文が加わりました。",
+    "スキルに、Whisper CLI で手元のファイルを文字起こしする方法が加わりました。",
+    "会社向けライセンスで、静止画の書き出しが1回0.01ドルから込みの扱いになりました。"
+   ],
+   "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.548",
+   "lines": [
+    {
+     "say": "最後はクリエイティブエーアイ。プログラムで動画を作る道具、リモーションの新しい版で、エーアイ向けの入口が増えました。",
+     "show": "Remotion v4.0.548：AI向けの入口が増えた"
+    },
+    {
+     "say": "エフェクトを選ぶ画面に、自分だけのエフェクトを、エージェントに作らせるための指示文が加わりました。",
+     "show": "エフェクト選択にエージェント向けの指示文"
+    },
+    {
+     "say": "また、手元の音声ファイルを、ウィスパーという文字起こしの仕組みで文字にする方法も、スキルに加わりました。",
+     "show": "Whisper で手元のファイルを文字起こし"
+    },
+    {
+     "say": "コードを一から書かなくても、エーアイに頼んで動画の効果を作る流れが、道具の中に用意されてきています。",
+     "show": "AIに頼んで動画の効果を作る流れ"
+    },
+    {
+     "say": "たとえば、話した声を文字にして、字幕つきの短い動画をエージェントに組み立ててもらうと面白そうです。",
+     "show": "声→文字→字幕つき動画をAIに"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.548",
+    "title": "Release v4.0.548 · remotion-dev/remotion",
+    "site": "GitHub",
+    "description": "What's Changed\n\nCompany License: Still renders are now included instead of costing $0.01/render by @JonnyBurger in #13606\nremotion: Add growBounds to extend the paint area of <HtmlInCanvas> by @Jon...",
+    "image": "https://opengraph.githubassets.com/de20eef4ae5d9ec03179dbc9f77fd60f8e82f10248ff47036d8903e24c7a1321/remotion-dev/remotion/releases/tag/v4.0.548",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "creative",
+   "idea": "話した声を文字にして、字幕つきの短い動画をエージェントに組み立ててもらうと面白そうです。",
+   "guide": "guides/2026-12-02.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "置く前と後で2回レビュー",
+    "REVIEW.mdは既定ブランチの一番上",
+    "わざとルール違反を1つ入れる",
+    "公式ページの記述との違いも確認"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+   "lines": [
+    {
+     "say": "今日の実験です。レビュー ドット エムディーを使って、エーアイのコードレビューに、自分の決まりごとを教えます。",
+     "show": "今日の実験：REVIEW.md でAIレビューに決まりごとを"
+    },
+    {
+     "say": "まず練習用のリポジトリ、つまりコードの保管場所で、作業用の枝分かれ、ブランチを作ります。",
+     "show": "練習用リポジトリで作業ブランチを作る"
+    },
+    {
+     "say": "そこに、わざとルール違反を一つ入れます。たとえば、ログにメールアドレスを出す一行です。そして一度、コードレビューを実行して結果を残します。",
+     "show": "わざと違反を入れて、1回目のレビュー"
+    },
+    {
+     "say": "次に、もとの枝の一番上の階層に、レビュー ドット エムディーを置きます。中身は、公式ドキュメントの見本を番組ページに載せています。",
+     "show": "既定ブランチの一番上に REVIEW.md を置く"
+    },
+    {
+     "say": "作業用の枝に戻って、もう一度レビューします。決めたルールの指摘が出て、細かい指摘が五件以内なら成功です。",
+     "show": "2回目のレビューで変化を比べる"
+    },
+    {
+     "say": "一つ注意です。公式ドキュメントのページには、まだ、手元のレビューはこのファイルを読まない、と書かれています。",
+     "show": "注意：公式ページはまだ「読まない」と記載"
+    },
+    {
+     "say": "リリースノートとページのどちらが今の動きなのか、自分の目で確かめるのが、今日の実験のねらいです。",
+     "show": "どちらが正しいか自分で確かめる"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+    "title": "Release v2.1.333 · anthropics/claude-code",
+    "site": "GitHub",
+    "description": "What's changed\n\nAdded REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository's default branch\nAdded the ability for Claude to stop one running agent of a ...",
+    "image": "https://opengraph.githubassets.com/8774c9f3dfc09aba6055837a61bda2df4254cc54092ca4c4d47b95932c28a27f/anthropics/claude-code/releases/tag/v2.1.333",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "experiment",
+   "name": "REVIEW.md で、手元のAIレビューに自分の決まりごとを教える",
+   "guide": "guides/2026-12-02.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。エーアイへの決まりごとは、ファイルに書いて残すと、毎回同じように効きます。",
+   "show": "要点：決まりごとはファイルに書いて残す"
+  },
+  {
+   "say": "エージェントは道具をしぼり、スキルは分かりやすい名前に、引き継ぎは事実と予想を分けて渡しましょう。",
+   "show": "道具はしぼる・名前は分かりやすく・事実と予想は分ける"
+  },
+  {
+   "say": "今日やってみることは、レビュー ドット エムディーを一枚書いて、コードレビューを二回比べることです。",
+   "show": "今日やること：REVIEW.md を書いて2回比べる"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオ、また明日お会いしましょう。",
+   "show": "AI Discovery & Build Radio　また明日"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-02.html",
+ "seconds": 454.628,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 9.567,
+   "show": "AI Discovery & Build Radio　12月2日（水）",
+   "part": 0
+  },
+  {
+   "start": 9.817,
+   "end": 17.259,
+   "show": "今日の主役：AIへの決まりごとをファイルに書く",
+   "part": 0
+  },
+  {
+   "start": 17.509,
+   "end": 24.035,
+   "show": "Claude Code の /code-review が REVIEW.md に対応",
+   "part": 0
+  },
+  {
+   "start": 24.285,
+   "end": 33.424,
+   "show": "調べものAI・設定のコツ・AI間の引き継ぎも",
+   "part": 0
+  },
+  {
+   "start": 34.324,
+   "end": 44.61,
+   "show": "Claude Code v2.1.333：/code-review が REVIEW.md に対応",
+   "part": 1
+  },
+  {
+   "start": 44.86,
+   "end": 52.475,
+   "show": "Claude Code＝自分で手順を考えて動くAI",
+   "part": 1
+  },
+  {
+   "start": 52.725,
+   "end": 62.482,
+   "show": "REVIEW.md＝レビューの決まりごとを書くファイル",
+   "part": 1
+  },
+  {
+   "start": 62.732,
+   "end": 73.518,
+   "show": "これまでは有料のチーム向けサービス用だった",
+   "part": 1
+  },
+  {
+   "start": 73.768,
+   "end": 82.118,
+   "show": "動いているエージェントを1つだけ停止できる",
+   "part": 1
+  },
+  {
+   "start": 82.368,
+   "end": 92.409,
+   "show": "自分のルールで毎回同じ目線のチェックを",
+   "part": 1
+  },
+  {
+   "start": 93.309,
+   "end": 102.614,
+   "show": "Ai2、調べもの用AI「DR Tulu 2」を公開",
+   "part": 2
+  },
+  {
+   "start": 102.864,
+   "end": 112.447,
+   "show": "何度も検索して答えをまとめる小さなAI",
+   "part": 2
+  },
+  {
+   "start": 112.697,
+   "end": 122.452,
+   "show": "本物のウェブでなく練習用の検索環境で学習",
+   "part": 2
+  },
+  {
+   "start": 122.702,
+   "end": 134.727,
+   "show": "費用は約260分の1、成績は同等以上",
+   "part": 2
+  },
+  {
+   "start": 134.977,
+   "end": 141.817,
+   "show": "10の評価のうち9つでオープン勢トップ（発表元）",
+   "part": 2
+  },
+  {
+   "start": 142.067,
+   "end": 150.023,
+   "show": "自分の資料専用の調べもの係に",
+   "part": 2
+  },
+  {
+   "start": 150.923,
+   "end": 162.724,
+   "show": "IBM：モデルは同じ、設定だけでエージェント改善",
+   "part": 3
+  },
+  {
+   "start": 162.974,
+   "end": 168.344,
+   "show": "オープンソースのエージェント CUGA",
+   "part": 3
+  },
+  {
+   "start": 168.594,
+   "end": 177.712,
+   "show": "①道具の候補を先にしぼる",
+   "part": 3
+  },
+  {
+   "start": 177.962,
+   "end": 189.568,
+   "show": "②1回ずつ結果を見る ③答えの形を整える",
+   "part": 3
+  },
+  {
+   "start": 189.818,
+   "end": 197.083,
+   "show": "多段階の問題：約19%→52.8%",
+   "part": 3
+  },
+  {
+   "start": 197.333,
+   "end": 206.375,
+   "show": "まずは道具の一覧をしぼってみる",
+   "part": 3
+  },
+  {
+   "start": 207.275,
+   "end": 215.18,
+   "show": "Zenn：Claude の計画を Codex に渡すコツ",
+   "part": 4
+  },
+  {
+   "start": 215.43,
+   "end": 222.466,
+   "show": "会話でなく「引き継ぎ文書」を書かせる",
+   "part": 4
+  },
+  {
+   "start": 222.716,
+   "end": 229.427,
+   "show": "確認済み事項と、懸念・提案を分ける",
+   "part": 4
+  },
+  {
+   "start": 229.677,
+   "end": 239.098,
+   "show": "確認した範囲と日付を書く",
+   "part": 4
+  },
+  {
+   "start": 239.348,
+   "end": 247.458,
+   "show": "受け取ったAIが既存の修正を発見",
+   "part": 4
+  },
+  {
+   "start": 247.708,
+   "end": 256.812,
+   "show": "翌日の自分への引き継ぎにも",
+   "part": 4
+  },
+  {
+   "start": 257.712,
+   "end": 266.195,
+   "show": "Qiita：スキルの説明が削られたら呼ばれる？",
+   "part": 5
+  },
+  {
+   "start": 266.445,
+   "end": 276.165,
+   "show": "スキル＝AIに渡す作業の手順書",
+   "part": 5
+  },
+  {
+   "start": 276.415,
+   "end": 285.262,
+   "show": "上限を超えると使わないスキルから説明が外れる",
+   "part": 5
+  },
+  {
+   "start": 285.512,
+   "end": 296.878,
+   "show": "「資料の修正」は説明なしで4回中0回",
+   "part": 5
+  },
+  {
+   "start": 297.128,
+   "end": 304.639,
+   "show": "日本語は上限を最大約2倍使う（筆者の実測）",
+   "part": 5
+  },
+  {
+   "start": 304.889,
+   "end": 312.065,
+   "show": "スキル名は見ただけで分かる名前に",
+   "part": 5
+  },
+  {
+   "start": 312.965,
+   "end": 322.733,
+   "show": "Remotion v4.0.548：AI向けの入口が増えた",
+   "part": 6
+  },
+  {
+   "start": 322.983,
+   "end": 330.535,
+   "show": "エフェクト選択にエージェント向けの指示文",
+   "part": 6
+  },
+  {
+   "start": 330.785,
+   "end": 339.125,
+   "show": "Whisper で手元のファイルを文字起こし",
+   "part": 6
+  },
+  {
+   "start": 339.375,
+   "end": 347.539,
+   "show": "AIに頼んで動画の効果を作る流れ",
+   "part": 6
+  },
+  {
+   "start": 347.789,
+   "end": 355.701,
+   "show": "声→文字→字幕つき動画をAIに",
+   "part": 6
+  },
+  {
+   "start": 356.601,
+   "end": 365.27,
+   "show": "今日の実験：REVIEW.md でAIレビューに決まりごとを",
+   "part": 7
+  },
+  {
+   "start": 365.52,
+   "end": 373.33,
+   "show": "練習用リポジトリで作業ブランチを作る",
+   "part": 7
+  },
+  {
+   "start": 373.58,
+   "end": 386.115,
+   "show": "わざと違反を入れて、1回目のレビュー",
+   "part": 7
+  },
+  {
+   "start": 386.365,
+   "end": 397.394,
+   "show": "既定ブランチの一番上に REVIEW.md を置く",
+   "part": 7
+  },
+  {
+   "start": 397.644,
+   "end": 407.308,
+   "show": "2回目のレビューで変化を比べる",
+   "part": 7
+  },
+  {
+   "start": 407.558,
+   "end": 416.62,
+   "show": "注意：公式ページはまだ「読まない」と記載",
+   "part": 7
+  },
+  {
+   "start": 416.87,
+   "end": 424.52,
+   "show": "どちらが正しいか自分で確かめる",
+   "part": 7
+  },
+  {
+   "start": 425.42,
+   "end": 433.533,
+   "show": "要点：決まりごとはファイルに書いて残す",
+   "part": 8
+  },
+  {
+   "start": 433.783,
+   "end": 441.504,
+   "show": "道具はしぼる・名前は分かりやすく・事実と予想は分ける",
+   "part": 8
+  },
+  {
+   "start": 441.754,
+   "end": 448.744,
+   "show": "今日やること：REVIEW.md を書いて2回比べる",
+   "part": 8
+  },
+  {
+   "start": 448.994,
+   "end": 454.028,
+   "show": "AI Discovery & Build Radio　また明日",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 34.324
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 34.324,
+   "end": 93.309
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 93.309,
+   "end": 150.923
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 150.923,
+   "end": 207.275
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 207.275,
+   "end": 257.712
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 257.712,
+   "end": 312.965
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 312.965,
+   "end": 356.601
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 356.601,
+   "end": 425.42
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 425.42,
+   "end": 454.628
+  }
+ ],
+ "made_at": "2026-12-02T07:16:14",
+ "tts": {
+  "provider": "azure",
+  "chars": 5152,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}
