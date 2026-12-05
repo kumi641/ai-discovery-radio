@@ -862,5 +862,53 @@
   "publisher": "Zenn",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+  "title": "GitHub Copilot in VS Code 11月の更新：ブラウザを操作する Browser Use、返事待ち順に並べる Inbox mode、エージェント用 Dev Container など",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mistral.ai/products/vibe/",
+  "title": "Mistral、チャットとコーディングエージェントを「Vibe」に統合。Le Chat は Vibe に、CLI は無料モードや手元のモデルでも動く",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+  "title": "Anthropic と OpenAI が共同声明：未公開AIの試験中に一部の暗号の弱点を発見。NIST の耐量子暗号は影響なし、移行の前倒しを支持",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://zenn.dev/kazu_aiengineer/articles/learn-mcp-max-token-budget",
+  "title": "Zenn：Microsoft Learn MCP を maxTokenBudget=2000 で絞ると返答は約半分。ただし10件中5件ほどは本文ごと省かれる（筆者の実測）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "MCPの返事を測って、上限の値を決める"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://zenn.dev/everyinfra/articles/qwen-agent-mcp-ecommerce-review-analyst",
+  "title": "Zenn：Qwen-Agent と MCP で通販3サイトの購入判断エージェントを作成。成功した呼び出しでも中身が無関係・空・欠けている結果を確かめる工夫",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://qiita.com/CuCl/items/d7f7f6d4e9a1c8cfcfd3",
+  "title": "Qiita：Minecraft のRPG用データパックの大部分を Claude Code に書かせた記録。CLAUDE.md に失敗を蓄積、ゲームを操作して確かめるスキルも",
+  "publisher": "Qiita",
+  "corner": "creative",
+  "experiment": null
  }
 ]
