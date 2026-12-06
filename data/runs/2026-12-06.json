@@ -1,0 +1,538 @@
+{
+ "date": "2026-12-06",
+ "made_at": "2026-12-06T07:17:01",
+ "seconds": 482.517,
+ "tts": {
+  "provider": "azure",
+  "chars": 5271,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 40,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.6
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 6,
+   "sec": 7.2
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.1
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.1
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.6
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 10.8
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 4,
+   "sec": 0.2
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 7,
+   "sec": 0.2
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.6
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.7
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 3,
+   "sec": 3.7
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 2.6
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.7
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.8
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.7
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.6
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.2
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 1.0
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.2
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.8
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.4
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.0
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.5
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_9d249009f4",
+   "fetched": true,
+   "scores": {
+    "practice": 28,
+    "novelty": 13,
+    "reliability": 25,
+    "relevance": 17
+   },
+   "selected": true,
+   "reason": "Copilot の11月の更新で、エージェント作業の受信箱やブラウザ操作など、個人がすぐ設定を試せる変更が公式に確認できたため。"
+  },
+  {
+   "candidate_id": "c_5e0b8e7384",
+   "fetched": true,
+   "scores": {
+    "practice": 25,
+    "novelty": 12,
+    "reliability": 21,
+    "relevance": 17
+   },
+   "selected": true,
+   "reason": "Mistral 公式ページと導入ドキュメントで、無料モードとインストール手順が確認できる新しいコーディングエージェントのため。"
+  },
+  {
+   "candidate_id": "c_e60e38ec0b",
+   "fetched": true,
+   "scores": {
+    "practice": 8,
+    "novelty": 18,
+    "reliability": 25,
+    "relevance": 10
+   },
+   "selected": true,
+   "reason": "AIが暗号の弱点を見つけたという重要な公式声明。個人で真似する話ではないが、今日のAIの動きとして外せないため。"
+  },
+  {
+   "candidate_id": "c_819f28e69b",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 18,
+    "reliability": 20,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "Anthropic 側の同じ共同声明を採用したので、重複として見送り。"
+  },
+  {
+   "candidate_id": "c_9ed20d42d1",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 10,
+    "reliability": 12,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "共同声明の引用で、一次情報を採用済みのため重複として見送り。"
+  },
+  {
+   "candidate_id": "c_b87509079d",
+   "fetched": true,
+   "scores": {
+    "practice": 33,
+    "novelty": 12,
+    "reliability": 20,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "公式ドキュメントにある設定を実測し、副作用と見分け方まで書いた記事で、Claude Code ですぐ試せるため。今日の実験に採用。"
+  },
+  {
+   "candidate_id": "c_0288093fe7",
+   "fetched": true,
+   "scores": {
+    "practice": 27,
+    "novelty": 11,
+    "reliability": 17,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "エージェントが道具の結果をうのみにしないための具体的な確かめ方がまとまっており、どのエージェント開発にも使えるため。"
+  },
+  {
+   "candidate_id": "c_3adfa8580b",
+   "fetched": true,
+   "scores": {
+    "practice": 26,
+    "novelty": 10,
+    "reliability": 16,
+    "relevance": 15
+   },
+   "selected": true,
+   "reason": "Claude Code でゲームのデータを作った長期の記録で、CLAUDE.md への失敗の記録など、AIを使った制作に真似できる工夫が多いため。"
+  },
+  {
+   "candidate_id": "c_98f0ee3b52",
+   "fetched": true,
+   "scores": {
+    "practice": 14,
+    "novelty": 10,
+    "reliability": 25,
+    "relevance": 16
+   },
+   "selected": false,
+   "reason": "組織向けの認証機能の一般提供で、個人の制作にすぐ使いにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_f0140765b5",
+   "fetched": true,
+   "scores": {
+    "practice": 8,
+    "novelty": 8,
+    "reliability": 25,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "企業・組織の管理者向けの集計APIの項目追加で、個人には使いにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_f77ee3d12f",
+   "fetched": true,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "リリースページに変更内容が書かれておらず、何が変わったか確認できないため見送り。"
+  },
+  {
+   "candidate_id": "c_e63f0f3883",
+   "fetched": true,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "リリースページに変更内容が無く、中身を確認できないため見送り。"
+  },
+  {
+   "candidate_id": "c_de86a70830",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 10,
+    "reliability": 13,
+    "relevance": 17
+   },
+   "selected": false,
+   "reason": "考え方は面白いが、フックの設定や中身が書かれておらず再現しにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_52bf2882c4",
+   "fetched": true,
+   "scores": {
+    "practice": 26,
+    "novelty": 9,
+    "reliability": 15,
+    "relevance": 17
+   },
+   "selected": false,
+   "reason": "役立つが、CLAUDE.md の決まりを機械で止める話は最近の放送と実験で扱ったため、今日は見送り。"
+  },
+  {
+   "candidate_id": "c_9d865c8837",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 10,
+    "reliability": 15,
+    "relevance": 17
+   },
+   "selected": false,
+   "reason": "内容は充実しているがチーム開発向けの大きな仕組みで、本数と偏りを考えて見送り。"
+  },
+  {
+   "candidate_id": "c_c92c8298e9",
+   "fetched": true,
+   "scores": {
+    "practice": 15,
+    "novelty": 8,
+    "reliability": 12,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "考え方の提案が中心で、具体的な手順が少ないため見送り。"
+  },
+  {
+   "candidate_id": "c_0571b02f92",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 8,
+    "reliability": 15,
+    "relevance": 16
+   },
+   "selected": false,
+   "reason": "試せるが、公式リポジトリのURLが記事に無く手順を確かめにくいことと、本数の都合で見送り。"
+  },
+  {
+   "candidate_id": "c_a7a57e128e",
+   "fetched": true,
+   "scores": {
+    "practice": 8,
+    "novelty": 14,
+    "reliability": 25,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "大型GPU向けの話で、個人が手元で試しにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_ed911eca18",
+   "fetched": true,
+   "scores": {
+    "practice": 4,
+    "novelty": 14,
+    "reliability": 22,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "AIの進み方の測り方についての研究的な議論で、制作への応用が乏しいため見送り。"
+  },
+  {
+   "candidate_id": "c_294380d1fa",
+   "fetched": true,
+   "scores": {
+    "practice": 8,
+    "novelty": 15,
+    "reliability": 22,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "ロボット向けのモデルで、リスナーの関心と手元で試せる度合いが低いため見送り。"
+  },
+  {
+   "candidate_id": "c_6c7d117aaa",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 5,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "企業の導入事例で、個人の実践につながりにくいため本文確認せず見送り。"
+  },
+  {
+   "candidate_id": "c_d79950d697",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "試験版のリリースで、説明文が無いため見送り。"
+  },
+  {
+   "candidate_id": "c_2a4f8134ac",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "試験版のリリースで、説明文が無いため見送り。"
+  },
+  {
+   "candidate_id": "c_c7b309ef48",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 10,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "AIと直接関係しないデータツールの話のため見送り。"
+  },
+  {
+   "candidate_id": "c_fb701bc6c7",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 10,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "AIと直接関係しないデータツールの話のため見送り。"
+  },
+  {
+   "candidate_id": "c_adf0b0fa9e",
+   "fetched": false,
+   "scores": {
+    "practice": 1,
+    "novelty": 15,
+    "reliability": 8,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "数学の論文で、本文を確認しておらず制作への応用も乏しいため見送り。"
+  },
+  {
+   "candidate_id": "c_977b13d55e",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 5,
+    "reliability": 6,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "二次情報で、本文を確認していないため見送り。"
+  },
+  {
+   "candidate_id": "c_2ced144ca3",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 6,
+    "reliability": 5,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "個人ブログの体験談で、本文を確認していないため見送り。"
+  }
+ ],
+ "warnings": []
+}

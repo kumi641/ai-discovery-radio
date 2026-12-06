@@ -1,0 +1,872 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-06",
+ "title": "AIの返事を軽くする日：MCPの量を測って絞る",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。今日は二千二十六年十二月六日、土曜日です。",
+   "show": "AI Discovery & Build Radio｜2026年12月6日（土）"
+  },
+  {
+   "say": "今日いちばん大事なのは、エーアイに渡す情報の量を、自分で測って調整するという考え方です。",
+   "show": "今日の要：AIに渡す情報の量を測って調整"
+  },
+  {
+   "say": "ニュースでは、ギットハブ コパイロットの十一月の更新、ミストラルの新しいコーディングエージェント、そしてエーアイと暗号の話を取り上げます。",
+   "show": "Copilot 11月更新／Mistral Vibe／AIと暗号"
+  },
+  {
+   "say": "後半は、エージェントが道具の結果をうのみにしない工夫と、マインクラフトの世界をエーアイと作った記録を紹介します。",
+   "show": "実践：結果の確かめ方／制作：AIとMinecraft"
+  }
+ ],
+ "news": [
+  {
+   "label": "Copilot 11月の更新",
+   "points": [
+    "ブラウザを操作できる",
+    "受信箱モードで整理",
+    "隔離した部屋で作業",
+    "パスワード入力も画面に"
+   ],
+   "details": [
+    "Browser Use（プレビュー）で、いつもの Chrome や Edge を Copilot が操作できる。拡張機能と Node.js 22 以上が必要。",
+    "Inbox mode（試験的）は、Agents ウィンドウのセッションを、こちらの対応が必要なものから順に並べる。",
+    "Dev Container（試験的）で、設定ファイルを書かずに、エージェント用の隔離された Linux 環境を作れる。Docker が必要。",
+    "sudo -A・ssh・git のパスワードや確認の問いかけが、チャットの中に出るようになった。"
+   ],
+   "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+   "lines": [
+    {
+     "say": "最初のニュースです。ギットハブ コパイロットのブイエスコード版に、十一月の更新がまとめて入りました。",
+     "show": "GitHub Copilot in VS Code、11月の更新"
+    },
+    {
+     "say": "ひとことで言うと、エーアイに複数の作業を任せたとき、整理しやすく、安全に動かしやすくなりました。",
+     "show": "結論：複数の作業を任せやすく"
+    },
+    {
+     "say": "まず、受信箱モードです。エーアイとのやりとりを、こちらの返事が必要なものから順に並べてくれます。",
+     "show": "Inbox mode：対応が必要な順に並ぶ"
+    },
+    {
+     "say": "メールのように、確認済み、保留、あとで、の印も付けられます。今は試験的な機能です。",
+     "show": "Acknowledge／Put on Hold／Snooze"
+    },
+    {
+     "say": "次に、ふだん使っているブラウザを、コパイロットが操作できる機能が試せるようになりました。",
+     "show": "Browser Use（プレビュー）"
+    },
+    {
+     "say": "さらに、設定ファイルを書かなくても、エーアイ専用の隔離された作業部屋を作れる機能も加わっています。",
+     "show": "Dev Container（試験的）"
+    },
+    {
+     "say": "たとえば、寝る前に小さな修正を三つ頼み、朝は受信箱で返事待ちだけ片付けると楽になりそうですね。",
+     "show": "使い方：朝に返事待ちだけ片付ける"
+    }
+   ],
+   "link": {
+    "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+    "title": "GitHub Copilot in VS Code, November 2026 releases",
+    "site": "The GitHub Blog",
+    "description": "This changelog highlights key updates from VS Code v1.145, v1.146, v1.147, and v1.148, shipped throughout November 2026.",
+    "image": "https://blog.github.com/media/changelog/github-copilot-in-visual-studio-code-november-2026-releases/social.jpg",
+    "icon": "https://blog.github.com/favicon.svg"
+   },
+   "corner": "news",
+   "idea": "寝る前に小さな修正を3つエージェントに頼み、朝は受信箱モードで「返事待ち」だけを順番に片付けると、作業の再開がぐっと楽になりそうです。",
+   "guide": "guides/2026-12-06.html#news-1"
+  },
+  {
+   "label": "Mistral Vibe",
+   "points": [
+    "チャットと開発AIが一つに",
+    "Le Chat が Vibe に",
+    "コマンドで動く版あり",
+    "無料モードあり"
+   ],
+   "details": [
+    "Vibe は仕事用のチャットアシスタントと、コードを書くエージェントを一つにした製品。",
+    "公式ページによると、Le Chat は Vibe になり、会話や設定、プランはそのまま引き継がれる。",
+    "ターミナルで動く CLI があり、VS Code・JetBrains・Zed からも使える。",
+    "料金は Free、Pro（月14.99ドル）、Team（1人月24.99ドル）など。税抜き表示。"
+   ],
+   "url": "https://mistral.ai/products/vibe/",
+   "lines": [
+    {
+     "say": "二つ目です。フランスのミストラルが、チャットとコーディングエージェントを、バイブという一つの製品にまとめました。",
+     "show": "Mistral、チャットと開発AIを「Vibe」に統合"
+    },
+    {
+     "say": "コーディングエージェントとは、指示すると自分で手順を考えて、コードを書き進めてくれるエーアイのことです。",
+     "show": "コーディングエージェント＝自分で進めるAI"
+    },
+    {
+     "say": "公式ページによると、これまでのル・シャというチャットはバイブになり、会話や設定はそのまま引き継がれます。",
+     "show": "Le Chat は Vibe に。会話や設定は引き継ぎ"
+    },
+    {
+     "say": "ターミナルで動く版もあり、一行のコマンドで入れられます。無料のモードでも使えます。",
+     "show": "CLI は1行で導入、無料モードあり"
+    },
+    {
+     "say": "さらに、自分のパソコンで動くエーアイモデルでも動かせる、と説明されています。",
+     "show": "手元のモデルでも動く"
+    },
+    {
+     "say": "たとえば、いつものエーアイとバイブに同じバグ修正を頼んで、直し方の違いを見比べると面白そうですね。",
+     "show": "使い方：同じ課題で見比べる"
+    }
+   ],
+   "link": {
+    "url": "https://mistral.ai/products/vibe/",
+    "title": "Mistral Vibe (formerly Le Chat) - AI chat and coding agent",
+    "site": "Mistral",
+    "description": "Vibe (formerly Le Chat) is Mistral's AI chat and agent for work and code. Chat, think, search, write, code, and automate your most meaningful work.",
+    "image": "https://mistral.ai/cms-media/api/media/file/cover-mistral-sovereign%20copie.webp",
+    "icon": null
+   },
+   "corner": "news",
+   "idea": "いつも使っているAIと Vibe に同じ小さなバグ修正を頼んで、直し方の違いを見比べると、自分に合う道具が見つかって面白そうです。",
+   "guide": "guides/2026-12-06.html#news-2"
+  },
+  {
+   "label": "AIが暗号の弱点を発見",
+   "points": [
+    "AIが暗号の弱点を発見",
+    "すぐの危険はない",
+    "新しい暗号には影響なし",
+    "移行を2027年前半へ"
+   ],
+   "details": [
+    "両社の研究者が、まだ公開していないAIを試す中で、一部の暗号の弱点をそれぞれ見つけた。",
+    "弱点は数学そのものにあり、ずっと前から存在していた。すぐに一般の人が危険になるものではないとしている。",
+    "NIST の耐量子暗号の標準は別の数学にもとづくため、影響を受けない。",
+    "両社は自社のシステムの移行を、数年先から2027年前半に前倒しする。"
+   ],
+   "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+   "lines": [
+    {
+     "say": "三つ目は少し大きな話です。アンスロピックとオープンエーアイが、暗号についての共同声明を出しました。",
+     "show": "Anthropic と OpenAI が暗号について共同声明"
+    },
+    {
+     "say": "結論から言うと、まだ公開していないエーアイを試す中で、一部の暗号の弱点を両社がそれぞれ見つけました。",
+     "show": "未公開AIの試験中に暗号の弱点を発見"
+    },
+    {
+     "say": "暗号とは、インターネットの通信を他人に読まれないように守る仕組みです。",
+     "show": "暗号＝通信を守る仕組み"
+    },
+    {
+     "say": "弱点は数学そのものにあり、昔からあったものです。すぐに私たちが危険になる話ではない、としています。",
+     "show": "弱点は昔から。すぐの脅威ではない"
+    },
+    {
+     "say": "量子コンピューターでも破られにくい、新しい標準の暗号には影響しません。",
+     "show": "NISTの耐量子暗号の標準は影響なし"
+    },
+    {
+     "say": "両社は、自分たちのシステムを新しい暗号に移す時期を、二千二十七年の前半に前倒しするそうです。",
+     "show": "自社の移行を2027年前半に前倒し"
+    },
+    {
+     "say": "発見の方法は公開せず、エーアイが新しい攻撃づくりを手伝わないよう、守りも強めるとしています。",
+     "show": "方法は非公開、安全対策を強化"
+    }
+   ],
+   "link": {
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+    "site": "www.anthropic.com",
+    "description": "Anthropic is an AI safety and research company that's working to build reliable, interpretable, and steerable AI systems.",
+    "image": "https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg",
+    "icon": "https://www.anthropic.com/favicon.ico"
+   },
+   "corner": "news",
+   "idea": null,
+   "guide": "guides/2026-12-06.html#news-3"
+  },
+  {
+   "label": "MCPの返事を軽くする",
+   "points": [
+    "上限を付けて返事を軽く",
+    "2000で約半分に",
+    "本文は丸ごと省かれる",
+    "省かれた印を確認"
+   ],
+   "details": [
+    "接続先の URL の最後に ?maxTokenBudget=2000 を付けると、検索結果の量に上限がかかる（公式ドキュメントに記載）。",
+    "筆者の測定では、1回約5,000トークンの返事が約2,500トークンになった。",
+    "各結果が少しずつ短くなるのではなく、入りきらない結果は本文がまるごと無くなる。10件中、本文が残ったのは4〜5件。",
+    "省かれた結果には content_omitted: true が付き、タイトルと URL は残る（筆者の観察）。"
+   ],
+   "url": "https://zenn.dev/kazu_aiengineer/articles/learn-mcp-max-token-budget",
+   "lines": [
+    {
+     "say": "ここからは、エンジニアの実践ノウハウです。まず、エーアイに渡す情報を軽くする設定の話です。",
+     "show": "実践ノウハウ：AIに渡す情報を軽くする"
+    },
+    {
+     "say": "結論は、上限を付けると返事は半分になるけれど、一部の結果は中身ごと消える、ということです。",
+     "show": "結論：半分になるが、一部は中身ごと消える"
+    },
+    {
+     "say": "題材は、マイクロソフトのドキュメントを検索する、エムシーピーサーバーです。",
+     "show": "Microsoft Learn MCP Server"
+    },
+    {
+     "say": "エムシーピーは、エーアイに外の道具をつなぐための、共通のコンセントのような仕組みです。",
+     "show": "MCP＝AIに道具をつなぐ共通の仕組み"
+    },
+    {
+     "say": "この検索は返事が大きく、エーアイが一度に覚えておける量をすぐに使ってしまいます。",
+     "show": "1回の返事が約5,000トークン"
+    },
+    {
+     "say": "公式には、接続先の住所の最後に、上限の数字を付ける設定があります。",
+     "show": "?maxTokenBudget=2000 で上限（公式）"
+    },
+    {
+     "say": "筆者が二千で試すと、返事は約半分に。ただ十件のうち、中身が残ったのは半分ほどでした。",
+     "show": "2000で約半分。本文が残るのは10件中4〜5件"
+    },
+    {
+     "say": "たとえば、作業用は上限あり、じっくり調べる用は上限なし、と二つ登録して使い分けると良さそうです。",
+     "show": "使い方：作業用と調べもの用で使い分け"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/kazu_aiengineer/articles/learn-mcp-max-token-budget",
+    "title": "Microsoft Learn MCPを軽くしたら、10件中5件の本文が消えた",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--aUZqCEeM--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Microsoft%2520Learn%2520MCP%25E3%2582%2592%25E8%25BB%25BD%25E3%2581%258F%25E3%2581%2597%25E3%2581%259F%25E3%2582%2589%25E3%2580%258110%25E4%25BB%25B6%25E4%25B8%25AD5%25E4%25BB%25B6%25E3%2581%25AE%25E6%259C%25AC%25E6%2596%2587%25E3%2581%258C%25E6%25B6%2588%25E3%2581%2588%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2582%25AB%25E3%2582%25BA%25EF%25BD%259C%25E7%2594%259F%25E6%2588%2590AI%25E3%2583%25BB%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2583%25A9%25E3%2583%259C%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2Y2YjU0MTYyY2QuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "ドキュメント検索を「作業用（上限あり）」と「じっくり調べる用（上限なし）」の2つの名前で登録しておき、頼む内容で使い分けると、AIが途中で物忘れしにくくなりそうです。",
+   "guide": "guides/2026-12-06.html#news-4"
+  },
+  {
+   "label": "道具の結果をうのみにしない",
+   "points": [
+    "成功でも中身が違う",
+    "空っぽは問題なしではない",
+    "数字はコードで計算",
+    "安い呼び出しを先に"
+   ],
+   "details": [
+    "Labubu を検索したら、2回とも株式投資の本が50件返ってきた。呼び出しは成功し、課金もされた。",
+    "レビューが0件なのは「悪い評判がない」ではなく「情報が無い」として扱い、Q&A で補う。",
+    "中央値などはAIの暗算ではなくコードで計算すると、同じデータで同じ結果になる。",
+    "安く速い検索を先に、いちばん長い結果を最後に呼ぶと、読み込みの回数を減らせる。"
+   ],
+   "url": "https://zenn.dev/everyinfra/articles/qwen-agent-mcp-ecommerce-review-analyst",
+   "lines": [
+    {
+     "say": "次は、エージェントが道具の結果をうのみにしないための工夫です。",
+     "show": "道具の結果をうのみにしない"
+    },
+    {
+     "say": "結論は、道具が成功と言っても、中身が正しいとは限らない、ということです。",
+     "show": "結論：成功≠中身が正しい"
+    },
+    {
+     "say": "筆者は、中国の通販サイト三つのデータから、どこで買うのが良いかを書くエージェントを作りました。",
+     "show": "通販3サイトから購入判断レポート"
+    },
+    {
+     "say": "ところが、ある人形を検索したら、二回とも株の本が五十件返ってきました。呼び出しは成功、料金もかかりました。",
+     "show": "人形を検索→株の本が50件"
+    },
+    {
+     "say": "そこで、商品名が結果に入っているか確かめ、空の結果は、情報が無いと書くルールにしました。",
+     "show": "名前の一致を確認、空は「情報なし」"
+    },
+    {
+     "say": "数字は、エーアイの暗算ではなくコードで計算すると、毎回同じ答えになります。",
+     "show": "数字はコードで計算"
+    },
+    {
+     "say": "たとえば、自分のエージェントに、探す言葉が無い結果は使わない、と一行足すだけでも効きそうです。",
+     "show": "使い方：確かめるルールを1行足す"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/everyinfra/articles/qwen-agent-mcp-ecommerce-review-analyst",
+    "title": "Qwen Agent MCPで、Taobao、JD、Xianyuのレビューを分析するアナリストを作る",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--7MhFuFMn--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Qwen%2520Agent%2520MCP%25E3%2581%25A7%25E3%2580%2581Taobao%25E3%2580%2581JD%25E3%2580%2581Xianyu%25E3%2581%25AE%25E3%2583%25AC%25E3%2583%2593%25E3%2583%25A5%25E3%2583%25BC%25E3%2582%2592%25E5%2588%2586%25E6%259E%2590%25E3%2581%2599%25E3%2582%258B%25E3%2582%25A2%25E3%2583%258A%25E3%2583%25AA%25E3%2582%25B9%25E3%2583%2588%25E3%2582%2592%25E4%25BD%259C%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:EveryInfra%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzU1NjdhOWEzNmQuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "自分のエージェントの指示に「検索結果のタイトルに探している言葉が無ければ、使わずに報告する」と一行足すだけで、もっともらしい間違いがかなり減りそうです。",
+   "guide": "guides/2026-12-06.html#news-5"
+  },
+  {
+   "label": "AIとMinecraftを作る",
+   "points": [
+    "約1,400ファイルをAIと",
+    "失敗を CLAUDE.md に記録",
+    "考える役と書く役を分ける",
+    "ゲームを動かして確認"
+   ],
+   "details": [
+    "戦闘・魔法・クエストなどを含むRPGのデータを、主に Claude Code で作った。.mcfunction は約1,449ファイル。",
+    "AIはバージョンを取り違え、古い書き方をしがち。前提や過去の失敗と正しい書き方を CLAUDE.md にためた。",
+    "チャットで案を練って依頼書を作り、Claude Code に実装させると、仕様の問題に先に気づけた。",
+    "開いた Minecraft にコマンドを送り、ログを読んで確かめる自作スキルで、AIが自分で動作を確認できる。"
+   ],
+   "url": "https://qiita.com/CuCl/items/d7f7f6d4e9a1c8cfcfd3",
+   "lines": [
+    {
+     "say": "最後はクリエイティブエーアイのコーナー。マインクラフトの冒険マップを、エーアイと作った記録です。",
+     "show": "クリエイティブAI：AIとMinecraftのRPGづくり"
+    },
+    {
+     "say": "結論は、エーアイは書くのがとても速い。でも、動くかどうかは、人が仕組みで支える必要がある、です。",
+     "show": "結論：書くのは速い、確認は仕組みで"
+    },
+    {
+     "say": "筆者は、戦闘や魔法、クエストのあるゲームのデータを、主にクロード コードで作りました。",
+     "show": "戦闘・魔法・クエストを Claude Code で"
+    },
+    {
+     "say": "ファイルは千四百以上。履歴を見ると、約八割の変更にクロードが関わっていました。",
+     "show": "約1,449ファイル、171中132コミットにClaude"
+    },
+    {
+     "say": "困ったのは、エーアイがゲームのバージョンを取り違えて、古い書き方をすることでした。",
+     "show": "AIはバージョンを取り違えがち"
+    },
+    {
+     "say": "そこで、失敗と正しい書き方を、エーアイへの説明書であるクロード エムディーに、どんどんためました。",
+     "show": "失敗と正しい書き方を CLAUDE.md に蓄積"
+    },
+    {
+     "say": "さらに、ゲームを実際に動かして、エーアイが自分で結果を確かめる仕組みも作っています。",
+     "show": "ゲームを操作して確かめるスキル"
+    },
+    {
+     "say": "たとえば、エーアイが間違えるたびに失敗メモに一行足すと、自分専用の教科書ができて面白そうですね。",
+     "show": "使い方：失敗メモで自分専用の教科書"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/CuCl/items/d7f7f6d4e9a1c8cfcfd3",
+    "title": "AIにデータパック書かせてみた話 - Qiita",
+    "site": "Qiita",
+    "description": "この記事は Minecraft コマンド・データパック Advent Calendar 2026 の6日目の記事になります。 はじめに こんにちは、塩化銅(Ⅰ)と申します。今年の夏から、RPG配布マップ用のデータパックをほぼAI(Claude / Claude Code)...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRmxoMy5nb29nbGV1c2VyY29udGVudC5jb20lMkZhJTJGQUNnOG9jS2QxNWQ0VzBwR0JieG56UVMxaVFmOHprbUd3dDVNU3JZY096X2p3dnZQa01DRmdEQSUzRHM5Ni1jP2l4bGliPXJiLTQuMS4xJmFyPTElM0ExJmZpdD1jcm9wJm1hc2s9ZWxsaXBzZSZiZz1GRkZGRkYmZm09cG5nMzImcz1jYjA5NjVhYWQxYmIxMWYxMDhlNWQ2ZWMwMjE3ZTc3ZA%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3Da799fd8756ff9b35e2f3da7c13c02724?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9QUklRTMlODElQUIlRTMlODMlODclRTMlODMlQkMlRTMlODIlQkYlRTMlODMlOTElRTMlODMlODMlRTMlODIlQUYlRTYlOUIlQjglRTMlODElOEIlRTMlODElOUIlRTMlODElQTYlRTMlODElQkYlRTMlODElOUYlRTglQTklQjEmdHh0LWFsaWduPWxlZnQlMkN0b3AmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT01NiZ0eHQtcGFkPTAmcz0zODc0YjM4M2U1YjljMDIxMjBkNzk1ZTNiNjk2ZThmYg&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDBDdUNsJnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9MzYmdHh0LXBhZD0wJnM9NzJhMTA3YjU3NTBkZjcyOGFkNmUzMDAwMzI2M2Q4Zjc&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=8b08e2da551de6d94eb4f7ee26a6ad98",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "creative",
+   "idea": "AIが間違えるたびに「間違えた書き方と正しい書き方」を CLAUDE.md の失敗メモに1行ずつ足していくと、同じミスがだんだん減っていく自分専用の教科書ができて面白そうです。",
+   "guide": "guides/2026-12-06.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "上限なしと上限2000を両方登録",
+    "同じ言葉で検索させる",
+    "本文が省かれた件数を数える",
+    "作業用の設定を決める"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://code.claude.com/docs/en/mcp",
+   "lines": [
+    {
+     "say": "ここで今日の実験です。エムシーピーの返事の量を測って、自分に合う上限を決めてみましょう。",
+     "show": "今日の実験：MCPの返事を測って上限を決める"
+    },
+    {
+     "say": "まず、練習用のフォルダで、同じ検索の道具を、上限なしと上限二千の二つの名前で登録します。",
+     "show": "learn-full と learn-2000 を登録"
+    },
+    {
+     "say": "上限を付けるほうは、住所に記号が入るので、引用符で囲むのがコツです。",
+     "show": "URLは引用符で囲む"
+    },
+    {
+     "say": "次に、クロード コードに、同じ言葉で二つの道具を使って検索してもらいます。",
+     "show": "同じ言葉で2つの道具に検索させる"
+    },
+    {
+     "say": "そして、本文が付いている結果と、省かれた結果の数を、表にしてもらいます。数は推測させないのがポイントです。",
+     "show": "本文あり／省略の件数を表に"
+    },
+    {
+     "say": "省かれた結果が多くて困るなら上限なしを、困らないなら上限ありを、作業用に残しましょう。",
+     "show": "困るかどうかで残す設定を選ぶ"
+    },
+    {
+     "say": "上限の仕組みはまだ試験的で、変わる可能性があります。今日の自分の目で確かめるのが大事です。",
+     "show": "試験的な機能。自分の目で確認"
+    }
+   ],
+   "link": {
+    "url": "https://code.claude.com/docs/en/mcp",
+    "title": "Connect Claude Code to tools via MCP - Claude Code Docs",
+    "site": "Claude Code Docs",
+    "description": "Learn how to connect Claude Code to your tools with the Model Context Protocol.",
+    "image": "https://claude-code.mintlify.site/docs/_mintlify/api/og/v2?division=MCP&title=Connect+Claude+Code+to+tools+via+MCP&description=Learn+how+to+connect+Claude+Code+to+your+tools+with+the+Model+Context+Protocol.&theme=e2d30309a4005a9870b526a1&signature=7bf5a5f21a16309bb3b61556cf3dfd76559a143e0e1f6e7af070052b9773e733",
+    "icon": "https://code.claude.com/docs/mintlify-assets/_mintlify/favicons/claude-code/pLsy-mRpNksna2sx/_generated/favicon/android-chrome-192x192.png"
+   },
+   "corner": "experiment",
+   "name": "MCPの返事を測って、上限の値を決める",
+   "guide": "guides/2026-12-06.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。コパイロットは、エーアイの作業を受信箱で整理できるようになりました。",
+   "show": "要点1：Copilot に受信箱モード"
+  },
+  {
+   "say": "ミストラルのバイブは、無料モードでも試せる新しいコーディングエージェントです。",
+   "show": "要点2：Mistral Vibe、無料モードあり"
+  },
+  {
+   "say": "そして、エーアイの道具の返事は、量も中身も、自分で確かめることが大切です。",
+   "show": "要点3：道具の返事は量も中身も確かめる"
+  },
+  {
+   "say": "今日やってみることは、エムシーピーの返事を上限なしと上限ありで比べて、自分の設定を決めることです。",
+   "show": "今日やること：MCPの上限を比べて決める"
+  },
+  {
+   "say": "以上、エーアイ ディスカバリー アンド ビルド ラジオでした。よい週末を。",
+   "show": "AI Discovery & Build Radio　よい週末を"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-06.html",
+ "seconds": 482.517,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 10.493,
+   "show": "AI Discovery & Build Radio｜2026年12月6日（土）",
+   "part": 0
+  },
+  {
+   "start": 10.743,
+   "end": 18.64,
+   "show": "今日の要：AIに渡す情報の量を測って調整",
+   "part": 0
+  },
+  {
+   "start": 18.89,
+   "end": 29.34,
+   "show": "Copilot 11月更新／Mistral Vibe／AIと暗号",
+   "part": 0
+  },
+  {
+   "start": 29.59,
+   "end": 38.657,
+   "show": "実践：結果の確かめ方／制作：AIとMinecraft",
+   "part": 0
+  },
+  {
+   "start": 39.557,
+   "end": 48.11,
+   "show": "GitHub Copilot in VS Code、11月の更新",
+   "part": 1
+  },
+  {
+   "start": 48.36,
+   "end": 56.438,
+   "show": "結論：複数の作業を任せやすく",
+   "part": 1
+  },
+  {
+   "start": 56.688,
+   "end": 65.519,
+   "show": "Inbox mode：対応が必要な順に並ぶ",
+   "part": 1
+  },
+  {
+   "start": 65.769,
+   "end": 74.322,
+   "show": "Acknowledge／Put on Hold／Snooze",
+   "part": 1
+  },
+  {
+   "start": 74.572,
+   "end": 81.502,
+   "show": "Browser Use（プレビュー）",
+   "part": 1
+  },
+  {
+   "start": 81.752,
+   "end": 89.618,
+   "show": "Dev Container（試験的）",
+   "part": 1
+  },
+  {
+   "start": 89.868,
+   "end": 98.28,
+   "show": "使い方：朝に返事待ちだけ片付ける",
+   "part": 1
+  },
+  {
+   "start": 99.18,
+   "end": 108.069,
+   "show": "Mistral、チャットと開発AIを「Vibe」に統合",
+   "part": 2
+  },
+  {
+   "start": 108.319,
+   "end": 116.05,
+   "show": "コーディングエージェント＝自分で進めるAI",
+   "part": 2
+  },
+  {
+   "start": 116.3,
+   "end": 124.401,
+   "show": "Le Chat は Vibe に。会話や設定は引き継ぎ",
+   "part": 2
+  },
+  {
+   "start": 124.651,
+   "end": 131.908,
+   "show": "CLI は1行で導入、無料モードあり",
+   "part": 2
+  },
+  {
+   "start": 132.158,
+   "end": 138.558,
+   "show": "手元のモデルでも動く",
+   "part": 2
+  },
+  {
+   "start": 138.808,
+   "end": 147.326,
+   "show": "使い方：同じ課題で見比べる",
+   "part": 2
+  },
+  {
+   "start": 148.226,
+   "end": 157.207,
+   "show": "Anthropic と OpenAI が暗号について共同声明",
+   "part": 3
+  },
+  {
+   "start": 157.457,
+   "end": 166.038,
+   "show": "未公開AIの試験中に暗号の弱点を発見",
+   "part": 3
+  },
+  {
+   "start": 166.288,
+   "end": 172.109,
+   "show": "暗号＝通信を守る仕組み",
+   "part": 3
+  },
+  {
+   "start": 172.359,
+   "end": 181.526,
+   "show": "弱点は昔から。すぐの脅威ではない",
+   "part": 3
+  },
+  {
+   "start": 181.776,
+   "end": 187.898,
+   "show": "NISTの耐量子暗号の標準は影響なし",
+   "part": 3
+  },
+  {
+   "start": 188.148,
+   "end": 196.734,
+   "show": "自社の移行を2027年前半に前倒し",
+   "part": 3
+  },
+  {
+   "start": 196.984,
+   "end": 205.174,
+   "show": "方法は非公開、安全対策を強化",
+   "part": 3
+  },
+  {
+   "start": 206.074,
+   "end": 214.685,
+   "show": "実践ノウハウ：AIに渡す情報を軽くする",
+   "part": 4
+  },
+  {
+   "start": 214.935,
+   "end": 223.208,
+   "show": "結論：半分になるが、一部は中身ごと消える",
+   "part": 4
+  },
+  {
+   "start": 223.458,
+   "end": 229.534,
+   "show": "Microsoft Learn MCP Server",
+   "part": 4
+  },
+  {
+   "start": 229.784,
+   "end": 236.694,
+   "show": "MCP＝AIに道具をつなぐ共通の仕組み",
+   "part": 4
+  },
+  {
+   "start": 236.944,
+   "end": 243.842,
+   "show": "1回の返事が約5,000トークン",
+   "part": 4
+  },
+  {
+   "start": 244.092,
+   "end": 250.712,
+   "show": "?maxTokenBudget=2000 で上限（公式）",
+   "part": 4
+  },
+  {
+   "start": 250.962,
+   "end": 259.894,
+   "show": "2000で約半分。本文が残るのは10件中4〜5件",
+   "part": 4
+  },
+  {
+   "start": 260.144,
+   "end": 268.802,
+   "show": "使い方：作業用と調べもの用で使い分け",
+   "part": 4
+  },
+  {
+   "start": 269.702,
+   "end": 274.91,
+   "show": "道具の結果をうのみにしない",
+   "part": 5
+  },
+  {
+   "start": 275.16,
+   "end": 281.757,
+   "show": "結論：成功≠中身が正しい",
+   "part": 5
+  },
+  {
+   "start": 282.007,
+   "end": 289.506,
+   "show": "通販3サイトから購入判断レポート",
+   "part": 5
+  },
+  {
+   "start": 289.756,
+   "end": 299.987,
+   "show": "人形を検索→株の本が50件",
+   "part": 5
+  },
+  {
+   "start": 300.237,
+   "end": 308.057,
+   "show": "名前の一致を確認、空は「情報なし」",
+   "part": 5
+  },
+  {
+   "start": 308.307,
+   "end": 315.159,
+   "show": "数字はコードで計算",
+   "part": 5
+  },
+  {
+   "start": 315.409,
+   "end": 323.267,
+   "show": "使い方：確かめるルールを1行足す",
+   "part": 5
+  },
+  {
+   "start": 324.168,
+   "end": 331.991,
+   "show": "クリエイティブAI：AIとMinecraftのRPGづくり",
+   "part": 6
+  },
+  {
+   "start": 332.241,
+   "end": 341.361,
+   "show": "結論：書くのは速い、確認は仕組みで",
+   "part": 6
+  },
+  {
+   "start": 341.611,
+   "end": 348.764,
+   "show": "戦闘・魔法・クエストを Claude Code で",
+   "part": 6
+  },
+  {
+   "start": 349.014,
+   "end": 357.02,
+   "show": "約1,449ファイル、171中132コミットにClaude",
+   "part": 6
+  },
+  {
+   "start": 357.27,
+   "end": 363.775,
+   "show": "AIはバージョンを取り違えがち",
+   "part": 6
+  },
+  {
+   "start": 364.025,
+   "end": 371.698,
+   "show": "失敗と正しい書き方を CLAUDE.md に蓄積",
+   "part": 6
+  },
+  {
+   "start": 371.948,
+   "end": 379.087,
+   "show": "ゲームを操作して確かめるスキル",
+   "part": 6
+  },
+  {
+   "start": 379.337,
+   "end": 387.668,
+   "show": "使い方：失敗メモで自分専用の教科書",
+   "part": 6
+  },
+  {
+   "start": 388.568,
+   "end": 396.577,
+   "show": "今日の実験：MCPの返事を測って上限を決める",
+   "part": 7
+  },
+  {
+   "start": 396.827,
+   "end": 405.495,
+   "show": "learn-full と learn-2000 を登録",
+   "part": 7
+  },
+  {
+   "start": 405.745,
+   "end": 412.098,
+   "show": "URLは引用符で囲む",
+   "part": 7
+  },
+  {
+   "start": 412.348,
+   "end": 419.026,
+   "show": "同じ言葉で2つの道具に検索させる",
+   "part": 7
+  },
+  {
+   "start": 419.276,
+   "end": 429.195,
+   "show": "本文あり／省略の件数を表に",
+   "part": 7
+  },
+  {
+   "start": 429.445,
+   "end": 437.046,
+   "show": "困るかどうかで残す設定を選ぶ",
+   "part": 7
+  },
+  {
+   "start": 437.296,
+   "end": 445.488,
+   "show": "試験的な機能。自分の目で確認",
+   "part": 7
+  },
+  {
+   "start": 446.388,
+   "end": 454.003,
+   "show": "要点1：Copilot に受信箱モード",
+   "part": 8
+  },
+  {
+   "start": 454.253,
+   "end": 460.098,
+   "show": "要点2：Mistral Vibe、無料モードあり",
+   "part": 8
+  },
+  {
+   "start": 460.348,
+   "end": 467.281,
+   "show": "要点3：道具の返事は量も中身も確かめる",
+   "part": 8
+  },
+  {
+   "start": 467.531,
+   "end": 475.614,
+   "show": "今日やること：MCPの上限を比べて決める",
+   "part": 8
+  },
+  {
+   "start": 475.864,
+   "end": 481.917,
+   "show": "AI Discovery & Build Radio　よい週末を",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 39.557
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 39.557,
+   "end": 99.18
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 99.18,
+   "end": 148.226
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 148.226,
+   "end": 206.074
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 206.074,
+   "end": 269.702
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 269.702,
+   "end": 324.168
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 324.168,
+   "end": 388.568
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 388.568,
+   "end": 446.388
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 446.388,
+   "end": 482.517
+  }
+ ],
+ "made_at": "2026-12-06T07:17:01",
+ "tts": {
+  "provider": "azure",
+  "chars": 5271,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}
