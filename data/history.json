@@ -958,5 +958,53 @@
   "publisher": "Hacker News",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+  "title": "GitHub、作業の1回ごとにモデル・進め方・考える深さを自動で選ぶ「Copilot Fusion」を全Copilotプランで一般提供。外部の比較で1位、費用は約3分の1と発表",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+  "title": "Claude Code v2.1.339：Remote Control を既定でオンにする前にターミナルで確認、許可の画面で打った日本語が消える不具合を修正、定期タスクの抜け・重複を修正",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+  "title": "Cohere、日本語を含む14言語の音声認識 Transcribe 2 を Apache 2.0 で公開。Simon Willison はスマホから Claude Code で、話しながら文字にするアプリを作成",
+  "publisher": "Simon Willison",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://zenn.dev/joer/articles/9634a58675d492",
+  "title": "Zenn：AIが量産しがちな Supabase の RLS（行ごとの権限）の設定ミス5つと、PRごとに実際の読み書きを試して止める仕組み（筆者自作の SchemaWall）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1",
+  "title": "Qiita：Claude Code への指示だけで5か月育てたソフトを、AIと振り返って分かった3つの落とし穴。会話記録は既定30日で消える、gitは実際の作業より遅れる、記憶と記録は食い違う",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": "会話の記録を守って、根拠つきで振り返る"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://qiita.com/takamatt_ai/items/5f2a7eb661445d56bdaf",
+  "title": "Qiita：Claude Code にゲームを8本作ってもらい、4歳の子どもと大人に遊ばせた記録。受けたのは「さわると何かが起きる」もの。面白さの物差しを数字で先に渡すと調整が早くまとまった",
+  "publisher": "Qiita",
+  "corner": "creative",
+  "experiment": null
  }
 ]
