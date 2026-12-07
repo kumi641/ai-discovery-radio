@@ -1,0 +1,828 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-07",
+ "title": "AIの記憶はどこに置く？ 生の記録・ファイル・Git",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。今日は十二月七日、日曜日です。",
+   "show": "AI Discovery & Build Radio　2026年12月7日（日）"
+  },
+  {
+   "say": "今日いちばん大事なのは、エーアイの記憶を、どこに、どんな形で残すかです。",
+   "show": "今日の主役：AIの記憶をどこに残すか"
+  },
+  {
+   "say": "エーアイは、会話が終わると基本的に中身を忘れます。",
+   "show": "AIは会話が終わると忘れる"
+  },
+  {
+   "say": "そこで、まとめずに生の記録を残す研究や、ギットにメモを残す使い方が、続けて出てきました。",
+   "show": "生の記録を残す研究、Gitに残す運用"
+  },
+  {
+   "say": "後半では、エーアイに作らせた画面を見直すコツも紹介します。",
+   "show": "後半：AIが作る画面の点検"
+  }
+ ],
+ "news": [
+  {
+   "label": "記憶は縮めずに探させる",
+   "points": [
+    "まとめずに生の記録を残す",
+    "AI自身が検索して思い出す",
+    "賢いモデルほど効果が大きい"
+   ],
+   "details": [
+    "会話や出来事を書きかえずに、そのまま記録として積み上げる。",
+    "記憶が必要なときに、AIがデータベースの検索で記録を探す。",
+    "より賢いモデルを使うほど成績が上がり、記録が長いほど差が開いた。"
+   ],
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "lines": [
+    {
+     "say": "まずは研究の話です。エーアイの記憶は、まとめずに全部残して、あとで探させるのが強い、という報告が出ました。",
+     "show": "AIの記憶は「縮めずに探させる」が強い"
+    },
+    {
+     "say": "ハッチェリーというところのブログ記事です。",
+     "show": "Hatchery のブログ記事"
+    },
+    {
+     "say": "ふつうは、会話を要約したり、大事な事実だけ抜き出したりして記憶にします。",
+     "show": "ふつうは要約や事実の抜き出し"
+    },
+    {
+     "say": "でも要約は、あとで何を聞かれるか分からないうちに、細かいところを捨ててしまいます。",
+     "show": "要約は細部を捨ててしまう"
+    },
+    {
+     "say": "そこで記録をそのまま残し、エーアイ自身にデータベースの検索で探させました。すると専用の仕組みと同じか、それ以上の成績でした。",
+     "show": "生の記録＋検索で同等以上の成績"
+    },
+    {
+     "say": "しかも、賢いモデルに替えるほど成績が上がったそうです。数字は筆者側の測定なので、そこは参考程度に。",
+     "show": "賢いモデルほど効果大（筆者の測定）"
+    },
+    {
+     "say": "たとえば、毎日のメモを全部ためて、エーアイに「先月あれ、どう決めたっけ」と探させると、自分専用の思い出し係になって面白そうです。",
+     "show": "使い方：メモを全部ため、AIに探させる"
+    }
+   ],
+   "link": {
+    "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+    "title": "The bitter lesson for agent memory",
+    "site": "Hatchery",
+    "description": "Letting an agent query its own event logs achieves SOTA in all major memory benchmarks and scales with intelligence.",
+    "image": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory/opengraph-image",
+    "icon": "https://hatchery.build/icon.svg?v=3"
+   },
+   "corner": "news",
+   "idea": "毎日のメモや作業記録をまとめずに全部ためておき、AIに「先月あの件をどう決めたっけ？」と検索させると、自分専用の思い出し係になって面白そうです。",
+   "guide": "guides/2026-12-07.html#news-1"
+  },
+  {
+   "label": "サブエージェントの記憶",
+   "points": [
+    "memory の1行で記憶を持つ",
+    "保存先は3種類から選ぶ",
+    "書く道具が自動で足される"
+   ],
+   "details": [
+    "サブエージェントの設定ファイルに memory を書くと、作業をまたいでメモを残せる。",
+    "全プロジェクト共通の user、共有する project、手元だけの local がある。",
+    "読むだけの係にしても、Write と Edit が足され、記憶フォルダ以外にも書ける。"
+   ],
+   "url": "https://zenn.dev/aoken/articles/618c6be10941ea",
+   "lines": [
+    {
+     "say": "ここからは実践ノウハウです。クロード コードのサブエージェントに、記憶を持たせる設定があります。",
+     "show": "Claude Code のサブエージェントに記憶"
+    },
+    {
+     "say": "サブエージェントは、メインのエーアイが仕事を任せる、役割を決めた別のエーアイのことです。",
+     "show": "サブエージェント＝仕事を任せる別のAI"
+    },
+    {
+     "say": "設定ファイルにメモリーという一行を足すと、専用のフォルダにメモを残し、次の起動で読み込みます。",
+     "show": "memory の1行で、専用メモを次回も読む"
+    },
+    {
+     "say": "ゼンの筆者は公式ドキュメントで仕様を確かめ、大事な注意点を見つけました。",
+     "show": "Zenn：公式ドキュメントで仕様を確認"
+    },
+    {
+     "say": "メモリーを付けると、ファイルを書く道具が自動で足され、記憶のフォルダの外にも書けてしまうんです。",
+     "show": "Write・Edit が足され、外にも書ける"
+    },
+    {
+     "say": "読むだけの確かめ係のつもりなら、ここは要注意ですね。",
+     "show": "「読むだけ」の係は要注意"
+    },
+    {
+     "say": "たとえば文章の点検係に、自分の言い回しのクセを覚えさせると、使うたびに点検が上手になりそうです。",
+     "show": "使い方：点検係にクセを覚えさせる"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/aoken/articles/618c6be10941ea",
+    "title": "Claude Code サブエージェントのメモリ機能を調べてみた──仕様の注意点と「自分は使わないかも」と思った理由",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--U4OUs76w--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:Claude%2520Code%2520%25E3%2582%25B5%25E3%2583%2596%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%25AE%25E3%2583%25A1%25E3%2583%25A2%25E3%2583%25AA%25E6%25A9%259F%25E8%2583%25BD%25E3%2582%2592%25E8%25AA%25BF%25E3%2581%25B9%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%25E2%2594%2580%25E2%2594%2580%25E4%25BB%2595%25E6%25A7%2598%25E3%2581%25AE%25E6%25B3%25A8%25E6%2584%258F%25E7%2582%25B9%25E3%2581%25A8%25E3%2580%258C%25E8%2587%25AA%25E5%2588%2586%25E3%2581%25AF%25E4%25BD%25BF%25E3%2582%258F%25E3%2581%25AA%25E3%2581%2584%25E3%2581%258B%25E3%2582%2582%25E3%2580%258D%25E3%2581%25A8%25E6%2580%259D%25E3%2581%25A3%25E3%2581%259F%25E7%2590%2586%25E7%2594%25B1%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:Kentaro%2520Aoki%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzIwZDU1N2FkYmYuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "文章の点検係のサブエージェントに記憶を持たせて、自分がよくやる言い回しのクセを覚えさせると、使うたびに点検が上手になっていきそうです。",
+   "guide": "guides/2026-12-07.html#news-2"
+  },
+  {
+   "label": "AIの記憶をGitに残す",
+   "points": [
+    "記憶は会話でなくファイルに",
+    "見送った案と理由も残す",
+    "1ファイル直すごとにコミット"
+   ],
+   "details": [
+    "作業の記録、変更履歴、引き継ぎファイルをリポジトリに書いておく。",
+    "同じ案をAIがまた出す前に、なぜやめたかを読める。",
+    "人の編集とAIの編集を分けられ、消えた内容も履歴から戻せた。"
+   ],
+   "url": "https://zenn.dev/genda_jp/articles/c216b2e632f38d",
+   "lines": [
+    {
+     "say": "続いても記憶の話です。エーアイに覚えてほしいことは、会話ではなくギットに残す、という実践報告です。",
+     "show": "AIの記憶は会話でなくGitに残す"
+    },
+    {
+     "say": "ゼンの筆者は、作業の記録や引き継ぎのファイルを、リポジトリに書いています。",
+     "show": "作業記録・引き継ぎファイルを保存"
+    },
+    {
+     "say": "ポイントは、やめた案と、その理由も残すことです。エーアイが同じ案をまた出す前に、理由を読めます。",
+     "show": "見送った案と理由も残す"
+    },
+    {
+     "say": "さらに、ファイルを一つ直すたびにコミット、つまり変更を保存しています。",
+     "show": "1ファイル直すごとにコミット"
+    },
+    {
+     "say": "大事な指示書が消える事故があっても、履歴から元に戻せたそうです。",
+     "show": "消えた内容も履歴から復旧"
+    },
+    {
+     "say": "たとえば作業の終わりに「終わり」と打つだけで、記録を書いてもらう仕組みにすると、翌日の説明がいらなくなって楽そうです。",
+     "show": "使い方：「終わり」で記録を書かせる"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/genda_jp/articles/c216b2e632f38d",
+    "title": "AIの記憶をリポジトリに残す仕組み：会話が途切れても作業を続けるための記録とコミット",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--IrC0l52L--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2581%25AE%25E8%25A8%2598%25E6%2586%25B6%25E3%2582%2592%25E3%2583%25AA%25E3%2583%259D%25E3%2582%25B8%25E3%2583%2588%25E3%2583%25AA%25E3%2581%25AB%25E6%25AE%258B%25E3%2581%2599%25E4%25BB%2595%25E7%25B5%2584%25E3%2581%25BF%25EF%25BC%259A%25E4%25BC%259A%25E8%25A9%25B1%25E3%2581%258C%25E9%2580%2594%25E5%2588%2587%25E3%2582%258C%25E3%2581%25A6%25E3%2582%2582%25E4%25BD%259C%25E6%25A5%25AD%25E3%2582%2592%25E7%25B6%259A%25E3%2581%2591%25E3%2582%258B%25E3%2581%259F%25E3%2582%2581%25E3%2581%25AE%25E8%25A8%2598%25E9%258C%25B2%25E3%2581%25A8%25E3%2582%25B3%25E3%2583%259F%25E3%2583%2583%25E3%2583%2588%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:ikenyal%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzNiM2M1MjhkNjguanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:GENDA%2Cx_220%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2I5MzI2NGQ4NzcuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "作業を終えるときに「終わり」と打つだけで、AIがその日の記録を書いてコミットしてくれるようにすると、次の日に説明し直す手間がなくなって楽になりそうです。",
+   "guide": "guides/2026-12-07.html#news-3"
+  },
+  {
+   "label": "データの上で動く小アプリ",
+   "points": [
+    "データの横で動く小さなアプリ",
+    "安全な箱の中で動く",
+    "AIに渡すプロンプトを自動作成"
+   ],
+   "details": [
+    "SQLite のデータを使った画面を、HTML と JavaScript で作れる。",
+    "外への通信は止められ、許可されたデータベースだけを読める。",
+    "作成画面に、アプリ作りをAIに頼むためのプロンプトが用意される。"
+   ],
+   "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+   "lines": [
+    {
+     "say": "次は、データのすぐ横で動く小さなアプリの話です。",
+     "show": "データの横で動く小さなアプリ"
+    },
+    {
+     "say": "サイモン ウィリソンさんが、データセット アップスというプラグインを紹介しました。",
+     "show": "Simon Willison「Datasette Apps」"
+    },
+    {
+     "say": "データセットは、エスキューライトというデータベースの中身を、ブラウザで見たり調べたりできる道具です。",
+     "show": "Datasette＝SQLiteをブラウザで見る道具"
+    },
+    {
+     "say": "その中で、エイチティーエムエルとジャバスクリプトの画面を、安全な箱に入れて動かせます。",
+     "show": "HTML+JSの画面を安全な箱で動かす"
+    },
+    {
+     "say": "箱の外への通信は止められ、許可されたデータだけを読めます。作成画面には、エーアイに頼むためのプロンプトも用意されます。",
+     "show": "外部通信は制限、AI用プロンプトも"
+    },
+    {
+     "say": "たとえば家計簿のデータから、エーアイに月ごとのグラフ画面を作らせて置いておくと、自分専用の画面が手軽に作れそうです。",
+     "show": "使い方：家計簿の専用グラフ画面"
+    }
+   ],
+   "link": {
+    "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+    "title": "Datasette Apps—build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+    "site": "Simon Willison’s Weblog",
+    "description": "Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases. In this video demo I use …",
+    "image": "https://img.youtube.com/vi/nOL3aDkAjZg/maxresdefault.jpg",
+    "icon": null
+   },
+   "corner": "practice",
+   "idea": "家計簿や読書記録を SQLite に入れておき、AIに「月ごとのグラフ画面を作って」と頼んで、その画面を Datasette の中に置いておくと、自分専用のダッシュボードが手軽に作れて面白そうです。",
+   "guide": "guides/2026-12-07.html#news-4"
+  },
+  {
+   "label": "Artifactsで共有ページ",
+   "points": [
+    "作業の結果を1枚のページに",
+    "日付は公式資料から取得",
+    "AIに見直させて3つ修正"
+   ],
+   "details": [
+    "Claude Code が作った HTML を claude.ai 上に公開し、URLで開ける。",
+    "AWS の公式ドキュメントの表から日付を取り、出典と取得日も載せた。",
+    "サポート終了日の当日の判定ちがいなどを、見直しで見つけて直した。"
+   ],
+   "url": "https://qiita.com/Kintaro_Candy/items/76c7b18659a314308f73",
+   "lines": [
+    {
+     "say": "続いて、クロード コードのアーティファクツを使った実践です。",
+     "show": "Claude Code の Artifacts で実践"
+    },
+    {
+     "say": "アーティファクツは、作業の結果を、ブラウザで見られる一枚のページにして公開する機能です。",
+     "show": "Artifacts＝結果を1枚のページにする"
+    },
+    {
+     "say": "キータの筆者は、エーダブリューエスのサービスのサポート終了日を、時間の線の上に並べました。",
+     "show": "AWSのサポート終了日を時間軸に"
+    },
+    {
+     "say": "日付は公式の資料から取り、出典と取った日もページに書いています。",
+     "show": "公式資料の日付＋出典と取得日"
+    },
+    {
+     "say": "公開したあと、エーアイに見直させて、境目の日の判定ちがいなど三つの誤りを直したのも良い流れです。",
+     "show": "AIの見直しで3つの誤りを修正"
+    },
+    {
+     "say": "使うには有料プランとログインが必要です。",
+     "show": "有料プランとログインが必要"
+    },
+    {
+     "say": "たとえば自分の使う道具の終了日を集めてカレンダーにすると、更新し忘れを防げて便利そうです。",
+     "show": "使い方：自分の道具の終了日カレンダー"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/Kintaro_Candy/items/76c7b18659a314308f73",
+    "title": "Claude CodeのArtifactsで、チームで印を付けられるAWSサポート終了カレンダーを作る - Qiita",
+    "site": "Qiita",
+    "description": "はじめに この記事は「KDDIアイレット株式会社 Advent Calendar 2026」の記事です。 AWSのサービスには、バージョンごとにサポート終了日があります。Lambdaのランタイム、RDSのエンジン、EKSのKubernetesは、それぞれ別のドキュメントで...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnMzLWFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkZxaWl0YS1pbWFnZS1zdG9yZSUyRjAlMkYzOTMzNjc4JTJGYWQ2NWQyNjRmYzc3MWQ5NDdjMWU1MDRjZGVlYTdhMmY4ZjI0ZDFkMSUyRnhfbGFyZ2UucG5nJTNGMTczODcyOTA0Nj9peGxpYj1yYi00LjEuMSZhcj0xJTNBMSZmaXQ9Y3JvcCZtYXNrPWVsbGlwc2UmYmc9RkZGRkZGJmZtPXBuZzMyJnM9YjU2ZTE2ZTMwYjFkNzQ5YTU2NTg4Y2YyNTJhZmY2MGM%26blend-x%3D120%26blend-y%3D462%26blend-w%3D90%26blend-h%3D90%26blend-mode%3Dnormal%26mark64%3DaHR0cHM6Ly9xaWl0YS1vcmdhbml6YXRpb24taW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnMzLWFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkZxaWl0YS1vcmdhbml6YXRpb24taW1hZ2UlMkZkYWExZWRiODNhMzQ4ZmQ1OTJhNzcwODJhYThjY2E2MmUxZWZiMWM0JTJGb3JpZ2luYWwuanBnJTNGMTc3NTAwNDM3ND9peGxpYj1yYi00LjEuMSZ3PTQ0Jmg9NDQmZml0PWNyb3AmbWFzaz1jb3JuZXJzJmNvcm5lci1yYWRpdXM9OCZiZz1GRkZGRkYmYm9yZGVyPTIlMkNGRkZGRkYmZm09cG5nMzImcz0zZjI4Njg2MWI1MDVhNGIzNjA0ZTI5Zjc4NzExYjY0Zg%26mark-x%3D186%26mark-y%3D515%26mark-w%3D40%26mark-h%3D40%26s%3Dca3eb8cd07416b8bfd019aaf81775e51?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9Q2xhdWRlJTIwQ29kZSVFMyU4MSVBRUFydGlmYWN0cyVFMyU4MSVBNyVFMyU4MCU4MSVFMyU4MyU4MSVFMyU4MyVCQyVFMyU4MyVBMCVFMyU4MSVBNyVFNSU4RCVCMCVFMyU4MiU5MiVFNCVCQiU5OCVFMyU4MSU5MSVFMyU4MiU4OSVFMyU4MiU4QyVFMyU4MiU4QkFXUyVFMyU4MiVCNSVFMyU4MyU5RCVFMyU4MyVCQyVFMyU4MyU4OCVFNyVCNSU4MiVFNCVCQSU4NiVFMyU4MiVBQiVFMyU4MyVBQyVFMyU4MyVCMyVFMyU4MyU4MCVFMyU4MyVCQyVFMyU4MiU5MiVFNCVCRCU5QyVFMyU4MiU4QiZ0eHQtYWxpZ249bGVmdCUyQ3RvcCZ0eHQtY29sb3I9JTIzM0EzQzNDJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTU2JnR4dC1wYWQ9MCZzPWQ0NmUzNmU2MWQ2OGY0MjM1ZDhhM2RhNDhmZDk4ODM5&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDBLaW50YXJvX0NhbmR5JnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9MzYmdHh0LXBhZD0wJnM9ZGMzMTE3MmQxOTMyZmQ4ZTczMTE5MDc4YzA1MDc1YWE&blend-x=242&blend-y=454&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&txt64=S0RESeOCouOCpOODrOODg-ODiOagquW8j-S8muekvg&txt-x=242&txt-y=539&txt-width=838&txt-clip=end%2Cellipsis&txt-color=%233A3C3C&txt-font=Hiragino%20Sans%20W6&txt-size=28&s=04ec953920ce6e07b3ef523adc84f4fb",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "自分が使っているライブラリや道具の「サポート終了日」をAIに公式資料から集めさせ、1枚のカレンダーのページにすると、更新し忘れを防げて便利そうです。",
+   "guide": "guides/2026-12-07.html#news-5"
+  },
+  {
+   "label": "AIっぽい画面を卒業",
+   "points": [
+    "AIの画面に出る8つのクセ",
+    "飾りのための飾りを消す",
+    "見る人の言葉で書き直す"
+   ],
+   "details": [
+    "紫のグラデーション、絵文字の見出し、意味のない光る印などが典型。",
+    "作れることを見せるためだけの工夫は、消すのが基本ルール。",
+    "裏側の仕組みの説明や宣伝文句をやめ、使う人の作業を書く。"
+   ],
+   "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+   "lines": [
+    {
+     "say": "最後はクリエイティブです。エーアイに作らせた画面の、ありがちなクセを八つにまとめた文書が話題です。",
+     "show": "AIが作る画面の8つのクセ"
+    },
+    {
+     "say": "たとえば、紫のグラデーション、見出しの前の絵文字、いつも光っているライブの印などです。",
+     "show": "紫のグラデ、絵文字、光る印など"
+    },
+    {
+     "say": "裏側の仕組みを利用者に説明してしまう文や、宣伝口調の文も挙がっています。",
+     "show": "裏側の説明、宣伝口調も"
+    },
+    {
+     "say": "面白いのは、上品にしようとして、また別のありがちな形になる、というわなまで書かれている点です。",
+     "show": "「上品なAI風」という二段目のわな"
+    },
+    {
+     "say": "まとめのルールは、作れることを見せるためだけの工夫は消す、です。",
+     "show": "見せるためだけの工夫は消す"
+    },
+    {
+     "say": "たとえば自分のサイトに、この八つを点検表として渡して直してもらうと、エーアイっぽさの抜けた画面に近づけそうです。",
+     "show": "使い方：8項目を点検表としてAIに渡す"
+    }
+   ],
+   "link": {
+    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+    "title": "LLM UI Smells",
+    "site": "Gist",
+    "description": "LLM UI Smells. GitHub Gist: instantly share code, notes, and snippets.",
+    "image": "https://github.githubassets.com/assets/gist-og-image-54fd7dc0713e.png",
+    "icon": "https://gist.github.com/fluidicon.png"
+   },
+   "corner": "creative",
+   "idea": "AIに作ってもらった自分のサイトに、この8つのクセを点検表として渡して「当てはまる所を直して」と頼むと、AIっぽさの抜けた落ち着いた画面に近づけそうです。",
+   "guide": "guides/2026-12-07.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "memory: local で手元だけに記憶",
+    "2回目の点検で記憶が生きるか",
+    "git status で外への書きこみを確認"
+   ],
+   "details": [
+    null,
+    null,
+    null
+   ],
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "lines": [
+    {
+     "say": "今日の実験です。記憶を持つ点検係のサブエージェントを作ります。",
+     "show": "今日の実験：記憶を持つ点検係"
+    },
+    {
+     "say": "まず、ドットクロードのエージェンツというフォルダに、点検係の設定ファイルを作ります。中身はガイドに載せています。",
+     "show": ".claude/agents/note-checker.md を作る"
+    },
+    {
+     "say": "ポイントは、メモリーをローカルにすることです。記憶は手元だけに保存されます。",
+     "show": "memory: local で手元だけに保存"
+    },
+    {
+     "say": "次に、この係にリードミーの点検を頼みます。終わったら、記憶のファイルに何が書かれたか読んでみましょう。",
+     "show": "READMEを点検させ、MEMORY.mdを読む"
+    },
+    {
+     "say": "そして、ギットのステータスで、記憶のフォルダ以外が変わっていないか確かめます。",
+     "show": "git status で外への書きこみを確認"
+    },
+    {
+     "say": "最後に同じ依頼をもう一度して、前回の気づきが生きているか比べてください。",
+     "show": "2回目で前回の気づきが生きるか比べる"
+    },
+    {
+     "say": "残すべき気づきは、自分で選んで、クロード ドット エムディーに移すのがおすすめです。",
+     "show": "大事な気づきは自分で CLAUDE.md へ"
+    }
+   ],
+   "link": {
+    "url": "https://code.claude.com/docs/en/sub-agents",
+    "title": "Create custom subagents - Claude Code Docs",
+    "site": "Claude Code Docs",
+    "description": "Create and use specialized AI subagents in Claude Code for task-specific workflows and improved context management.",
+    "image": "https://claude-code.mintlify.site/docs/_mintlify/api/og/v2?division=Agents+and+parallel+work&title=Create+custom+subagents&description=Create+and+use+specialized+AI+subagents+in+Claude+Code+for+task-specific+workflows+and+improved+context+management.&theme=e2d30309a4005a9870b526a1&signature=085747cd1ddfe93a00e8d19d01f1ac85ebc19bc8421b55859a2302f85d2fa37f",
+    "icon": "https://code.claude.com/docs/mintlify-assets/_mintlify/favicons/claude-code/pLsy-mRpNksna2sx/_generated/favicon/android-chrome-192x192.png"
+   },
+   "corner": "experiment",
+   "name": "記憶を持つ点検係のサブエージェントを作る",
+   "guide": "guides/2026-12-07.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。エーアイの記憶は、まとめて縮めるより、生の記録を残して探させる考え方が注目されています。",
+   "show": "要点：記憶は縮めずに残して探す"
+  },
+  {
+   "say": "サブエージェントの記憶は便利ですが、書きこむ道具が足される点に気をつけましょう。",
+   "show": "サブエージェントの記憶は書きこみに注意"
+  },
+  {
+   "say": "そして大事なことは、ギットのファイルに残すのが確実です。",
+   "show": "大事なことはGitのファイルへ"
+  },
+  {
+   "say": "今日やってみることは、記憶を持つ点検係を作って、二回使って比べることです。",
+   "show": "今日やること：記憶つき点検係を2回使う"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオ、また明日お会いしましょう。",
+   "show": "AI Discovery & Build Radio　また明日"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-07.html",
+ "seconds": 423.291,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 9.428,
+   "show": "AI Discovery & Build Radio　2026年12月7日（日）",
+   "part": 0
+  },
+  {
+   "start": 9.678,
+   "end": 16.113,
+   "show": "今日の主役：AIの記憶をどこに残すか",
+   "part": 0
+  },
+  {
+   "start": 16.363,
+   "end": 21.201,
+   "show": "AIは会話が終わると忘れる",
+   "part": 0
+  },
+  {
+   "start": 21.451,
+   "end": 29.321,
+   "show": "生の記録を残す研究、Gitに残す運用",
+   "part": 0
+  },
+  {
+   "start": 29.571,
+   "end": 34.872,
+   "show": "後半：AIが作る画面の点検",
+   "part": 0
+  },
+  {
+   "start": 35.772,
+   "end": 46.013,
+   "show": "AIの記憶は「縮めずに探させる」が強い",
+   "part": 1
+  },
+  {
+   "start": 46.263,
+   "end": 49.481,
+   "show": "Hatchery のブログ記事",
+   "part": 1
+  },
+  {
+   "start": 49.731,
+   "end": 56.166,
+   "show": "ふつうは要約や事実の抜き出し",
+   "part": 1
+  },
+  {
+   "start": 56.416,
+   "end": 63.175,
+   "show": "要約は細部を捨ててしまう",
+   "part": 1
+  },
+  {
+   "start": 63.425,
+   "end": 74.431,
+   "show": "生の記録＋検索で同等以上の成績",
+   "part": 1
+  },
+  {
+   "start": 74.681,
+   "end": 84.148,
+   "show": "賢いモデルほど効果大（筆者の測定）",
+   "part": 1
+  },
+  {
+   "start": 84.398,
+   "end": 95.334,
+   "show": "使い方：メモを全部ため、AIに探させる",
+   "part": 1
+  },
+  {
+   "start": 96.234,
+   "end": 104.093,
+   "show": "Claude Code のサブエージェントに記憶",
+   "part": 2
+  },
+  {
+   "start": 104.343,
+   "end": 111.356,
+   "show": "サブエージェント＝仕事を任せる別のAI",
+   "part": 2
+  },
+  {
+   "start": 111.606,
+   "end": 119.355,
+   "show": "memory の1行で、専用メモを次回も読む",
+   "part": 2
+  },
+  {
+   "start": 119.605,
+   "end": 125.852,
+   "show": "Zenn：公式ドキュメントで仕様を確認",
+   "part": 2
+  },
+  {
+   "start": 126.102,
+   "end": 133.559,
+   "show": "Write・Edit が足され、外にも書ける",
+   "part": 2
+  },
+  {
+   "start": 133.809,
+   "end": 138.67,
+   "show": "「読むだけ」の係は要注意",
+   "part": 2
+  },
+  {
+   "start": 138.92,
+   "end": 147.293,
+   "show": "使い方：点検係にクセを覚えさせる",
+   "part": 2
+  },
+  {
+   "start": 148.193,
+   "end": 157.716,
+   "show": "AIの記憶は会話でなくGitに残す",
+   "part": 3
+  },
+  {
+   "start": 157.966,
+   "end": 164.03,
+   "show": "作業記録・引き継ぎファイルを保存",
+   "part": 3
+  },
+  {
+   "start": 164.28,
+   "end": 173.169,
+   "show": "見送った案と理由も残す",
+   "part": 3
+  },
+  {
+   "start": 173.419,
+   "end": 179.472,
+   "show": "1ファイル直すごとにコミット",
+   "part": 3
+  },
+  {
+   "start": 179.722,
+   "end": 184.965,
+   "show": "消えた内容も履歴から復旧",
+   "part": 3
+  },
+  {
+   "start": 185.215,
+   "end": 194.519,
+   "show": "使い方：「終わり」で記録を書かせる",
+   "part": 3
+  },
+  {
+   "start": 195.419,
+   "end": 200.256,
+   "show": "データの横で動く小さなアプリ",
+   "part": 4
+  },
+  {
+   "start": 200.506,
+   "end": 206.106,
+   "show": "Simon Willison「Datasette Apps」",
+   "part": 4
+  },
+  {
+   "start": 206.356,
+   "end": 213.572,
+   "show": "Datasette＝SQLiteをブラウザで見る道具",
+   "part": 4
+  },
+  {
+   "start": 213.822,
+   "end": 220.754,
+   "show": "HTML+JSの画面を安全な箱で動かす",
+   "part": 4
+  },
+  {
+   "start": 221.004,
+   "end": 231.316,
+   "show": "外部通信は制限、AI用プロンプトも",
+   "part": 4
+  },
+  {
+   "start": 231.566,
+   "end": 240.964,
+   "show": "使い方：家計簿の専用グラフ画面",
+   "part": 4
+  },
+  {
+   "start": 241.863,
+   "end": 246.655,
+   "show": "Claude Code の Artifacts で実践",
+   "part": 5
+  },
+  {
+   "start": 246.905,
+   "end": 254.125,
+   "show": "Artifacts＝結果を1枚のページにする",
+   "part": 5
+  },
+  {
+   "start": 254.375,
+   "end": 261.829,
+   "show": "AWSのサポート終了日を時間軸に",
+   "part": 5
+  },
+  {
+   "start": 262.079,
+   "end": 267.761,
+   "show": "公式資料の日付＋出典と取得日",
+   "part": 5
+  },
+  {
+   "start": 268.011,
+   "end": 276.321,
+   "show": "AIの見直しで3つの誤りを修正",
+   "part": 5
+  },
+  {
+   "start": 276.571,
+   "end": 280.645,
+   "show": "有料プランとログインが必要",
+   "part": 5
+  },
+  {
+   "start": 280.895,
+   "end": 288.672,
+   "show": "使い方：自分の道具の終了日カレンダー",
+   "part": 5
+  },
+  {
+   "start": 289.572,
+   "end": 297.904,
+   "show": "AIが作る画面の8つのクセ",
+   "part": 6
+  },
+  {
+   "start": 298.154,
+   "end": 305.365,
+   "show": "紫のグラデ、絵文字、光る印など",
+   "part": 6
+  },
+  {
+   "start": 305.615,
+   "end": 312.108,
+   "show": "裏側の説明、宣伝口調も",
+   "part": 6
+  },
+  {
+   "start": 312.358,
+   "end": 320.505,
+   "show": "「上品なAI風」という二段目のわな",
+   "part": 6
+  },
+  {
+   "start": 320.755,
+   "end": 325.975,
+   "show": "見せるためだけの工夫は消す",
+   "part": 6
+  },
+  {
+   "start": 326.225,
+   "end": 335.262,
+   "show": "使い方：8項目を点検表としてAIに渡す",
+   "part": 6
+  },
+  {
+   "start": 336.162,
+   "end": 342.354,
+   "show": "今日の実験：記憶を持つ点検係",
+   "part": 7
+  },
+  {
+   "start": 342.604,
+   "end": 351.93,
+   "show": ".claude/agents/note-checker.md を作る",
+   "part": 7
+  },
+  {
+   "start": 352.18,
+   "end": 359.066,
+   "show": "memory: local で手元だけに保存",
+   "part": 7
+  },
+  {
+   "start": 359.316,
+   "end": 368.321,
+   "show": "READMEを点検させ、MEMORY.mdを読む",
+   "part": 7
+  },
+  {
+   "start": 368.571,
+   "end": 374.681,
+   "show": "git status で外への書きこみを確認",
+   "part": 7
+  },
+  {
+   "start": 374.931,
+   "end": 381.158,
+   "show": "2回目で前回の気づきが生きるか比べる",
+   "part": 7
+  },
+  {
+   "start": 381.408,
+   "end": 387.864,
+   "show": "大事な気づきは自分で CLAUDE.md へ",
+   "part": 7
+  },
+  {
+   "start": 388.764,
+   "end": 398.844,
+   "show": "要点：記憶は縮めずに残して探す",
+   "part": 8
+  },
+  {
+   "start": 399.094,
+   "end": 405.379,
+   "show": "サブエージェントの記憶は書きこみに注意",
+   "part": 8
+  },
+  {
+   "start": 405.629,
+   "end": 410.455,
+   "show": "大事なことはGitのファイルへ",
+   "part": 8
+  },
+  {
+   "start": 410.705,
+   "end": 417.406,
+   "show": "今日やること：記憶つき点検係を2回使う",
+   "part": 8
+  },
+  {
+   "start": 417.656,
+   "end": 422.691,
+   "show": "AI Discovery & Build Radio　また明日",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 35.772
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 35.772,
+   "end": 96.234
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 96.234,
+   "end": 148.193
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 148.193,
+   "end": 195.419
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 195.419,
+   "end": 241.863
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 241.863,
+   "end": 289.572
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 289.572,
+   "end": 336.162
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 336.162,
+   "end": 388.764
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 388.764,
+   "end": 423.291
+  }
+ ],
+ "made_at": "2026-12-07T07:15:24",
+ "tts": {
+  "provider": "azure",
+  "chars": 4704,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}

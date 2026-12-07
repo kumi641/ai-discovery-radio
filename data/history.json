@@ -910,5 +910,53 @@
   "publisher": "Qiita",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+  "title": "Hatchery「The bitter lesson for agent memory」：要約せずに残した生の記録を、エージェント自身が SQL と全文検索で探す方法が、専用の記憶の仕組みと同等以上の成績",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://zenn.dev/aoken/articles/618c6be10941ea",
+  "title": "Zenn：Claude Code のサブエージェントの memory フィールドを公式ドキュメントで調査。指定すると Read・Write・Edit が足され、記憶フォルダの外にも書ける点に注意",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "記憶を持つ点検係のサブエージェントを作る"
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://zenn.dev/genda_jp/articles/c216b2e632f38d",
+  "title": "Zenn：AIに覚えてほしいことを会話ではなく Git リポジトリに残す運用。作業記録・変更履歴・引き継ぎファイルを書き、ファイルを1つ直すごとにコミット",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+  "title": "Simon Willison、Datasette の中の安全な箱で動く HTML+JS アプリ「Datasette Apps」を動画で紹介。AI向けのプロンプトも作れる",
+  "publisher": "Simon Willison",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://qiita.com/Kintaro_Candy/items/76c7b18659a314308f73",
+  "title": "Qiita：Claude Code の Artifacts で、AWS の主なサービスのサポート終了日を1ページの時間軸に並べ、チームで「使用中」などの印を付けられるカレンダーを作成",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+  "title": "GitHub Gist「LLM UI Smells and How to Avoid Them」：AIに作らせた画面にありがちな8つの見た目のクセと、その直し方",
+  "publisher": "Hacker News",
+  "corner": "creative",
+  "experiment": null
  }
 ]
