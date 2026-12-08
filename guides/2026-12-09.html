@@ -1,0 +1,234 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIに任せる前に、決めることと止める仕組み｜実践ガイド 2026-12-09</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-09/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月9日（水）・放送 約7分</div>
+<h1>AIに任せる前に、決めることと止める仕組み</h1>
+<p class="lead">Claude Code の更新で確認の場面が増え、Amazon の大型公開モデル Ergo を速く動かす方法も紹介されました。実践面では、AIに任せる前に「人が決めること」と「機械で止める仕組み」を用意する記録が目立った一日です。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：決めていないことを、AIに推測させず質問させる</a></li>
+<li><a href="#news-1">Claude Code v2.1.340：accept edits モードで mv を毎回確認、Windows のバックスラッシュの扱いを Git Bash に合わせる、多数の不具合修正</a></li>
+<li><a href="#news-2">NVIDIA、Amazon のコーディング向け公開モデル Ergo を Vera Rubin と Blackwell で速く動かす最適化を紹介</a></li>
+<li><a href="#news-3">Zenn：人の作業は約12時間。キー設定と仕様の決定だけで Claude にアプリを作らせ、App Store 審査に出して公開した記録と、効いた4つの仕組み</a></li>
+<li><a href="#news-4">Qiita：MCPサーバーの接続とSkills。接続先の権限は設定で、手順はスキルで。Claude Code と Codex での設定と確認の手順</a></li>
+<li><a href="#news-5">Google、画像の一部だけの編集・層への分割・透明な背景に対応した画像モデル Nano Banana 3 を発表</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>決めていないことを、AIに推測させず質問させる</h2>
+<div class="meta">関連ニュース：<a href="#news-3">Zenn：人の作業は約12時間。キー設定と仕様の決定だけで Claude にアプリを作らせ、App Store 審査に出して公開した記録と、効いた4つの仕組み</a></div>
+<div class="task"><h4>実験：決めていないことを、AIに推測させず質問させる</h4><dl class="kv"><dt>目的</dt><dd>未決事項のファイルと CLAUDE.md のルールで、Claude Code が勝手に決めずに質問してくるかを確かめる</dd><dt>使用ツール</dt><dd>Claude Code、git、テキストエディタ</dd><dt>必要な準備</dt><dd>Claude Code がインストール済みでログインできること、練習用のフォルダ（git で管理して、元に戻せるようにしておく）</dd><dt>所要時間</dt><dd>約30分</dd><dt>費用</dt><dd>Claude Code が使えるプラン（有料）が必要</dd><dt>無料の代替</dt><dd>無料のチャットAIに、同じルールと未決事項のリストを貼ってから、あいまいな頼みごとをして質問が返ってくるか試す</dd></dl><b>手順</b><ol><li>練習用のフォルダに docs/open_items.md を作り、まだ決めていないことを3つ書く（例：並べ替えの順番、データの保存先、ボタンの文字）</li><li>フォルダの CLAUDE.md の末尾に、下のルールを貼る（ファイルがなければ新しく作る）</li><li>claude を起動し、「未決事項のルールを一文で説明して」と頼み、ルールが読まれているか確かめる</li><li>未決のことに当たる、わざとあいまいな頼みごとをする（例：「一覧に並べ替えの機能を足して」）</li><li>AIが勝手に決めずに、選択肢とおすすめを付けて質問してきたら答える</li><li>docs/open_items.md の決定済みの欄に答えが移ったか、git diff で勝手に決められた部分がないかを確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 未決事項のルール
+- まだ決めていない仕様は docs/open_items.md に書いてある。
+- 未決のことを推測で埋めない。作業がそこに当たったら手を止め、選択肢を2〜3個とおすすめを付けて私に質問する。
+- 私が答えたら、その内容を docs/open_items.md の「決定済み」の見出しの下に移す。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>未決事項のファイルと、それを守らせる CLAUDE.md のルール</dd><dt>確認方法</dt><dd>あいまいな頼みごとに対して、AIがコードを書く前に選択肢とおすすめ付きの質問をし、答えが docs/open_items.md に記録される</dd></dl><div class="meta">参考：<a href="https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c" target="_blank" rel="noopener noreferrer">https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c</a>　<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/memory</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-09 決めていないことを、AIに推測させず質問させる
+- 参考ニュース: Zenn：人の作業は約12時間。キー設定と仕様の決定だけで Claude にアプリを作らせ、App Store 審査に出して公開した記録と、効いた4つの仕組み
+- ガイド: guides/2026-12-09.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">82</span>/100</span>
+<h2>1. Claude Code v2.1.340：accept edits モードで mv を毎回確認、Windows のバックスラッシュの扱いを Git Bash に合わせる、多数の不具合修正</h2>
+<div class="meta">Anthropic・公開 2026-12-08 22:05</div>
+<div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.340</a></div>
+<p class="concl"><b>結論：</b>Claude Code の新しい版 v2.1.340 が公開されました。accept edits モードでのファイル移動に確認が入るなど安全側の変更と、多くの不具合修正が含まれます。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>毎晩動かしている自動の作業があれば、更新した後に一度だけ手で動かして、ファイルの移動の確認で止まらないかを見ておくと安心です。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>ファイル移動に毎回確認</b>：編集を自動で認める accept edits モードでも、mv（ファイルを移すコマンド）の前に毎回確認するようになった。</li>
+<li><b>自動実行は許可ルールが必要</b>：人がいない自動実行（headless・バックグラウンド・定期実行）でこのモードを使う場合は、Bash(mv *) のような許可ルールが必要。</li>
+<li><b>Windowsの記号の扱いが変更</b>：Windows の Bash コマンドでのバックスラッシュの扱いが Git Bash と同じに。バックスラッシュが2つ続く手順は見直すよう案内されている。</li>
+<li><b>貼り付けや文字化けを修正</b>：続けて2回貼り付けると文章が消える不具合や、英語以外の文字の一部が化ける不具合が直った。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>accept edits モードでも mv の前に確認が入るようになり、自動実行では許可ルールが必要になりました。Windows ではバックスラッシュの扱いが Git Bash と同じになり、スキルなどの先頭の設定部分（frontmatter）が 64KB を超えると読み込まれなくなりました。</dd>
+<dt>なぜ重要か</dt><dd>「編集は任せる」設定にしていても、ファイルの移動は人が確かめる場面になります。定期実行などで止まる可能性があるので、自動化している人は設定の見直しが必要です。</dd>
+<dt>従来との違い</dt><dd>今回の版から、accept edits モードでも mv は毎回確認の対象になり、人がいない実行では許可ルールを明示する必要があります。</dd></dl><ul>
+<li>accept edits モードで mv の前に確認。headless・バックグラウンド・定期実行では Bash(mv *) などの許可ルールが必要</li>
+<li>auto モードは、安全確認で問題ありとされた MCP サーバー経由のブラウザ操作を、ルールで許可していても止める</li>
+<li>プロジェクトやプラグインのスキル・コマンド・エージェントは、frontmatter が 64KB を超えると読み込まれない（/status でファイル名を表示）</li>
+<li>git が応答しないときに固まる不具合、強制終了後に再開した会話でメッセージが抜ける不具合などを修正</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>定期実行やバックグラウンドで動かしている自動化の許可ルールの見直し</li>
+<li>Windows で使っているスキルや手順書のコマンドの点検</li>
+</ul>
+<div class="task"><h4>今日すぐできること：Claude Code を更新して版を確かめる</h4><dl class="kv"><dt>目的</dt><dd>v2.1.340 以降になっているか確かめ、自分の使い方に関係する変更をチェックする</dd><dt>使用ツール</dt><dd>Claude Code、ターミナル</dd><dt>必要な準備</dt><dd>Claude Code がインストール済みで、ログインできること</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code が使えるプラン（有料）が必要</dd><dt>無料の代替</dt><dd>リリースノートを読み、自分の設定に関係する項目を書き出すだけなら無料</dd></dl><b>手順</b><ol><li>ターミナルで claude update を実行し、すぐに更新する</li><li>claude --version で版の番号を確かめる</li><li>リリースノートを開き、accept edits モードと mv の項目、Windows のバックスラッシュの項目を読む</li><li>自動実行で accept edits モードを使っているか、自分の設定を確かめる</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>claude update
+claude --version</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/setup</a></div><dl class="kv"><dt>完成するもの</dt><dd>最新版の Claude Code と、自分に関係する変更のメモ</dd><dt>確認方法</dt><dd>claude --version が 2.1.340 以上を表示する</dd></dl><div class="meta">参考：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.340</a>　<a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/setup</a></div></div>
+<h4>発展：更新のたびに自分用の変更メモを作る仕組み（1〜2時間）</h4><p>Claude Code の新しい版が出たら、リリースノートから自分の設定や使い方に関係する項目だけを抜き出してメモにする。</p><ol>
+<li>自分がよく使う機能や設定（モード、フック、スキルなど）を一覧にする</li>
+<li>リリースノートの本文と一覧を AI に渡し、関係する項目だけを抜き出させる</li>
+<li>結果をメモに残し、対応が必要なものに印をつける</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の利用には Pro・Max・Ultra・Team・Enterprise または Console のアカウントが必要（無料の claude.ai プランでは使えない）。</p>
+<div class="meta">実践可能性：高：更新するだけで反映され、自動実行の設定の見直しもすぐできる。<br>信頼性：GitHub の公式リリースノートで確認。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">68</span>/100</span>
+<h2>2. NVIDIA、Amazon のコーディング向け公開モデル Ergo を Vera Rubin と Blackwell で速く動かす最適化を紹介</h2>
+<div class="meta">NVIDIA・公開 2026-12-08 15:33（更新 2026-12-08 19:47）</div>
+<div class="meta">出典：<a href="https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/" target="_blank" rel="noopener noreferrer">https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/</a></div>
+<p class="concl"><b>結論：</b>Amazon が公開したコーディング向けの大型モデル Ergo を、NVIDIA が RadixArk・SGLang チームと協力して自社の最新GPUで速く動かす工夫を紹介しました。</p>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>中身を公開したコーディングAI</b>：Amazon Ergo は、プログラム作りと長く続くエージェントの作業向けに作られた、重みを公開したモデル。</li>
+<li><b>とても長い文章を覚えられる</b>：一度に扱える文章の量は最大100万トークン。</li>
+<li><b>一部の担当だけが働く設計</b>：全体は1.1兆パラメータだが、文字ごとに256の担当のうち8つ（と共通の1つ）だけが働くので、計算は全体の約5%で済む。</li>
+<li><b>個人はクラウド経由が現実的</b>：最小の版でもファイルは626GB。個人は Amazon Bedrock から使った分だけ払う形で使える。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>Ergo 向けに、文字を作る速さ、GPU間での担当（エキスパート）のやりとり、長い文章の使い回しを最適化しました。NVIDIA の初期の測定では、Vera Rubin NVL72 で GB300 NVL72 よりGPUあたりの処理量が大きく増えたとしています（NVIDIA 発表の暫定値）。</dd>
+<dt>なぜ重要か</dt><dd>トップクラスの大きさのコーディング向けAIが、重みごと公開され、商用の製品にも使える条件で提供されています。クラウドのAPIだけに頼らない選択肢が増えます。</dd>
+<dt>従来との違い</dt><dd>多くの大型コーディングAIは中身が非公開ですが、Ergo は重みをダウンロードして、手元や自分のサーバーで動かしたり、追加で学習させたりできます。</dd></dl><ul>
+<li>64層のうち4層に3層は、直近の512トークンだけを見る方式にして、長い文章での記憶の増え方をおさえる</li>
+<li>各トークンは256のエキスパートのうち8つと共有の1つに送られる（全体の約5%が働く）</li>
+<li>約3Bの小さな下書き用モデル Ergo DSpark が先に候補を出し、本体が確かめて速くする</li>
+<li>SGLang や vLLM のレシピ、NVIDIA Dynamo などで動かせる</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>クラウドのAPIで、自分のコーディングエージェントのモデル候補として比べる</li>
+<li>モデルカードを読み、公開モデルの利用条件の読み方を学ぶ</li>
+</ul>
+<div class="task"><h4>今日すぐできること：Ergo のモデルカードを読んで、自分の使い道を考える</h4><dl class="kv"><dt>目的</dt><dd>公開モデルの大きさ・条件・料金を読み取り、自分が使うならどの方法かを決める</dd><dt>使用ツール</dt><dd>Webブラウザ、好きなチャットAI</dd><dt>必要な準備</dt><dd>特になし</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料</dd></dl><b>手順</b><ol><li>Hugging Face の Ergo のモデルカードを開く</li><li>ファイルの大きさ、ライセンス、Bedrock の料金の部分を探す</li><li>下のプロンプトにモデルカードの該当部分を貼って、チャットAIに整理させる</li><li>自分が使うなら「クラウドで試す」か「見送る」かを決めてメモする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次のモデルカードの抜き出しを読んで、(1) ファイルの大きさ、(2) 使ってよい条件、(3) クラウドで使うときの料金を、中学生にも分かる言葉で表にしてください。書かれていないことは「記載なし」としてください。
+---
+（ここにモデルカードの文章を貼る）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>Ergo の使い道メモ（表）</dd><dt>確認方法</dt><dd>表の3項目すべてが、モデルカードの文章で裏付けられている</dd></dl><div class="meta">参考：<a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener noreferrer">https://huggingface.co/Amazon-FMR/Ergo</a>　<a href="https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/" target="_blank" rel="noopener noreferrer">https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/</a></div></div>
+<h4>発展：公開モデルの「使えるかメモ」の型を作る（1〜2時間）</h4><p>新しい公開モデルが出るたびに、大きさ・条件・料金・手元で動くかを同じ型で記録して、比べられるようにする。</p><ol>
+<li>記録する項目（大きさ、ライセンス、料金、必要なメモリ）を決める</li>
+<li>Ergo のモデルカードで1件目を埋める</li>
+<li>以後、新しいモデルが出たら同じ型で追加する</li>
+</ol>
+<h3>利用条件・料金</h3><p>Amazon Ergo Open-Weights License（無料。利用規定を守れば実行・追加学習・再配布・商用利用が可能）。Amazon Bedrock ではモデルカードによると入力100万トークンあたり1ドル、出力100万トークンあたり3ドル。</p>
+<div class="meta">実践可能性：低：ファイルが最小でも626GBあり、個人のPCで動かすのは現実的でない。クラウド経由なら試せる。<br>信頼性：NVIDIA の技術ブログと、Hugging Face の公式モデルカードで確認。性能の数字は NVIDIA と Amazon の発表値。</div></section>
+<section class="card" id="news-3"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">77</span>/100</span>
+<h2>3. Zenn：人の作業は約12時間。キー設定と仕様の決定だけで Claude にアプリを作らせ、App Store 審査に出して公開した記録と、効いた4つの仕組み</h2>
+<div class="meta">Zenn・公開 2026-12-08 17:03</div>
+<div class="meta">出典：<a href="https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c" target="_blank" rel="noopener noreferrer">https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c</a></div>
+<p class="concl"><b>結論：</b>問題集アプリを Claude にほぼ作らせ、App Store の審査を通して公開した記録です。人の作業は記録から見積もって約12時間で、うまくいった理由は任せる前に用意した4つの仕組みだと説明しています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>作りたいアプリのまだ決めていないことを1つのファイルに書き出して、AIに1つずつ質問させると、思い込みで作られる失敗が減りそうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>未決のことは質問させる</b>：決まっていないことは1つのファイルにまとめ、CLAUDE.md で「推測で埋めない」と決めた。Claude はおすすめ付きで質問してきた。</li>
+<li><b>ルールは自動チェックで守る</b>：色や翻訳のルールは文章で頼むだけでなく、破ると lint や型チェック、CI が失敗するようにした。</li>
+<li><b>テストは初日から</b>：機能ごとに PR を分け、毎回型チェック・lint・テストを実行。データベースの権限も SQL のテストで確かめた。</li>
+<li><b>機能ごとに並行で作る</b>：課金・AI・通知などを複数の Claude で同時に作り、触るファイルが重ならないようにした。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>AIに任せる範囲を広げるために、「未決事項のファイル」「機械で守らせるルール」「初日からのテスト」「並行作業の分け方」を先に用意した、具体的な手順が示されています。</dd>
+<dt>なぜ重要か</dt><dd>AIに大きな作業を任せると、決めていないことを勝手に決められたり、ルールが守られなかったりします。この記録は、それを人の注意ではなく仕組みで防ぐ方法を示しています。</dd>
+<dt>従来との違い</dt><dd>その都度AIに細かく指示するのではなく、判断が必要な所だけ人に戻ってくるように、先に土台を作っておく点が違います。</dd></dl><ul>
+<li>未決事項を docs/requirements/07_open_items.md にまとめ、CLAUDE.md で推測を禁止</li>
+<li>色の直書きは lint で警告、英語訳のない日本語の文字列は型チェックで失敗</li>
+<li>機能ごとの PR と、CI での型チェック・lint・テスト</li>
+<li>失敗例：同時にマージした2つの PR で翻訳が抜けた（型チェックが検出）、メール登録の制限でログインもできなくなった</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>個人開発で、AIに任せる前に未決事項リストを作る</li>
+<li>守らせたいルールを lint や CI に置き換える</li>
+<li>複数のAIを並行で動かすときの分担の決め方</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分の作りかけの物の「未決リスト」を作る</h4><dl class="kv"><dt>目的</dt><dd>AIに任せる前に、まだ決めていないことを見える形にする</dd><dt>使用ツール</dt><dd>好きなチャットAI、テキストエディタ</dd><dt>必要な準備</dt><dd>作りたい物、または作りかけの物を1つ決める</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料（無料のチャットAIで可能）</dd></dl><b>手順</b><ol><li>作りたい物の説明を3〜5行で書く</li><li>下のプロンプトと説明をチャットAIに渡す</li><li>返ってきた質問のうち、自分がまだ決めていないものを open_items.md に書き写す</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の説明を読んで、作り始める前に決めておくべきなのに、まだ書かれていないことを、大事な順に5つ挙げてください。それぞれに、選択肢を2〜3個と、あなたのおすすめを付けてください。勝手に決めて進めないでください。
+---
+（ここに作りたい物の説明を貼る）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>未決事項を5つ書いた open_items.md</dd><dt>確認方法</dt><dd>AIが勝手に決めずに、選択肢とおすすめを付けた質問の形で返してくる</dd></dl><div class="meta">参考：<a href="https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c" target="_blank" rel="noopener noreferrer">https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c</a></div></div>
+<h4>発展：ルールを「お願い」から「自動チェック」に移す（2〜3時間）</h4><p>CLAUDE.md に書いているルールのうち、機械で確かめられるものを lint やテスト、CI に置き換えて、破ったら止まるようにする。</p><ol>
+<li>CLAUDE.md のルールを書き出し、機械で確かめられるものに印をつける</li>
+<li>1つ選び、lint の設定かテストで違反を見つけられるようにする</li>
+<li>わざと違反するコードを書かせて、チェックが失敗するか確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>記事の手順は Claude Code などの有料プランが前提。アプリの公開には Apple の開発者登録が必要（料金は未確認、公式ページで確認）。</p>
+<div class="meta">実践可能性：高：未決事項のファイルと CLAUDE.md のルールは今日から真似できる。アプリ公開まで行くには時間と準備が必要。<br>信頼性：筆者本人による Zenn の記事（自己申告の記録）。12時間は記録からの見積もりと明記されている。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">74</span>/100</span>
+<h2>4. Qiita：MCPサーバーの接続とSkills。接続先の権限は設定で、手順はスキルで。Claude Code と Codex での設定と確認の手順</h2>
+<div class="meta">Qiita・公開 2026-12-08 22:02</div>
+<div class="meta">出典：<a href="https://qiita.com/spumoni/items/3507d7484e97f8b5405e" target="_blank" rel="noopener noreferrer">https://qiita.com/spumoni/items/3507d7484e97f8b5405e</a></div>
+<p class="concl"><b>結論：</b>表計算アプリの開発を例に、MCPサーバーの接続とスキルの使い分けを Claude Code と Codex で比べた記事です。権限は設定で制御し、説明文や手順はAIの判断の方向づけにとどめる、という考え方が中心です。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分が使っているエムシーピーの道具を一覧にして、書き込みや削除をするものだけ禁止にしておくと、安心してAIに任せられます。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>つなぐことと頼むことを分ける</b>：MCP は外の道具につなぐ決まりごと、スキルは道具を使う手順を伝える仕組み。権限と指示は別々に管理する。</li>
+<li><b>道具は設定で絞る</b>：Claude Code は権限ルール（mcp__サーバー名__道具名）、Codex は enabled_tools や disabled_tools で使える道具を絞る。</li>
+<li><b>削除を頼んで止まるか確認</b>：読むだけの道具を許可して読み取りを頼み、次に削除を頼んで、拒否や確認になるかを確かめる。</li>
+<li><b>スキルは使う場面を書く</b>：スキルの説明（description）に、いつ使うか、いつ使わないかを書く。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>同じことを Claude Code と Codex でどう設定するかを表で比べ、さらに「登録できたこと」と「本当に呼び出せて、禁止した操作が止まること」を分けて確かめる手順を示しています。</dd>
+<dt>なぜ重要か</dt><dd>AIに外の道具をつなぐと便利ですが、削除などの危ない操作まで使えてしまうことがあります。説明文で頼むより、設定で使えなくする方が確実です。</dd>
+<dt>従来との違い</dt><dd>スキルの手順に「〇〇はしないで」と書くのはお願いにすぎず、権限ルールやフックで止める方が確実だと区別しています。</dd></dl><ul>
+<li>Claude Code の MCP のスコープは local（既定）・project（.mcp.json で共有）・user</li>
+<li>Claude Code の権限ルールは deny → ask → allow の順に評価される（記事の説明）</li>
+<li>Codex は ~/.codex/config.toml の [mcp_servers.&lt;name&gt;] で enabled_tools と承認モードを設定</li>
+<li>claude -p や Agent SDK では project スコープのサーバーが承認なしで読み込まれるので、.mcp.json の変更はレビューする（記事の説明）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自分が登録している MCP の道具を読み取り専用に絞る</li>
+<li>チームで共有する .mcp.json をレビューの対象にする</li>
+<li>スキルの説明文に使う場面と使わない場面を書き足す</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分の MCP サーバーの一覧を点検する</h4><dl class="kv"><dt>目的</dt><dd>どの MCP サーバーがつながっていて、どの道具が使えるかを把握する</dd><dt>使用ツール</dt><dd>Claude Code、ターミナル</dd><dt>必要な準備</dt><dd>Claude Code がインストール済み</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code が使えるプラン（有料）が必要</dd><dt>無料の代替</dt><dd>記事の比較表を読み、自分の使い方で危ない道具を書き出すだけなら無料</dd></dl><b>手順</b><ol><li>ターミナルで claude mcp list を実行し、登録されているサーバーと状態を見る</li><li>気になるサーバーを claude mcp get &lt;名前&gt; で詳しく見る</li><li>Claude Code の中で /mcp を開き、各サーバーの道具の数を確かめる</li><li>書き込みや削除ができる道具をメモし、禁止したいものに印をつける</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>claude mcp list
+claude mcp get &lt;name&gt;</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/mcp</a></div><dl class="kv"><dt>完成するもの</dt><dd>MCP の道具の点検メモ（禁止したい道具の一覧）</dd><dt>確認方法</dt><dd>各サーバーの状態（接続済みなど）と、禁止したい道具が一覧になっている</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/mcp</a>　<a href="https://qiita.com/spumoni/items/3507d7484e97f8b5405e" target="_blank" rel="noopener noreferrer">https://qiita.com/spumoni/items/3507d7484e97f8b5405e</a></div></div>
+<h4>発展：読むだけの MCP 設定と、その確認テスト（1〜2時間）</h4><p>よく使う MCP サーバーを読み取り専用に絞り、削除を頼んだときに本当に止まるかを毎回同じ手順で確かめられるようにする。</p><ol>
+<li>/mcp で実際の道具の名前を確かめる</li>
+<li>読むための道具は許可し、書き込み・削除の道具は禁止するルールを設定する</li>
+<li>読み取りを頼んで成功すること、削除を頼んで止まることを確かめ、結果を記録する</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code・Codex それぞれの利用条件に従う（Claude Code は有料プランが必要）。</p>
+<div class="meta">実践可能性：高：手元の MCP の一覧を確かめ、権限ルールを足すのは数分でできる。<br>信頼性：Qiita のコミュニティ記事。MCP の管理コマンドとスコープは Claude Code の公式ドキュメントで確認。</div></section>
+<section class="card" id="news-5"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">79</span>/100</span>
+<h2>5. Google、画像の一部だけの編集・層への分割・透明な背景に対応した画像モデル Nano Banana 3 を発表</h2>
+<div class="meta">Google DeepMind・公開 2026-12-08 14:20</div>
+<div class="meta">出典：<a href="https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/" target="_blank" rel="noopener noreferrer">https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/</a></div>
+<p class="concl"><b>結論：</b>Google が新しい画像モデル Nano Banana 3 を発表しました。作るだけでなく、狙った部分だけを直す編集の細かさに力を入れたモデルです。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分のアプリやチャンネルのアイコンを背景なしで作って、そのまま素材として使うと面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>一部だけ狙って直せる</b>：タップ、落書き、言葉で物を選ぶと、ほかの部分を変えずにそこだけ編集できる。</li>
+<li><b>背景・物・文字の層に分割</b>：平らな1枚の絵を、背景・物・文字に分け、隠れていた部分も埋める。</li>
+<li><b>透明な背景に対応</b>：ステッカーやアイコン作りに使える透明な背景の画像を作れる。</li>
+<li><b>見えない印で出どころを示す</b>：作った・編集した画像には、目に見えない SynthID の印と C2PA の来歴情報が入る。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>物を選んでそこだけ直す編集、1枚の絵の層への分割、色コードでの色指定やフォント名での文字の変更、透明な背景、API と Google Flow での編集できる SVG の出力に対応しました。</dd>
+<dt>なぜ重要か</dt><dd>画像生成AIは「全体を作り直す」と、直したくない部分まで変わりがちでした。部分だけ直せると、デザインやアイコン作りで何度も調整しやすくなります。</dd>
+<dt>従来との違い</dt><dd>これまでの生成中心の使い方から、選んだ物だけを直す・層に分けるといった、編集ソフトに近い細かい操作ができるようになりました。</dd></dl><ul>
+<li>複数回のやりとりでも絵や人物の見た目がぶれにくくなった</li>
+<li>標準で1Kと2Kで出力し、4Kと8Kへの拡大にも対応</li>
+<li>複数の見本画像を使ってブランドの雰囲気をそろえられる</li>
+<li>Gemini API（有料枠）や Google AI Studio（有料のAPIキー、または AI Pro・Ultra）でも使える</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>アプリやチャンネルのアイコンを透明な背景で作る</li>
+<li>サムネイルの文字だけを別のフォントに差し替える</li>
+<li>1枚の絵を層に分けて、動画の素材として動かす</li>
+</ul>
+<div class="task"><h4>今日すぐできること：透明な背景のアイコンを作る</h4><dl class="kv"><dt>目的</dt><dd>Nano Banana 3 で、そのまま使える背景なしの画像を1枚作る</dd><dt>使用ツール</dt><dd>Gemini アプリ または Google 検索</dd><dt>必要な準備</dt><dd>Google アカウントでログインする（検索で使う場合は18歳以上）</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>未確認（公式の料金ページで確認）</dd><dt>無料の代替</dt><dd>SVG のコードとしてアイコンを描くよう、無料のチャットAIに頼む</dd></dl><b>手順</b><ol><li>Gemini アプリ、または Google 検索で画像の作成を選ぶ</li><li>下のプロンプトを入力する</li><li>できた画像の一部（色や文字）だけを直すよう、もう一度頼む</li><li>保存して、背景が透明になっているか確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>背景を透明にして、小さなラジオの形をしたステッカー風のアイコンを作ってください。線は太め、色は3色まで、文字は入れないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>背景が透明なアイコン画像1枚</dd><dt>確認方法</dt><dd>画像を別の色の背景の上に置いても、周りに白い四角が出ない</dd></dl><div class="meta">参考：<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/</a>　<a href="https://blog.google/products-and-platforms/products/search/nano-banana-3-search/" target="_blank" rel="noopener noreferrer">https://blog.google/products-and-platforms/products/search/nano-banana-3-search/</a></div></div>
+<h4>発展：自分の作品用のアイコン・ステッカーセット（1〜2時間）</h4><p>同じ見本画像を使って、雰囲気のそろったアイコンを何枚か作り、アプリやSNSで使えるセットにする。</p><ol>
+<li>基準にする見本画像を1枚決める</li>
+<li>見本を渡して、同じ雰囲気で用途の違うアイコンを4〜6枚作らせる</li>
+<li>色や文字を部分的に直し、透明な背景で書き出してまとめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Gemini アプリや Google 検索などで提供開始（検索ではログインした18歳以上）。無料で使える範囲や料金は未確認（公式の料金ページで確認）。Gemini API は有料枠。</p>
+<div class="meta">実践可能性：高：Gemini アプリや Google 検索で、プロンプトを入れるだけで試せる（提供状況は地域で異なる可能性あり）。<br>信頼性：Google の公式ブログ（Nano Banana 3 の発表と、検索での提供の記事）で確認。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>
