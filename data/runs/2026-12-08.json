@@ -1,0 +1,550 @@
+{
+ "date": "2026-12-08",
+ "made_at": "2026-12-08T07:35:20",
+ "seconds": 497.007,
+ "tts": {
+  "provider": "azure",
+  "chars": 5512,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 29,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 5,
+   "sec": 5.9
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.1
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 11.9
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 4,
+   "sec": 0.2
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 7,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 7,
+   "sec": 0.2
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.4
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 3,
+   "sec": 3.6
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 2.8
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.6
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.5
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.9
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.3
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.3
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.2
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.8
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.4
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.2
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.0
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.4
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_2f9ccdae5d",
+   "fetched": true,
+   "scores": {
+    "practice": 26,
+    "novelty": 16,
+    "reliability": 25,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "公式ブログと公式ドキュメントで仕組み・プラン・料金の考え方を確認でき、今日からモデル選択で試せる。"
+  },
+  {
+   "candidate_id": "c_fa04f5328e",
+   "fetched": true,
+   "scores": {
+    "practice": 28,
+    "novelty": 10,
+    "reliability": 25,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "公式リリースノート。リモート操作の既定の変更や日本語入力の修正など、日々の利用に直結する。"
+  },
+  {
+   "candidate_id": "c_ebacc5aff5",
+   "fetched": true,
+   "scores": {
+    "practice": 26,
+    "novelty": 15,
+    "reliability": 21,
+    "relevance": 15
+   },
+   "selected": true,
+   "reason": "Cohere の公式発表でモデルの中身を確認でき、スマホから Claude Code で作った実例として実践的。"
+  },
+  {
+   "candidate_id": "c_c587f68db2",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 11,
+    "reliability": 15,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "AIが書くデータベース設定のミスの型が具体的で、Supabase の公式ドキュメントでも要点を確認できる（紹介ツールは筆者自作）。"
+  },
+  {
+   "candidate_id": "c_e5cfffd723",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 10,
+    "reliability": 16,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "会話記録の保存期間など公式ドキュメントで裏付けでき、今日すぐ設定と振り返りを試せる。"
+  },
+  {
+   "candidate_id": "c_79e750c07d",
+   "fetched": true,
+   "scores": {
+    "practice": 28,
+    "novelty": 10,
+    "reliability": 15,
+    "relevance": 14
+   },
+   "selected": true,
+   "reason": "AIでゲームを作るときの「面白さを数字で渡す」工夫が具体的で、クリエイティブ枠に合う。"
+  },
+  {
+   "candidate_id": "c_40bcf391c4",
+   "fetched": true,
+   "scores": {
+    "practice": 10,
+    "novelty": 17,
+    "reliability": 23,
+    "relevance": 16
+   },
+   "selected": false,
+   "reason": "学習に計算環境が要り個人がすぐ試しにくく、同じ系列の話題を11/21に扱ったため見送り。"
+  },
+  {
+   "candidate_id": "c_3c815784dd",
+   "fetched": true,
+   "scores": {
+    "practice": 24,
+    "novelty": 8,
+    "reliability": 15,
+    "relevance": 16
+   },
+   "selected": false,
+   "reason": "AIとの1年の振り返りで内容が採用した記事と近く、同じ発表元（Qiita）の上限のため見送り。"
+  },
+  {
+   "candidate_id": "c_fd8de3d3e3",
+   "fetched": true,
+   "scores": {
+    "practice": 18,
+    "novelty": 10,
+    "reliability": 14,
+    "relevance": 16
+   },
+   "selected": false,
+   "reason": "公開されていない自作アプリの紹介で、そのまま真似しにくい。"
+  },
+  {
+   "candidate_id": "c_34ef841fbb",
+   "fetched": true,
+   "scores": {
+    "practice": 18,
+    "novelty": 10,
+    "reliability": 12,
+    "relevance": 14
+   },
+   "selected": false,
+   "reason": "本文は短い紹介と動画への案内のみで、機能の詳細を文章で確認できなかった。"
+  },
+  {
+   "candidate_id": "c_7b41e93962",
+   "fetched": true,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 22,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "AIに関係する変更は小さな項目だけで、AIを使った制作の話題としては弱い。"
+  },
+  {
+   "candidate_id": "c_a388511cbc",
+   "fetched": false,
+   "scores": {
+    "practice": 14,
+    "novelty": 5,
+    "reliability": 5,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "小さな補助ツールの更新で、本文を確認していないため見送り。"
+  },
+  {
+   "candidate_id": "c_2be944dd7a",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 5,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "変更内容の記載がない試験版のリリース。"
+  },
+  {
+   "candidate_id": "c_37051b392d",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 5,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "変更内容の記載がない試験版のリリース。"
+  },
+  {
+   "candidate_id": "c_84c676fec8",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "講座の告知で、制作にすぐ使える内容ではないため見送り。"
+  },
+  {
+   "candidate_id": "c_ed97c15c8e",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "要約に変更内容がなく、本文を確認していない。"
+  },
+  {
+   "candidate_id": "c_f4c6267f5a",
+   "fetched": false,
+   "scores": {
+    "practice": 12,
+    "novelty": 3,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "主題はファイル操作の一般的な不具合で、AIとの関係が薄い。"
+  },
+  {
+   "candidate_id": "c_62564af44b",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 3,
+    "reliability": 5,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "資格試験対策の記事で、制作への応用が小さい。"
+  },
+  {
+   "candidate_id": "c_4889ad4e5a",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 10,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "論文の紹介で、個人がすぐ試せる内容ではない。"
+  },
+  {
+   "candidate_id": "c_c8e4942567",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 4,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "元になったまとめを前日の放送で扱ったため重複として除外。"
+  },
+  {
+   "candidate_id": "c_0065d752cf",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 5,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "考え方の論考で、実践の手順が少ないと見て見送り。"
+  },
+  {
+   "candidate_id": "c_7ce6878845",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 6,
+    "reliability": 5,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "興味深い実験記録だが、本数の都合で本文確認を見送り。"
+  },
+  {
+   "candidate_id": "c_c23e5b1057",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 8,
+    "reliability": 5,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "数学の話題で、制作への応用が小さい。"
+  },
+  {
+   "candidate_id": "c_597141b7e5",
+   "fetched": false,
+   "scores": {
+    "practice": 4,
+    "novelty": 3,
+    "reliability": 2,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "SNSの投稿のみで一次情報を確認できない。"
+  },
+  {
+   "candidate_id": "c_2af7a0770c",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "特定サービスの宣伝色が強く、元のモデルは12/5の放送で扱った。"
+  },
+  {
+   "candidate_id": "c_dcc50807c7",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 6,
+    "reliability": 5,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "連載の途中回で、本数の都合で本文確認を見送り。"
+  },
+  {
+   "candidate_id": "c_cd4c629de4",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 4,
+    "reliability": 4,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "政策の報道で、制作への応用がない。"
+  },
+  {
+   "candidate_id": "c_87d1cf356f",
+   "fetched": false,
+   "scores": {
+    "practice": 1,
+    "novelty": 2,
+    "reliability": 2,
+    "relevance": 2
+   },
+   "selected": false,
+   "reason": "SNSの投稿のみで、企業の財務の話題。"
+  },
+  {
+   "candidate_id": "c_4067f4c792",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 8,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "面白い個人の実験だが、機材が必要で本数の都合により見送り。"
+  }
+ ],
+ "warnings": []
+}

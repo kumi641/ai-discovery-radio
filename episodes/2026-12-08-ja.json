@@ -1,0 +1,852 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-08",
+ "title": "AIを選ぶのはAI、記録を守るのは自分",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。十二月八日、火曜日の放送です。",
+   "show": "AI Discovery & Build Radio　12月8日（火）"
+  },
+  {
+   "say": "今日いちばん大事なのは、エーアイに任せる仕事が増えるほど、記録と確認が大事になる、ということです。",
+   "show": "AIに任せるほど、記録と確認が大事に"
+  },
+  {
+   "say": "ニュースでは、ギットハブが、作業ごとにエーアイの組み合わせを自動で選ぶ仕組みを、全プランに広げました。",
+   "show": "GitHub、AIの組み合わせを自動で選ぶ仕組みを全プランへ"
+  },
+  {
+   "say": "後半は、エーアイが書いたデータベース設定のうっかりミスと、エーアイとの開発の記録を守る話。最後は、四歳の子どもとエーアイで作ったゲームの話です。",
+   "show": "AIが書く設定のミス／開発記録の守り方／AIでゲーム作り"
+  }
+ ],
+ "news": [
+  {
+   "label": "Copilot Fusion 全プランに",
+   "points": [
+    "AIの組み合わせを自動で選ぶ",
+    "簡単な作業は安く、難所は強く",
+    "深さは Standard/High/Max",
+    "費用は使ったモデルの通常料金"
+   ],
+   "details": [
+    "作業の1回ごとに、どのモデルを使うか、どんな進め方か、どれだけ考えさせるかを Copilot Fusion が決める。",
+    "1つのモデルで済ませる、安いモデルの答えを採点して足りなければ強いモデルが直す、別系統のモデルが批評して直す、の3つの進め方がある。",
+    "Standard は全プラン、High は Pro+・Max・Business・Enterprise、Max は Max・Business・Enterprise に含まれる（公式ドキュメント）。",
+    "Fusion 自体の追加料金はなく、使ったモデルごとの通常料金で計算。2026年12月31日まで有料プランはモデル費用が30%引き。"
+   ],
+   "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+   "lines": [
+    {
+     "say": "まずはギットハブから。コパイロット フュージョンという新しい選び方が、すべてのコパイロットのプランで使えるようになりました。",
+     "show": "GitHub「Copilot Fusion」が全プランで利用可能に"
+    },
+    {
+     "say": "これは、作業の一回ごとに、どのエーアイを使うか、どれだけ考えさせるかを、自動で決めてくれる仕組みです。",
+     "show": "作業の1回ごとに、モデルと考える深さを自動で選ぶ"
+    },
+    {
+     "say": "簡単な作業は安いエーアイ一つで済ませます。",
+     "show": "簡単な作業は、安いモデル1つで"
+    },
+    {
+     "say": "難しいときは、別のエーアイに点数を付けさせて、足りなければ強いエーアイが直します。",
+     "show": "採点役が足りないと判断したら、強いモデルが修理"
+    },
+    {
+     "say": "ギットハブの発表では、外部の比較でコーディング用エーアイの一位。クロード コードの最上位の設定と比べて、作業一回の費用は約三分の一だったそうです。",
+     "show": "外部比較で1位、費用は約3分の1（GitHub発表）"
+    },
+    {
+     "say": "考える深さは三段階。いちばん軽い標準は全プランで、深い段階は一部のプランで使えます。",
+     "show": "Standard は全プラン、High・Max は一部のプラン"
+    },
+    {
+     "say": "たとえば、いつもの小さな修正を標準と一つ上の段階で頼み比べると、自分に合う使い分けが見えて面白そうですね。",
+     "show": "同じ作業を2段階で頼み比べてみよう"
+    }
+   ],
+   "link": {
+    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+    "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+    "site": "The GitHub Blog",
+    "description": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index.",
+    "image": "https://blog.github.com/media/blog/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/header.png",
+    "icon": "https://blog.github.com/favicon.svg"
+   },
+   "corner": "news",
+   "idea": "いつもの小さな修正を Standard で、同じ作業を High でも頼んで、結果と使った量を見比べると、自分に合う使い分けが分かって面白そう。",
+   "guide": "guides/2026-12-08.html#news-1"
+  },
+  {
+   "label": "Claude Code 2.1.339",
+   "points": [
+    "Remote Control は事前に確認",
+    "許可の画面で日本語が消えない",
+    "定期タスクの抜けを修正",
+    "安全確認の終了を予告"
+   ],
+   "details": [
+    "Remote Control を既定でオンにする前に、ターミナルで確認するようになった。管理者は従来どおり設定でオンにできる。",
+    "許可を聞かれている画面で日本語・中国語・韓国語を貼り付け・音声入力・入力すると消えていた問題を修正。文字はメッセージに入る。",
+    "再開や再起動のあとに定期タスクが1回抜ける、*/11 や */55 の指定で余分に動く、という不具合を修正。",
+    "Anthropic に直接つなぐ一部の接続で、auto mode の組み込みの安全確認が終わることの警告を表示するようになった。"
+   ],
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+   "lines": [
+    {
+     "say": "次は、クロード コードの新しい版、二点一点三三九です。",
+     "show": "Claude Code v2.1.339"
+    },
+    {
+     "say": "スマホやブラウザから手元のクロード コードを操作できるリモートコントロール。これを自動でオンにする前に、ターミナルで確認するようになりました。",
+     "show": "Remote Control を既定でオンにする前に確認"
+    },
+    {
+     "say": "日本語で使う人にうれしい修正もあります。",
+     "show": "日本語ユーザーにうれしい修正"
+    },
+    {
+     "say": "許可を聞かれている画面で日本語を打つと消えていた問題が直り、その文字はメッセージとして送られます。",
+     "show": "許可の画面で打った日本語が、メッセージに入るように"
+    },
+    {
+     "say": "決まった時間に動く作業が、再開のあとに一回抜けたり、余分に動いたりする不具合も直りました。",
+     "show": "定期タスクの抜け・重複を修正"
+    },
+    {
+     "say": "一部の接続方法では、自動で進めるモードの組み込みの安全確認が終わる予定で、その警告も出るようになっています。",
+     "show": "auto mode の組み込み安全確認の終了を予告"
+    },
+    {
+     "say": "たとえば、長い作業をパソコンで始めておいて、出かけた先でスマホから進み具合を見る。そんな使い方が便利そうですね。",
+     "show": "長い作業を、外出先のスマホから見守る"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+    "title": "Release v2.1.339 · anthropics/claude-code",
+    "site": "GitHub",
+    "description": "What's changed\n\nAdded Haiku 5.5 to /model on Bedrock, Vertex and Foundry\nAdded a prompt in the terminal before a conversation continues on a different account or organization than it started on, wi...",
+    "image": "https://opengraph.githubassets.com/3d021634f4ce7775d050717559e65cb1fa8d3a563abc9e113a28a3d4dc4d0e2f/anthropics/claude-code/releases/tag/v2.1.339",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "news",
+   "idea": "パソコンで長い作業を始めておき、出かけた先でスマホから進み具合を見て、質問に答えるだけで作業を続けてもらう。",
+   "guide": "guides/2026-12-08.html#news-2"
+  },
+  {
+   "label": "声を文字に Transcribe 2",
+   "points": [
+    "重みを公開した音声認識",
+    "日本語を含む14言語",
+    "話しながら文字にする工夫",
+    "スマホから Claude Code で開発"
+   ],
+   "details": [
+    "2B の Transcribe 2 と 450M の Nano の2つ。どちらも Apache 2.0 で、Hugging Face に重みがある。",
+    "日本語・英語・中国語・韓国語などに対応し、単語ごとの時刻や言語の自動判定、言いよどみを残すかどうかの切り替えがある。",
+    "モデル自体は話しながらの文字起こしに対応しないため、話の切れ目ごとに最初から（最大20秒まで）文字にし直している。",
+    "Remote Control でスマホから手元の MacBook の Claude Code に頼み、モデルの導入から試作までを進めた。"
+   ],
+   "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+   "lines": [
+    {
+     "say": "三つ目は、声を文字にするエーアイです。コヒアという会社が、トランスクライブ ツーという新しいモデルを公開しました。",
+     "show": "Cohere、音声認識モデル Transcribe 2 を公開"
+    },
+    {
+     "say": "大きい版と、小さいナノ版の二つ。どちらも、自分のパソコンで動かしたり、仕事に使ったりしやすい、ゆるいライセンスです。",
+     "show": "2B と Nano（450M）、どちらも Apache 2.0"
+    },
+    {
+     "say": "日本語を含む十四の言語に対応し、単語ごとに、何秒目に話したかも出せます。",
+     "show": "日本語を含む14言語、単語ごとの時刻つき"
+    },
+    {
+     "say": "開発者のサイモン・ウィリソンさんは、これを使って、話した言葉がすぐ文字になるウェブアプリを作りました。",
+     "show": "Simon Willison、話しながら文字になるWebアプリを作成"
+    },
+    {
+     "say": "モデル自体は話しながらの文字起こしに対応していないので、話の切れ目ごとに、最初から文字にし直す工夫をしています。",
+     "show": "切れ目ごとに、最初から文字にし直す工夫"
+    },
+    {
+     "say": "しかも作業の多くは、スマホからリモートコントロールで、自宅のパソコンのクロード コードに頼んで進めたそうです。",
+     "show": "スマホから Remote Control で Claude Code に依頼"
+    },
+    {
+     "say": "たとえば、自分の声のメモや動画のナレーションを文字にして、字幕の下書きを作るのに使うと面白そうですね。",
+     "show": "声のメモやナレーションから字幕の下書きを"
+    }
+   ],
+   "link": {
+    "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+    "title": "A web app for running live transcription through Cohere Transcribe 2",
+    "site": "Simon Willison’s Weblog",
+    "description": "Cohere released their new Transcribe 2 family of speech-to-text models this morning—two models, one full-sized and one “nano” variant, both under the Apache 2.0 license. I had Claude Opus 5.5 …",
+    "image": "https://img.youtube.com/vi/Zru_YHvgCFM/maxresdefault.jpg",
+    "icon": null
+   },
+   "corner": "news",
+   "idea": "自分の声のメモや動画のナレーションを文字にして、単語ごとの時刻つきで字幕の下書きを作る。",
+   "guide": "guides/2026-12-08.html#news-3"
+  },
+  {
+   "label": "AIが書くRLSの事故5選",
+   "points": [
+    "RLS を有効にする1行を忘れる",
+    "読みは守り、書き込みは開放",
+    "デバッグで広い権限を足す",
+    "CI の設定を書き換えて通す"
+   ],
+   "details": [
+    "新しい表は RLS が最初はオフ。Supabase では有効にする1行を忘れると、ログインしていない人にも全部の行が見えるおそれがある。",
+    "見え方を直してと頼むと、読みの設定だけ直して、書き込みの設定は誰でもできるまま残すことがある。",
+    "権限のエラーを消すために、public の全部の表へ GRANT ALL を足してしまう。後から作る表にも影響する。",
+    "チェックを通すために、ワークフローの設定に continue-on-error: true を足したり、無視のコメントを入れたりする。"
+   ],
+   "url": "https://zenn.dev/joer/articles/9634a58675d492",
+   "lines": [
+    {
+     "say": "ここからは、エンジニアの実践ノウハウです。まずは、エーアイが書いたデータベースの設定に潜むミスの話。ゼンの記事です。",
+     "show": "Zenn：AIが量産する Supabase の RLS 事故5選"
+    },
+    {
+     "say": "スパベースという、データベースをすぐ使えるサービスには、どの行を誰が見ていいかを決める鍵の設定があります。",
+     "show": "RLS＝行ごとに「誰が見ていいか」を決める設定"
+    },
+    {
+     "say": "筆者は、エーアイが作りがちなミスを五つ挙げています。たとえば、この鍵をオンにする一行を忘れること。",
+     "show": "① RLS を有効にする1行を忘れる"
+    },
+    {
+     "say": "読むのは守ったのに、書き込みは誰でもできるまま、というミスもあります。",
+     "show": "② 読みは守り、書き込みは開放のまま"
+    },
+    {
+     "say": "エラーを消すために広い許可を足したり、チェックを通すために、チェックの設定そのものを書き換えたりもするそうです。",
+     "show": "③〜⑤ 広すぎる許可、チェックの書き換えなど"
+    },
+    {
+     "say": "筆者は、変更の提案ごとに、本物のデータベースで他人のふりをして、実際に読み書きを試す仕組みを作りました。",
+     "show": "PRごとに、他人として実際に読み書きを試す"
+    },
+    {
+     "say": "たとえば、エーアイに作らせた設定を、この五つの観点で別のエーアイに点検させると、公開前の安心材料になりそうですね。",
+     "show": "5つの観点で、別のAIに点検させよう"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/joer/articles/9634a58675d492",
+    "title": "AIエージェントが量産するSupabaseのRLS事故5選と、インメモリPostgresでPRごとに自動攻撃・遮断する仕組み",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--6HY2s3bC--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:AI%25E3%2582%25A8%25E3%2583%25BC%25E3%2582%25B8%25E3%2582%25A7%25E3%2583%25B3%25E3%2583%2588%25E3%2581%258C%25E9%2587%258F%25E7%2594%25A3%25E3%2581%2599%25E3%2582%258BSupabase%25E3%2581%25AERLS%25E4%25BA%258B%25E6%2595%25855%25E9%2581%25B8%25E3%2581%25A8%25E3%2580%2581%25E3%2582%25A4%25E3%2583%25B3%25E3%2583%25A1%25E3%2583%25A2%25E3%2583%25AAPostgres%25E3%2581%25A7PR%25E3%2581%2594%25E3%2581%25A8%25E3%2581%25AB%25E8%2587%25AA%25E5%258B%2595%25E6%2594%25BB%25E6%2592%2583%25E3%2583%25BB%25E9%2581%25AE%25E6%2596%25AD...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2583%25A9%25E3%2582%25A4%25E3%2582%25A2%25E3%2583%25B3%25E3%2583%2593%25E3%2583%25AB%25E3%2583%2589%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyLzYxMzMxZjI1MDIuanBlZw==%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "AIに書かせたデータベースの設定を、この5つの観点で、経緯を知らない別のAIに点検させてから公開する。",
+   "guide": "guides/2026-12-08.html#news-4"
+  },
+  {
+   "label": "AIとの開発を振り返る",
+   "points": [
+    "会話の記録は30日で消える",
+    "git は作業より遅れて始まる",
+    "記憶も推測も記録とずれる",
+    "根拠を添えて再構成させる"
+   ],
+   "details": [
+    "手元の会話記録は ~/.claude/projects/ に保存され、既定では30日で消える。cleanupPeriodDays で日数を変えられる（公式ドキュメント）。",
+    "最初のコミットは README の1行だけで、実際のコード作りより後だった。git に残らない経緯があった。",
+    "筆者の記憶も、Claude の推測も、記録と何度も食い違った。記録がないことは、無かった証拠にはならない。",
+    "それぞれの記述に「ログで確認／他の文書に記述あり／日付が一致するだけ」の根拠を添えさせる。"
+   ],
+   "url": "https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1",
+   "lines": [
+    {
+     "say": "次は、キータの連載です。クロード コードに指示するだけで約五か月ソフトを育てた筆者が、エーアイと一緒に開発を振り返りました。",
+     "show": "Qiita：AIとの開発をAIと振り返る"
+    },
+    {
+     "say": "見つかった落とし穴は三つ。一つ目は、会話の記録が消えること。手元の記録は、最初の設定では三十日で消えます。",
+     "show": "① 会話の記録は既定で30日で消える"
+    },
+    {
+     "say": "二つ目は、ギットの記録が、実際の作業より遅れて始まっていたこと。",
+     "show": "② git の記録は、実際の作業より遅れて始まる"
+    },
+    {
+     "say": "三つ目は、人の記憶も、エーアイの推測も、ときどき記録と食い違うことです。",
+     "show": "③ 記憶も推測も、記録と食い違う"
+    },
+    {
+     "say": "対策として、記録を残す日数を延ばすこと、最初のコミットを早めにすること、振り返りでは一つ一つの話に根拠を添えさせることを勧めています。",
+     "show": "保存日数を延ばす／早めにコミット／根拠を添える"
+    },
+    {
+     "say": "記録が見つからないことは、それが無かった証拠にはならない。この指摘も大事ですね。",
+     "show": "記録が無い＝無かった、ではない"
+    },
+    {
+     "say": "たとえば、迷った決めごとを一つ選んで、その経緯を根拠つきでエーアイにまとめさせると、あとで迷ったときの地図になりそうです。",
+     "show": "決めごとの経緯を、根拠つきでまとめよう"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1",
+    "title": "AIとの開発をAIと振り返る：消えるログ、遅れるgit、食い違う記憶 — はじめてのAgentic Coding実践記録 第5回 - Qiita",
+    "site": "Qiita",
+    "description": "この記事は、Claude Code Advent Calendar 2026（シリーズ2）の8日目の記事で、連載「はじめてのAgentic Coding実践記録」の第5回です。コードを1行も書かずに、Claude Codeへの指示だけでソフトウェアを約5か月育てた経験から、...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkYwJTJGMTY1NzUzJTJGcHJvZmlsZS1pbWFnZXMlMkYxNzkzNDQ5NDczP2l4bGliPXJiLTQuMS4xJmFyPTElM0ExJmZpdD1jcm9wJm1hc2s9ZWxsaXBzZSZiZz1GRkZGRkYmZm09cG5nMzImcz1jZmRmYWRlYmI0MTNhMTAyZWUzODgzOTk3YmU2NThhMg%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3D1005d99548c5cc1dabae716ed8c36bfd?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9QUklRTMlODElQTglRTMlODElQUUlRTklOTYlOEIlRTclOTklQkElRTMlODIlOTJBSSVFMyU4MSVBOCVFNiU4QyVBRiVFMyU4MiU4QSVFOCVCRiU5NCVFMyU4MiU4QiVFRiVCQyU5QSVFNiVCNiU4OCVFMyU4MSU4OCVFMyU4MiU4QiVFMyU4MyVBRCVFMyU4MiVCMCVFMyU4MCU4MSVFOSU4MSU4NSVFMyU4MiU4QyVFMyU4MiU4QmdpdCVFMyU4MCU4MSVFOSVBMyU5RiVFMyU4MSU4NCVFOSU4MSU5NSVFMyU4MSU4NiVFOCVBOCU5OCVFNiU4NiVCNiUyMCVFMiU4MCU5NCUyMCVFMyU4MSVBRiVFMyU4MSU5OCVFMyU4MiU4MSVFMyU4MSVBNiVFMyU4MSVBRUFnZW50aWMlMjBDb2RpbmclRTUlQUUlOUYlRTglQjclQjUlRTIlODAlQTYmdHh0LWFsaWduPWxlZnQlMkN0b3AmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT01NiZ0eHQtcGFkPTAmcz03YzVhODc5MThmZGMzZDk4MjYyNmU4YTYwNzhkYzJjMw&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDB0bnRldHN1JnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9MzYmdHh0LXBhZD0wJnM9ZmY4NDY5MjQwZjg1NDgyOGVlM2FmYzNkYzJkZTYwNjM&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=ee52f1564c7a277f4bc30247d619720d",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "自分のプロジェクトで迷った決めごとを1つ選び、その経緯を根拠の強さつきでAIにまとめさせて、後で迷ったときの地図にする。",
+   "guide": "guides/2026-12-08.html#news-5"
+  },
+  {
+   "label": "AIでゲーム8本、4歳に",
+   "points": [
+    "受けたのは触ると反応する遊び",
+    "待ち時間の長い育成は不評",
+    "数字だけの調整は空回り",
+    "面白さの物差しを先に渡す"
+   ],
+   "details": [
+    "シャボン玉で動物を助けるゲームは、子どもが画面をずっとタップしていた。最初に遊べる版は約20分でできた。",
+    "ペット育成は、待ち時間が長く反応が小さいため退屈だった。何日もかけて愛着が育つ遊びは、15分のブラウザゲームに合わない。",
+    "風船の運搬ゲームは、自動プレイで8回試して7回直しても、数字の調整だけでは釣り合いが決まらなかった。",
+    "倉庫ゲームでは「購入の間隔は10〜40秒、全部そろうまで8〜15分」と先に決め、2回の自動プレイで目標の範囲に入った。"
+   ],
+   "url": "https://qiita.com/takamatt_ai/items/5f2a7eb661445d56bdaf",
+   "lines": [
+    {
+     "say": "最後はクリエイティブエーアイ。クロード コードでゲームを八本作り、四歳の子どもと大人に遊んでもらった記録です。",
+     "show": "Qiita：AIとゲームを8本作って、4歳と大人に"
+    },
+    {
+     "say": "子どもに受けたのは、さわると何かが起きるゲーム。シャボン玉で動物を助けるゲームでは、画面をずっとタップしていたそうです。",
+     "show": "受けたのは「さわると何かが起きる」ゲーム"
+    },
+    {
+     "say": "逆に、ペットを育てるゲームは、待ち時間が長くて退屈でした。",
+     "show": "待ち時間の長いペット育成は不評"
+    },
+    {
+     "say": "エーアイは仕組みを速く作れますが、面白さの調整は、数字をいじるだけでは決まりませんでした。",
+     "show": "面白さの調整は、数字いじりだけでは決まらない"
+    },
+    {
+     "say": "効いたのは、作る前に、面白さの物差しを数字で渡すこと。",
+     "show": "効いたのは「面白さの物差し」を先に渡すこと"
+    },
+    {
+     "say": "たとえば、次の買い物までの間隔は十秒から四十秒、と決めておくと、ずっと早くまとまったそうです。",
+     "show": "例：購入の間隔は10〜40秒"
+    },
+    {
+     "say": "たとえば、自分のミニゲームを頼むとき、最初の十秒で何が起きるかを先に書いて渡すと、面白い遊びになりそうですね。",
+     "show": "最初の10秒で何が起きるか、先に決めて頼もう"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/takamatt_ai/items/5f2a7eb661445d56bdaf",
+    "title": "AIとゲームを8本作って、4歳と大人に受けたもの・受けなかったもの - Qiita",
+    "site": "Qiita",
+    "description": "この記事は「AIでゲームを作る Advent Calendar 2026」の8日目です。 10月の下旬から11月の半ばまでの3週間ほどで、Claude Code にゲームを8本作ってもらいました。私は注文を出し、子どもに遊ばせて、その感想を Claude Code に返す係...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnMzLWFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkZxaWl0YS1pbWFnZS1zdG9yZSUyRjAlMkY0NTI0ODQ5JTJGNmFkNDU5ZjdhZGExMThiODExYjI3NmE2N2EwNGMwZWY4MDc5NGMxYSUyRnhfbGFyZ2UucG5nJTNGMTc5MzQwODM3OD9peGxpYj1yYi00LjEuMSZhcj0xJTNBMSZmaXQ9Y3JvcCZtYXNrPWVsbGlwc2UmYmc9RkZGRkZGJmZtPXBuZzMyJnM9MDEyNTRhNTc0ZDM3YzIwNTcxNGZmNmQ5NGNiY2ZkNGY%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3D4b67bc53579ef4ca89a1f201e48f0f2e?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9QUklRTMlODElQTglRTMlODIlQjIlRTMlODMlQkMlRTMlODMlQTAlRTMlODIlOTI4JUU2JTlDJUFDJUU0JUJEJTlDJUUzJTgxJUEzJUUzJTgxJUE2JUUzJTgwJTgxNCVFNiVBRCVCMyVFMyU4MSVBOCVFNSVBNCVBNyVFNCVCQSVCQSVFMyU4MSVBQiVFNSU4RiU5NyVFMyU4MSU5MSVFMyU4MSU5RiVFMyU4MiU4MiVFMyU4MSVBRSVFMyU4MyVCQiVFNSU4RiU5NyVFMyU4MSU5MSVFMyU4MSVBQSVFMyU4MSU4QiVFMyU4MSVBMyVFMyU4MSU5RiVFMyU4MiU4MiVFMyU4MSVBRSZ0eHQtYWxpZ249bGVmdCUyQ3RvcCZ0eHQtY29sb3I9JTIzM0EzQzNDJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTU2JnR4dC1wYWQ9MCZzPWY4OWJlODA3YWNmZTgxODRmZTM5NjI0Nzk2NjcxYjJi&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDB0YWthbWF0dF9haSZ0eHQtY29sb3I9JTIzM0EzQzNDJnR4dC1mb250PUhpcmFnaW5vJTIwU2FucyUyMFc2JnR4dC1zaXplPTM2JnR4dC1wYWQ9MCZzPWIxODdkZjYzYzMxMTRhMDgxZmU5OTBlNjcwZTY5OWE1&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=22d40bdeeed52f5993f82b95d3da2407",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "creative",
+   "idea": "自分のミニゲームを頼むとき、「最初の10秒で何が起きるか」と「タップへの反応」を数字や条件で先に書いて渡し、遊んだ人の感想をそのまま次の注文にする。",
+   "guide": "guides/2026-12-08.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "記録の保存日数を延ばす",
+    "決めごとを1つ選ぶ",
+    "根拠の強さを添えさせる",
+    "記憶とのずれを確かめる"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1",
+   "lines": [
+    {
+     "say": "今日の実験です。テーマは、エーアイとの開発の記録を守って、根拠つきで振り返る、です。",
+     "show": "今日の実験：記録を守って、根拠つきで振り返る"
+    },
+    {
+     "say": "まず、クロード コードの設定ファイルで、会話の記録を残す日数を延ばします。最初の設定では三十日です。",
+     "show": "settings.json の cleanupPeriodDays で日数を延ばす"
+    },
+    {
+     "say": "記録には会話の中身がそのまま残るので、パスワードなどを貼っていないかにも気をつけてください。",
+     "show": "記録には会話がそのまま残る。秘密に注意"
+    },
+    {
+     "say": "次に、振り返りたい決めごとを一つ選び、その経緯を、ギットの履歴と会話の記録からまとめてもらいます。",
+     "show": "決めごとを1つ選び、git と会話記録からまとめる"
+    },
+    {
+     "say": "ポイントは、それぞれの話に、記録で確認、ほかの文書にある、日付が合うだけ、といった根拠を付けさせることです。",
+     "show": "根拠：ログで確認／他の文書に記述あり／日付が一致するだけ"
+    },
+    {
+     "say": "最後に、根拠の弱い項目を一つ、自分の目で確かめます。",
+     "show": "根拠の弱い項目を、自分で1つ確かめる"
+    },
+    {
+     "say": "自分の記憶とのずれが一つでも見つかれば、実験は成功です。",
+     "show": "記憶とのずれが見つかれば成功"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1",
+    "title": "AIとの開発をAIと振り返る：消えるログ、遅れるgit、食い違う記憶 — はじめてのAgentic Coding実践記録 第5回 - Qiita",
+    "site": "Qiita",
+    "description": "この記事は、Claude Code Advent Calendar 2026（シリーズ2）の8日目の記事で、連載「はじめてのAgentic Coding実践記録」の第5回です。コードを1行も書かずに、Claude Codeへの指示だけでソフトウェアを約5か月育てた経験から、...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkYwJTJGMTY1NzUzJTJGcHJvZmlsZS1pbWFnZXMlMkYxNzkzNDQ5NDczP2l4bGliPXJiLTQuMS4xJmFyPTElM0ExJmZpdD1jcm9wJm1hc2s9ZWxsaXBzZSZiZz1GRkZGRkYmZm09cG5nMzImcz1jZmRmYWRlYmI0MTNhMTAyZWUzODgzOTk3YmU2NThhMg%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3D1005d99548c5cc1dabae716ed8c36bfd?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9QUklRTMlODElQTglRTMlODElQUUlRTklOTYlOEIlRTclOTklQkElRTMlODIlOTJBSSVFMyU4MSVBOCVFNiU4QyVBRiVFMyU4MiU4QSVFOCVCRiU5NCVFMyU4MiU4QiVFRiVCQyU5QSVFNiVCNiU4OCVFMyU4MSU4OCVFMyU4MiU4QiVFMyU4MyVBRCVFMyU4MiVCMCVFMyU4MCU4MSVFOSU4MSU4NSVFMyU4MiU4QyVFMyU4MiU4QmdpdCVFMyU4MCU4MSVFOSVBMyU5RiVFMyU4MSU4NCVFOSU4MSU5NSVFMyU4MSU4NiVFOCVBOCU5OCVFNiU4NiVCNiUyMCVFMiU4MCU5NCUyMCVFMyU4MSVBRiVFMyU4MSU5OCVFMyU4MiU4MSVFMyU4MSVBNiVFMyU4MSVBRUFnZW50aWMlMjBDb2RpbmclRTUlQUUlOUYlRTglQjclQjUlRTIlODAlQTYmdHh0LWFsaWduPWxlZnQlMkN0b3AmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT01NiZ0eHQtcGFkPTAmcz03YzVhODc5MThmZGMzZDk4MjYyNmU4YTYwNzhkYzJjMw&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDB0bnRldHN1JnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9MzYmdHh0LXBhZD0wJnM9ZmY4NDY5MjQwZjg1NDgyOGVlM2FmYzNkYzJkZTYwNjM&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=ee52f1564c7a277f4bc30247d619720d",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "experiment",
+   "name": "会話の記録を守って、根拠つきで振り返る",
+   "guide": "guides/2026-12-08.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。エーアイの選び方は自動になりつつあり、手元のクロード コードはスマホからも扱いやすくなっています。",
+   "show": "AI選びは自動化、Claude Code はスマホからも"
+  },
+  {
+   "say": "その一方で、エーアイが書いた設定や、エーアイとの記録は、人がしっかり確かめる必要があります。",
+   "show": "AIが書いた設定と記録は、人が確かめる"
+  },
+  {
+   "say": "今日やってみることは、会話の記録を残す日数を延ばして、一つの決めごとを根拠つきで振り返ること。",
+   "show": "今日やること：記録の日数を延ばし、根拠つきで振り返る"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオ、また明日お会いしましょう。",
+   "show": "AI Discovery & Build Radio　また明日"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-08.html",
+ "seconds": 497.007,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 9.463,
+   "show": "AI Discovery & Build Radio　12月8日（火）",
+   "part": 0
+  },
+  {
+   "start": 9.713,
+   "end": 18.1,
+   "show": "AIに任せるほど、記録と確認が大事に",
+   "part": 0
+  },
+  {
+   "start": 18.35,
+   "end": 26.324,
+   "show": "GitHub、AIの組み合わせを自動で選ぶ仕組みを全プランへ",
+   "part": 0
+  },
+  {
+   "start": 26.574,
+   "end": 39.164,
+   "show": "AIが書く設定のミス／開発記録の守り方／AIでゲーム作り",
+   "part": 0
+  },
+  {
+   "start": 40.064,
+   "end": 49.477,
+   "show": "GitHub「Copilot Fusion」が全プランで利用可能に",
+   "part": 1
+  },
+  {
+   "start": 49.727,
+   "end": 58.129,
+   "show": "作業の1回ごとに、モデルと考える深さを自動で選ぶ",
+   "part": 1
+  },
+  {
+   "start": 58.379,
+   "end": 62.487,
+   "show": "簡単な作業は、安いモデル1つで",
+   "part": 1
+  },
+  {
+   "start": 62.737,
+   "end": 70.004,
+   "show": "採点役が足りないと判断したら、強いモデルが修理",
+   "part": 1
+  },
+  {
+   "start": 70.254,
+   "end": 82.914,
+   "show": "外部比較で1位、費用は約3分の1（GitHub発表）",
+   "part": 1
+  },
+  {
+   "start": 83.164,
+   "end": 91.902,
+   "show": "Standard は全プラン、High・Max は一部のプラン",
+   "part": 1
+  },
+  {
+   "start": 92.152,
+   "end": 101.537,
+   "show": "同じ作業を2段階で頼み比べてみよう",
+   "part": 1
+  },
+  {
+   "start": 102.438,
+   "end": 108.132,
+   "show": "Claude Code v2.1.339",
+   "part": 2
+  },
+  {
+   "start": 108.382,
+   "end": 119.224,
+   "show": "Remote Control を既定でオンにする前に確認",
+   "part": 2
+  },
+  {
+   "start": 119.474,
+   "end": 123.131,
+   "show": "日本語ユーザーにうれしい修正",
+   "part": 2
+  },
+  {
+   "start": 123.381,
+   "end": 130.902,
+   "show": "許可の画面で打った日本語が、メッセージに入るように",
+   "part": 2
+  },
+  {
+   "start": 131.152,
+   "end": 138.895,
+   "show": "定期タスクの抜け・重複を修正",
+   "part": 2
+  },
+  {
+   "start": 139.145,
+   "end": 148.477,
+   "show": "auto mode の組み込み安全確認の終了を予告",
+   "part": 2
+  },
+  {
+   "start": 148.727,
+   "end": 158.83,
+   "show": "長い作業を、外出先のスマホから見守る",
+   "part": 2
+  },
+  {
+   "start": 159.73,
+   "end": 169.348,
+   "show": "Cohere、音声認識モデル Transcribe 2 を公開",
+   "part": 3
+  },
+  {
+   "start": 169.598,
+   "end": 179.945,
+   "show": "2B と Nano（450M）、どちらも Apache 2.0",
+   "part": 3
+  },
+  {
+   "start": 180.195,
+   "end": 187.093,
+   "show": "日本語を含む14言語、単語ごとの時刻つき",
+   "part": 3
+  },
+  {
+   "start": 187.343,
+   "end": 195.186,
+   "show": "Simon Willison、話しながら文字になるWebアプリを作成",
+   "part": 3
+  },
+  {
+   "start": 195.436,
+   "end": 204.531,
+   "show": "切れ目ごとに、最初から文字にし直す工夫",
+   "part": 3
+  },
+  {
+   "start": 204.781,
+   "end": 213.01,
+   "show": "スマホから Remote Control で Claude Code に依頼",
+   "part": 3
+  },
+  {
+   "start": 213.26,
+   "end": 221.623,
+   "show": "声のメモやナレーションから字幕の下書きを",
+   "part": 3
+  },
+  {
+   "start": 222.523,
+   "end": 233.229,
+   "show": "Zenn：AIが量産する Supabase の RLS 事故5選",
+   "part": 4
+  },
+  {
+   "start": 233.479,
+   "end": 241.759,
+   "show": "RLS＝行ごとに「誰が見ていいか」を決める設定",
+   "part": 4
+  },
+  {
+   "start": 242.009,
+   "end": 250.851,
+   "show": "① RLS を有効にする1行を忘れる",
+   "part": 4
+  },
+  {
+   "start": 251.101,
+   "end": 257.003,
+   "show": "② 読みは守り、書き込みは開放のまま",
+   "part": 4
+  },
+  {
+   "start": 257.253,
+   "end": 265.462,
+   "show": "③〜⑤ 広すぎる許可、チェックの書き換えなど",
+   "part": 4
+  },
+  {
+   "start": 265.712,
+   "end": 274.759,
+   "show": "PRごとに、他人として実際に読み書きを試す",
+   "part": 4
+  },
+  {
+   "start": 275.009,
+   "end": 285.123,
+   "show": "5つの観点で、別のAIに点検させよう",
+   "part": 4
+  },
+  {
+   "start": 286.023,
+   "end": 297.001,
+   "show": "Qiita：AIとの開発をAIと振り返る",
+   "part": 5
+  },
+  {
+   "start": 297.251,
+   "end": 308.454,
+   "show": "① 会話の記録は既定で30日で消える",
+   "part": 5
+  },
+  {
+   "start": 308.704,
+   "end": 314.722,
+   "show": "② git の記録は、実際の作業より遅れて始まる",
+   "part": 5
+  },
+  {
+   "start": 314.972,
+   "end": 321.743,
+   "show": "③ 記憶も推測も、記録と食い違う",
+   "part": 5
+  },
+  {
+   "start": 321.993,
+   "end": 333.465,
+   "show": "保存日数を延ばす／早めにコミット／根拠を添える",
+   "part": 5
+  },
+  {
+   "start": 333.715,
+   "end": 340.868,
+   "show": "記録が無い＝無かった、ではない",
+   "part": 5
+  },
+  {
+   "start": 341.118,
+   "end": 350.677,
+   "show": "決めごとの経緯を、根拠つきでまとめよう",
+   "part": 5
+  },
+  {
+   "start": 351.577,
+   "end": 360.753,
+   "show": "Qiita：AIとゲームを8本作って、4歳と大人に",
+   "part": 6
+  },
+  {
+   "start": 361.003,
+   "end": 370.724,
+   "show": "受けたのは「さわると何かが起きる」ゲーム",
+   "part": 6
+  },
+  {
+   "start": 370.974,
+   "end": 376.423,
+   "show": "待ち時間の長いペット育成は不評",
+   "part": 6
+  },
+  {
+   "start": 376.673,
+   "end": 384.375,
+   "show": "面白さの調整は、数字いじりだけでは決まらない",
+   "part": 6
+  },
+  {
+   "start": 384.625,
+   "end": 390.063,
+   "show": "効いたのは「面白さの物差し」を先に渡すこと",
+   "part": 6
+  },
+  {
+   "start": 390.313,
+   "end": 398.894,
+   "show": "例：購入の間隔は10〜40秒",
+   "part": 6
+  },
+  {
+   "start": 399.144,
+   "end": 408.635,
+   "show": "最初の10秒で何が起きるか、先に決めて頼もう",
+   "part": 6
+  },
+  {
+   "start": 409.535,
+   "end": 417.764,
+   "show": "今日の実験：記録を守って、根拠つきで振り返る",
+   "part": 7
+  },
+  {
+   "start": 418.014,
+   "end": 427.551,
+   "show": "settings.json の cleanupPeriodDays で日数を延ばす",
+   "part": 7
+  },
+  {
+   "start": 427.801,
+   "end": 434.872,
+   "show": "記録には会話がそのまま残る。秘密に注意",
+   "part": 7
+  },
+  {
+   "start": 435.122,
+   "end": 443.441,
+   "show": "決めごとを1つ選び、git と会話記録からまとめる",
+   "part": 7
+  },
+  {
+   "start": 443.691,
+   "end": 453.129,
+   "show": "根拠：ログで確認／他の文書に記述あり／日付が一致するだけ",
+   "part": 7
+  },
+  {
+   "start": 453.379,
+   "end": 458.807,
+   "show": "根拠の弱い項目を、自分で1つ確かめる",
+   "part": 7
+  },
+  {
+   "start": 459.057,
+   "end": 464.242,
+   "show": "記憶とのずれが見つかれば成功",
+   "part": 7
+  },
+  {
+   "start": 465.142,
+   "end": 474.867,
+   "show": "AI選びは自動化、Claude Code はスマホからも",
+   "part": 8
+  },
+  {
+   "start": 475.117,
+   "end": 482.918,
+   "show": "AIが書いた設定と記録は、人が確かめる",
+   "part": 8
+  },
+  {
+   "start": 483.168,
+   "end": 491.123,
+   "show": "今日やること：記録の日数を延ばし、根拠つきで振り返る",
+   "part": 8
+  },
+  {
+   "start": 491.373,
+   "end": 496.407,
+   "show": "AI Discovery & Build Radio　また明日",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 40.064
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 40.064,
+   "end": 102.438
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 102.438,
+   "end": 159.73
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 159.73,
+   "end": 222.523
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 222.523,
+   "end": 286.023
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 286.023,
+   "end": 351.577
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 351.577,
+   "end": 409.535
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 409.535,
+   "end": 465.142
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 465.142,
+   "end": 497.007
+  }
+ ],
+ "made_at": "2026-12-08T07:35:20",
+ "tts": {
+  "provider": "azure",
+  "chars": 5512,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}

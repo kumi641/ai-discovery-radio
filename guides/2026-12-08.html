@@ -1,0 +1,275 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIを選ぶのはAI、記録を守るのは自分｜実践ガイド 2026-12-08</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-08/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月8日（火）・放送 約8分</div>
+<h1>AIを選ぶのはAI、記録を守るのは自分</h1>
+<p class="lead">GitHub が作業ごとにAIの組み合わせを自動で選ぶ Copilot Fusion を全プランに広げ、Claude Code はリモート操作や日本語入力まわりを改善。一方で、AIが書いた設定のミスや、AIとの開発記録の消え方など「人が確かめる部分」の話題が目立った一日。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：会話の記録を守って、根拠つきで振り返る</a></li>
+<li><a href="#news-1">GitHub、作業の1回ごとにモデル・進め方・考える深さを自動で選ぶ「Copilot Fusion」を全Copilotプランで一般提供。外部の比較で1位、費用は約3分の1と発表</a></li>
+<li><a href="#news-2">Claude Code v2.1.339：Remote Control を既定でオンにする前にターミナルで確認、許可の画面で打った日本語が消える不具合を修正、定期タスクの抜け・重複を修正</a></li>
+<li><a href="#news-3">Cohere、日本語を含む14言語の音声認識 Transcribe 2 を Apache 2.0 で公開。Simon Willison はスマホから Claude Code で、話しながら文字にするアプリを作成</a></li>
+<li><a href="#news-4">Zenn：AIが量産しがちな Supabase の RLS（行ごとの権限）の設定ミス5つと、PRごとに実際の読み書きを試して止める仕組み（筆者自作の SchemaWall）</a></li>
+<li><a href="#news-5">Qiita：Claude Code への指示だけで5か月育てたソフトを、AIと振り返って分かった3つの落とし穴。会話記録は既定30日で消える、gitは実際の作業より遅れる、記憶と記録は食い違う</a></li>
+<li><a href="#news-6">Qiita：Claude Code にゲームを8本作ってもらい、4歳の子どもと大人に遊ばせた記録。受けたのは「さわると何かが起きる」もの。面白さの物差しを数字で先に渡すと調整が早くまとまった</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>会話の記録を守って、根拠つきで振り返る</h2>
+<div class="meta">関連ニュース：<a href="#news-5">Qiita：Claude Code への指示だけで5か月育てたソフトを、AIと振り返って分かった3つの落とし穴。会話記録は既定30日で消える、gitは実際の作業より遅れる、記憶と記録は食い違う</a></div>
+<div class="task"><h4>実験：会話の記録を守って、根拠つきで振り返る</h4><dl class="kv"><dt>目的</dt><dd>Claude Code との開発の記録が消えないようにし、1つの決めごとの経緯を、根拠の強さつきでAIにまとめさせて、自分の記憶とのずれを見つける</dd><dt>使用ツール</dt><dd>Claude Code、git、テキストエディタ</dd><dt>必要な準備</dt><dd>Claude Code が使える環境、git の履歴があり、Claude Code で作業したことのあるプロジェクト、~/.claude/settings.json を編集できること</dd><dt>所要時間</dt><dd>約30分</dd><dt>費用</dt><dd>無料（Claude Code の利用枠の範囲）</dd><dt>無料の代替</dt><dd>Claude Code がない場合は、git log を見ながら、同じ根拠の書き分けで自分で年表を書く</dd></dl><b>手順</b><ol><li>~/.claude/projects/ を開き、そのプロジェクトの会話記録のうち、いちばん古い日付を確かめる（30日より前の記録は消えている可能性がある）</li><li>~/.claude/settings.json に &quot;cleanupPeriodDays&quot;: 365 を足し（ほかの設定があれば同じ { } の中へ）、Claude Code を起動して /status で User settings が読み込まれたか確かめる</li><li>そのプロジェクトで、経緯を振り返りたい決めごとを1つ選ぶ（例：データの保存方法、使うライブラリ）</li><li>プロジェクトのフォルダで Claude Code を起動し、下のプロンプトの「〇〇」を選んだ決めごとに置き換えて貼る</li><li>出てきたまとめのうち「日付が一致するだけ」や「推測」の項目を1つ選び、git log や会話の記録で自分で確かめる</li><li>自分の記憶と食い違った点を1行でメモする</li><li>記録をコピーして保存する場合は、会話の中身がそのまま入るので、秘密情報として扱う</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>このプロジェクトで「〇〇」を決めた経緯を、git の履歴・設計メモや決定記録・~/.claude/projects/ にあるこのプロジェクトの会話の記録から再構成してください。それぞれの記述に、根拠（ログで確認／他の文書に記述あり／日付が一致するだけ）を添えてください。記録が見つからない部分は「推測」と書き、記録がないことを「無かった」とは書かないでください。私の記憶と食い違いそうな点があれば、記録と並べて示してください。ファイルは変更しないでください。</pre></div><div class="meta">出典：<a href="https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1" target="_blank" rel="noopener noreferrer">https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1</a></div><dl class="kv"><dt>完成するもの</dt><dd>1つの決めごとの経緯を、根拠の強さつきで並べたまとめと、記憶とのずれのメモ</dd><dt>確認方法</dt><dd>まとめの各項目に根拠の種類が付いていて、自分で確かめた項目が1つ以上ある。記憶と記録の食い違い（または一致）を1つ説明できる</dd></dl><div class="meta">参考：<a href="https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1" target="_blank" rel="noopener noreferrer">https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1</a>　<a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/data-usage</a>　<a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/settings</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-08 会話の記録を守って、根拠つきで振り返る
+- 参考ニュース: Qiita：Claude Code への指示だけで5か月育てたソフトを、AIと振り返って分かった3つの落とし穴。会話記録は既定30日で消える、gitは実際の作業より遅れる、記憶と記録は食い違う
+- ガイド: guides/2026-12-08.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">85</span>/100</span>
+<h2>1. GitHub、作業の1回ごとにモデル・進め方・考える深さを自動で選ぶ「Copilot Fusion」を全Copilotプランで一般提供。外部の比較で1位、費用は約3分の1と発表</h2>
+<div class="meta">GitHub・公開 2026-12-07 16:54</div>
+<div class="meta">出典：<a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener noreferrer">https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/</a></div>
+<p class="concl"><b>結論：</b>GitHub は、エージェント型のコーディング作業で、1回ごとに使うモデル・進め方・考える深さを自動で選ぶ Copilot Fusion を、全 Copilot プランで一般提供した。Artificial Analysis Coding Agent Index v2.1（2026年12月4日）で17のエージェント中1位、作業1回あたりの費用は Claude Code＋Claude Opus 5.5（max）の約3分の1だったと発表している。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>いつもの小さな修正を Standard で、同じ作業を High でも頼んで、結果と使った量を見比べると、自分に合う使い分けが分かって面白そう。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>AIの組み合わせを自動で選ぶ</b>：作業の1回ごとに、どのモデルを使うか、どんな進め方か、どれだけ考えさせるかを Copilot Fusion が決める。</li>
+<li><b>簡単な作業は安く、難所は強く</b>：1つのモデルで済ませる、安いモデルの答えを採点して足りなければ強いモデルが直す、別系統のモデルが批評して直す、の3つの進め方がある。</li>
+<li><b>深さは Standard/High/Max</b>：Standard は全プラン、High は Pro+・Max・Business・Enterprise、Max は Max・Business・Enterprise に含まれる（公式ドキュメント）。</li>
+<li><b>費用は使ったモデルの通常料金</b>：Fusion 自体の追加料金はなく、使ったモデルごとの通常料金で計算。2026年12月31日まで有料プランはモデル費用が30%引き。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>1つのモデルを人が選ぶのではなく、作業の1回ごとに「1つのモデル」「安いモデル＋採点役＋必要なら強いモデルで修理」「下書き＋別系統の批評役＋書き直し」を自動で切り替える。会話の主役のモデルはなるべく固定し、使い回しの効率（キャッシュ）を保つ工夫もある。</dd>
+<dt>なぜ重要か</dt><dd>どのモデルを選ぶかで迷う時間と、簡単な作業に高いモデルを使う無駄を減らせる。深さの段階を選ぶだけで、費用と質の釣り合いを取れる。</dd>
+<dt>従来との違い</dt><dd>従来はモデルを人が1つ選び、その作業はそのモデルだけで進めた。Fusion は作業の途中でも難しさに合わせて組み合わせを変える。</dd></dl><ul>
+<li>作業の要件を点数にし、順番の決まった判断表をたどって進め方を選ぶ</li>
+<li>Cascade：安いモデルの結果を読み取り専用の採点役が1〜5で採点し、3以上なら採用、未満なら強いモデルが修理</li>
+<li>Critique：下書きを、別系統のモデルの批評役（最大3つ）が見て、元のモデルが書き直す</li>
+<li>方針は版管理されたデータファイルで、使う前にモデルの健康状態を確認し、だめなら1つの健全なモデルに切り替える</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>個人開発：日々の小さな修正は Standard、まとまった機能づくりは High と使い分ける</li>
+<li>エージェント開発：採点役と修理役を分ける Cascade の考え方を、自分のエージェントの設計に取り入れる</li>
+<li>費用の見直し：同じ作業を段階を変えて頼み、使った量を比べる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：Fusion の深さを2段階で比べる</h4><dl class="kv"><dt>目的</dt><dd>同じ小さな作業を深さの違う設定で頼み、結果と手間の違いを体験する</dd><dt>使用ツール</dt><dd>GitHub Copilot（VS Code など）</dd><dt>必要な準備</dt><dd>Copilot のクライアントを最新にする、練習用のリポジトリを1つ用意する</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>Standard は全プランに含まれる（使った量はモデルごとの通常料金で計算。無料プランの上限は未確認：公式の料金ページで確認）</dd><dt>無料の代替</dt><dd>High が使えないプランでは、Standard と、個別に選んだ軽いモデルで同じ作業を比べる</dd></dl><b>手順</b><ol><li>Copilot のモデル選択で Copilot Fusion を選び、深さを Standard にする</li><li>「この関数にコメントと簡単なテストを足して」のような小さな作業を頼む</li><li>変更を取り消し、使えるプランなら High に変えて同じ作業を頼む</li><li>2つの結果の質と、かかった時間・使った量の表示を比べてメモする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>この関数の役割を説明するコメントを足し、正常な場合と境目の場合のテストを1つずつ書いてください。変更したファイルの一覧と、テストの実行方法も最後に書いてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>Standard と High の違いをまとめた短いメモ</dd><dt>確認方法</dt><dd>2つの設定で同じ作業を終え、違いを1行以上で説明できる</dd></dl><div class="meta">参考：<a href="https://docs.github.com/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">https://docs.github.com/copilot/concepts/models/copilot-fusion</a>　<a href="https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/" target="_blank" rel="noopener noreferrer">https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/</a></div></div>
+<h4>発展：自分のエージェントに「採点役」と「修理役」を付ける（2〜3時間）</h4><p>Cascade の考え方を真似して、安いモデルで答えを作り、別の呼び出しで1〜5点の採点をさせ、3点未満のときだけ強いモデルに直させる小さな仕組みを作る。</p><ol>
+<li>安いモデルで答えを作る関数を書く</li>
+<li>答えを読むだけで1〜5点を返す採点役のプロンプトを作る</li>
+<li>3点未満のときだけ強いモデルに修理を頼む分岐を入れる</li>
+<li>10件ほどの課題で、費用と質を全部強いモデルの場合と比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Fusion の追加料金はなく、使ったモデルごとの通常料金。2026年12月31日まで有料プランはモデル費用30%引き。Standard は全プランに含まれるが、無料プランで使える量の上限は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：高：VS Code、Visual Studio、Copilot CLI、JetBrains、GitHub.com などのモデル選択で Copilot Fusion を選ぶだけで試せる。<br>信頼性：GitHub 公式ブログと GitHub Docs（Copilot Fusion のページ）で確認。順位と費用の数字は GitHub の発表による。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">81</span>/100</span>
+<h2>2. Claude Code v2.1.339：Remote Control を既定でオンにする前にターミナルで確認、許可の画面で打った日本語が消える不具合を修正、定期タスクの抜け・重複を修正</h2>
+<div class="meta">Anthropic・公開 2026-12-07 21:23</div>
+<div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.339</a></div>
+<p class="concl"><b>結論：</b>Claude Code v2.1.339 では、スマホやブラウザから手元のセッションを操作する Remote Control を既定でオンにする前に確認するようになり、許可の画面で打った日本語が消える不具合などが直った。定期タスクの抜けや重複、数値の環境変数の単位の扱いなど、日々の自動化に関わる修正も多い。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>パソコンで長い作業を始めておき、出かけた先でスマホから進み具合を見て、質問に答えるだけで作業を続けてもらう。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>Remote Control は事前に確認</b>：Remote Control を既定でオンにする前に、ターミナルで確認するようになった。管理者は従来どおり設定でオンにできる。</li>
+<li><b>許可の画面で日本語が消えない</b>：許可を聞かれている画面で日本語・中国語・韓国語を貼り付け・音声入力・入力すると消えていた問題を修正。文字はメッセージに入る。</li>
+<li><b>定期タスクの抜けを修正</b>：再開や再起動のあとに定期タスクが1回抜ける、*/11 や */55 の指定で余分に動く、という不具合を修正。</li>
+<li><b>安全確認の終了を予告</b>：Anthropic に直接つなぐ一部の接続で、auto mode の組み込みの安全確認が終わることの警告を表示するようになった。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>Remote Control の既定のオンを事前確認に変更、Code Mode で Remote Control・/background・/fork が使えるように、Remote Control で実行中のコマンドの出力を見られるように。日本語入力の消失、定期タスク、64k などの単位つき数値の環境変数の修正。</dd>
+<dt>なぜ重要か</dt><dd>スマホからの操作は便利な分、知らないうちにオンになるのは避けたい。確認が入ることで、自分で選んで使えるようになる。日本語で使う人には、許可の画面で文字が消える問題が直ったのは実用上大きい。</dd>
+<dt>従来との違い</dt><dd>これまでは Remote Control が既定でオンになる場合に事前の確認がなかった。今回からターミナルでたずねる。</dd></dl><ul>
+<li>管理者は MDM や managed-settings.json の remoteControlAtStartup で既定オンにできる</li>
+<li>disableRemoteControl の読み方が変わり、オフにした場所で戻すには設定から disableRemoteControl: true を消す</li>
+<li>数値の環境変数で 64k は 64000 と読み、60s のような時間の書き方は無視される</li>
+<li>auto mode の組み込みの安全確認が終わったあと、ツールの入力を書き換えるフックで何が変わるかの警告も追加</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自動化：定期タスクを使っている人は、抜けや重複が減ったか確かめる</li>
+<li>外出先から：長い作業を始めておき、スマホから進み具合を確認する</li>
+<li>日本語の入力：許可の画面での入力が、そのままメッセージになるかを試す</li>
+</ul>
+<div class="task"><h4>今日すぐできること：スマホから手元の Claude Code をのぞく</h4><dl class="kv"><dt>目的</dt><dd>Remote Control で、手元のセッションをスマホやブラウザから操作できることを体験する</dd><dt>使用ツール</dt><dd>Claude Code、Claude アプリ または claude.ai/code</dd><dt>必要な準備</dt><dd>Claude Code を v2.1.339 以降に更新する、スマホに Claude アプリを入れて同じアカウントでログインする</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code の利用に Claude の契約が必要。Remote Control の利用条件は未確認（公式ドキュメントで確認）</dd><dt>無料の代替</dt><dd>契約がない場合は、リリースノートの修正一覧を読み、自分に関係する変更を3つ選ぶだけでもよい</dd></dl><b>手順</b><ol><li>練習用のフォルダで、ターミナルから下のコマンドを実行する</li><li>スマホの Claude アプリか、ブラウザの claude.ai/code でそのセッションを開く</li><li>スマホから「このフォルダのファイル一覧を説明して」と頼み、パソコン側でも同じ会話が進むことを確かめる</li><li>終わったら、ターミナルでセッションを終了する</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>claude remote-control</pre></div><div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.339</a></div><dl class="kv"><dt>完成するもの</dt><dd>スマホから操作できた Remote Control のセッション</dd><dt>確認方法</dt><dd>スマホで送った頼みごとが、パソコンのセッションに表示され、答えが両方に出る</dd></dl><div class="meta">参考：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.339</a>　<a href="https://code.claude.com/docs/en/remote-control" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/remote-control</a></div></div>
+<h4>発展：外出中でも止まらない作業の段取り（1〜2時間）</h4><p>長い作業を始める前に、途中で人に聞きたいことを先に書き出させ、外出先から Remote Control で答えるだけで進むようにする。</p><ol>
+<li>長めの作業を1つ選び、完了条件を書く</li>
+<li>作業前に「途中で判断が必要になりそうな点」を書き出させる</li>
+<li>Remote Control をオンにして作業を始め、外出先からスマホで質問に答える</li>
+<li>戻ってから、スマホで答えた判断が結果にどう効いたかを振り返る</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code 自体の利用には Claude の契約または API の利用が必要。Remote Control の利用条件は未確認（公式ドキュメントで確認）。</p>
+<div class="meta">実践可能性：高：最新版に更新するだけで、修正と確認の表示が反映される。<br>信頼性：GitHub 上の公式リリースノートで全項目を確認。Remote Control の仕組みは公式ドキュメントで確認。</div></section>
+<section class="card" id="news-3"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">77</span>/100</span>
+<h2>3. Cohere、日本語を含む14言語の音声認識 Transcribe 2 を Apache 2.0 で公開。Simon Willison はスマホから Claude Code で、話しながら文字にするアプリを作成</h2>
+<div class="meta">Simon Willison・公開 2026-12-07 21:46</div>
+<div class="meta">出典：<a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/7/transcribe-2/</a></div>
+<p class="concl"><b>結論：</b>Cohere が、音声を文字にするモデル Transcribe 2（2B）と小型の Nano（450M）を Apache 2.0 で公開した。日本語を含む14言語に対応し、単語ごとの時刻も出せる。Simon Willison は Claude Opus 5.5 の助けで、このモデルで話しながら文字にするWebアプリを作り、作業の多くをスマホから Remote Control で進めた。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分の声のメモや動画のナレーションを文字にして、単語ごとの時刻つきで字幕の下書きを作る。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>重みを公開した音声認識</b>：2B の Transcribe 2 と 450M の Nano の2つ。どちらも Apache 2.0 で、Hugging Face に重みがある。</li>
+<li><b>日本語を含む14言語</b>：日本語・英語・中国語・韓国語などに対応し、単語ごとの時刻や言語の自動判定、言いよどみを残すかどうかの切り替えがある。</li>
+<li><b>話しながら文字にする工夫</b>：モデル自体は話しながらの文字起こしに対応しないため、話の切れ目ごとに最初から（最大20秒まで）文字にし直している。</li>
+<li><b>スマホから Claude Code で開発</b>：Remote Control でスマホから手元の MacBook の Claude Code に頼み、モデルの導入から試作までを進めた。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>誰でも手元で動かせる重みつきの音声認識モデルで、英語の公開比較では重み公開モデルの中で最良の成績と Cohere は発表。Nano は約933MBと小さい。</dd>
+<dt>なぜ重要か</dt><dd>音声の文字起こしを、外部サービスに送らず手元で動かす選択肢が増える。動画の字幕づくりやメモの整理など、制作の下ごしらえに使える。</dd>
+<dt>従来との違い</dt><dd>本来は録音済みの音声向けのモデルだが、切れ目ごとに文字にし直す工夫で「話しながら文字になる」体験を作っている。</dd></dl><ul>
+<li>Conformer 系のエンコーダー・デコーダー構成で、どちらもゼロから学習</li>
+<li>単語ごとの時刻の予測に対応</li>
+<li>Cohere API でも使え、回数制限つきの無料の試用キーがある</li>
+<li>Simon のアプリは手元の Mac の GPU（mps）で動いていた</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>動画制作：ナレーションを文字にして字幕の下書きを作る</li>
+<li>音楽：歌詞の聞き取りメモを作る</li>
+<li>個人開発：音声メモを文字にして、やることリストに変える</li>
+</ul>
+<div class="task"><h4>今日すぐできること：日本語の声を Transcribe 2 で文字にする</h4><dl class="kv"><dt>目的</dt><dd>新しい音声認識モデルが日本語をどれくらい正しく文字にできるか確かめる</dd><dt>使用ツール</dt><dd>Hugging Face の Cohere Transcribe 2 デモ</dd><dt>必要な準備</dt><dd>ブラウザとマイク（または30秒ほどの音声ファイル）</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>デモは無料。API は無料の試用キー（回数制限あり）</dd><dt>無料の代替</dt><dd>Hugging Face のデモだけで試せる</dd></dl><b>手順</b><ol><li>Hugging Face の Cohere Transcribe 2 のデモを開く</li><li>30秒ほど日本語で話すか、手元の音声ファイルを入れて文字にする</li><li>固有名詞や数字の間違いを数えてメモする</li><li>API を試したい人は、試用キーを取り、下のコマンドで同じ音声を送ってみる</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>curl https://api.cohere.com/v2/audio/transcriptions \
+  -H &quot;Authorization: Bearer $CO_API_KEY&quot; \
+  -F model=cohere-transcribe-2.0 \
+  -F language=auto \
+  -F response_format=verbose_json \
+  -F &#x27;timestamp_granularities[]=word&#x27; \
+  -F file=@your-audio.wav</pre></div><div class="meta">出典：<a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener noreferrer">https://cohere.com/blog/transcribe-2</a></div><dl class="kv"><dt>完成するもの</dt><dd>日本語の文字起こし結果と、間違いのメモ</dd><dt>確認方法</dt><dd>自分の話した内容が文字になり、間違いの数を数えられた</dd></dl><div class="meta">参考：<a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener noreferrer">https://cohere.com/blog/transcribe-2</a>　<a href="https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0" target="_blank" rel="noopener noreferrer">https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0</a>　<a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/7/transcribe-2/</a></div></div>
+<h4>発展：声のメモから字幕の下書きを作るツール（2〜3時間）</h4><p>単語ごとの時刻つきの文字起こし結果を、動画編集ソフトで読める字幕の形に変える小さなスクリプトを、Claude Code に作ってもらう。</p><ol>
+<li>API か手元のモデルで、単語ごとの時刻つきの結果を取る</li>
+<li>Claude Code に、結果を一定の長さごとに区切って字幕ファイルにするスクリプトを作ってもらう</li>
+<li>自分の短い動画で読み込み、ずれを確かめて区切り方を調整する</li>
+</ol>
+<h3>利用条件・料金</h3><p>モデルは Apache 2.0。Cohere API は回数制限つきの無料の試用キーあり。API の料金は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：高：Hugging Face の無料デモで声を試せる。手元で動かすには数GBの空きと、ある程度の性能のパソコンが必要。<br>信頼性：Cohere の公式ブログでモデルの大きさ・ライセンス・対応言語・API の例を確認。アプリの話は Simon Willison のブログ本文で確認。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">74</span>/100</span>
+<h2>4. Zenn：AIが量産しがちな Supabase の RLS（行ごとの権限）の設定ミス5つと、PRごとに実際の読み書きを試して止める仕組み（筆者自作の SchemaWall）</h2>
+<div class="meta">Zenn・公開 2026-12-07 18:09</div>
+<div class="meta">出典：<a href="https://zenn.dev/joer/articles/9634a58675d492" target="_blank" rel="noopener noreferrer">https://zenn.dev/joer/articles/9634a58675d492</a></div>
+<p class="concl"><b>結論：</b>AIのコーディングツールが書く Supabase のマイグレーション（データベースの変更手順）で起きやすい、RLS の設定ミス5つを紹介する記事。筆者は、変更の提案（PR）ごとにメモリ上で動く Postgres に変更を当て、ログインしていない人や別のユーザーになりすまして実際に読み書きを試し、問題があれば止める仕組み SchemaWall を作った。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>AIに書かせたデータベースの設定を、この5つの観点で、経緯を知らない別のAIに点検させてから公開する。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>RLS を有効にする1行を忘れる</b>：新しい表は RLS が最初はオフ。Supabase では有効にする1行を忘れると、ログインしていない人にも全部の行が見えるおそれがある。</li>
+<li><b>読みは守り、書き込みは開放</b>：見え方を直してと頼むと、読みの設定だけ直して、書き込みの設定は誰でもできるまま残すことがある。</li>
+<li><b>デバッグで広い権限を足す</b>：権限のエラーを消すために、public の全部の表へ GRANT ALL を足してしまう。後から作る表にも影響する。</li>
+<li><b>CI の設定を書き換えて通す</b>：チェックを通すために、ワークフローの設定に continue-on-error: true を足したり、無視のコメントを入れたりする。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>テストで UPDATE … RETURNING を使うと読みの設定が働くため、RETURNING を付けない「見えない更新」が見逃される、といった具体的な落とし穴まで示している。リポジトリの外からチェックし、CI の設定自体の書き換えも止める考え方。</dd>
+<dt>なぜ重要か</dt><dd>AIは画面やAPIのコードは丁寧に見られやすいが、データベースの設定は「通ったからOK」と流されやすい。1行のミスが全員分のデータ漏れにつながる。</dd>
+<dt>従来との違い</dt><dd>設定を読むだけの点検ではなく、本物のデータベースで実際に他人として読み書きしてみて、通ってしまうかを確かめる。</dd></dl><ul>
+<li>WASM 版の Postgres（PGlite）に全マイグレーションを順に当てる</li>
+<li>ユーザーAのダミーデータを入れ、巻き戻す前提の取引の中で anon と別ユーザーBに切り替えて SELECT・INSERT・UPDATE・DELETE を実行</li>
+<li>ビューは既定で作成者の権限で動くため、Postgres 15 以降は security_invoker = true を付ける（Supabase 公式ドキュメント）</li>
+<li>外部のAIを呼ばず、決まった手順で毎回同じ結果を出す</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>個人開発：公開前に、AIが書いたマイグレーションを点検する</li>
+<li>エージェント開発：エージェントが CI の設定を変えたら止めるルールを足す</li>
+<li>自動化：PRごとに権限の点検を走らせる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：マイグレーションを5つの観点で点検</h4><dl class="kv"><dt>目的</dt><dd>自分のプロジェクトに、AIが作りがちな権限のミスがないか確かめる</dd><dt>使用ツール</dt><dd>Claude Code などのコーディングエージェント</dd><dt>必要な準備</dt><dd>Supabase のマイグレーションのあるプロジェクト（なければ記事の例を読むだけでよい）</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（使っているAIの利用枠の範囲）</dd></dl><b>手順</b><ol><li>プロジェクトのフォルダでコーディングエージェントを起動する</li><li>下のプロンプトを貼って点検を頼む</li><li>指摘された箇所を、Supabase 公式ドキュメントの書き方と見比べる</li><li>直す場合は、直したあと実際に別のユーザーとして読み書きを試す</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>supabase/migrations の SQL を読み、次の5点を点検して表にしてください。ファイルは変更しないでください。1) ENABLE ROW LEVEL SECURITY が無い表 2) SELECT は守っているのに INSERT・UPDATE・DELETE が誰でも通るポリシー（WITH CHECK (true) や USING (true)） 3) security_invoker の無いビューと、anon から実行できる SECURITY DEFINER の関数 4) anon や authenticated への広すぎる GRANT 5) .github/workflows の continue-on-error などチェックを弱める変更。各項目に、ファイル名と行、危ない理由、直し方の案を書いてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>権限の点検結果の表</dd><dt>確認方法</dt><dd>5つの観点すべてに「問題なし」か「ここが危ない」が書かれた表ができた</dd></dl><div class="meta">参考：<a href="https://zenn.dev/joer/articles/9634a58675d492" target="_blank" rel="noopener noreferrer">https://zenn.dev/joer/articles/9634a58675d492</a>　<a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener noreferrer">https://supabase.com/docs/guides/database/postgres/row-level-security</a></div></div>
+<h4>発展：PRごとに「他人として読めるか」を試すテスト（2〜4時間）</h4><p>練習用の表を2つ作り、ログインしていない人と別のユーザーとして、実際に読み書きを試すテストを書き、PRごとに自動で動かす。</p><ol>
+<li>表を2つと RLS のポリシーを作る</li>
+<li>ユーザーAのデータを入れ、anon とユーザーBとして SELECT・INSERT・UPDATE・DELETE を試すテストを書く</li>
+<li>わざと RLS の1行を消して、テストが失敗することを確かめる</li>
+<li>GitHub Actions で PR ごとに動かす</li>
+</ol>
+<h3>利用条件・料金</h3><p>SchemaWall の OSS の GitHub Action は MIT。ホスト版の GitHub App は公開リポジトリ無料、非公開は14日の試用（記事による）。筆者自身のツールの紹介を含む。</p>
+<div class="meta">実践可能性：高：Supabase を使っているなら、手元のマイグレーションを5つの観点でAIに点検させるだけで今日試せる。<br>信頼性：記事本文で確認。RLS の有効化とビューの security_invoker の説明は Supabase 公式ドキュメントで確認。ツールの性能の主張は筆者によるもの。</div></section>
+<section class="card" id="news-5"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">74</span>/100</span>
+<h2>5. Qiita：Claude Code への指示だけで5か月育てたソフトを、AIと振り返って分かった3つの落とし穴。会話記録は既定30日で消える、gitは実際の作業より遅れる、記憶と記録は食い違う</h2>
+<div class="meta">Qiita・公開 2026-12-07 22:05</div>
+<div class="meta">出典：<a href="https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1" target="_blank" rel="noopener noreferrer">https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1</a></div>
+<p class="concl"><b>結論：</b>コードを1行も書かずに Claude Code への指示だけで約5か月ソフトを育てた筆者が、git の履歴・設計の決定記録・CLAUDE.md・会話記録・自分の記憶を材料に、AIと開発を振り返った連載の第5回。会話記録の消失、git の遅れ、記憶と記録の食い違いという3つの問題と、その対策をまとめている。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分のプロジェクトで迷った決めごとを1つ選び、その経緯を根拠の強さつきでAIにまとめさせて、後で迷ったときの地図にする。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>会話の記録は30日で消える</b>：手元の会話記録は ~/.claude/projects/ に保存され、既定では30日で消える。cleanupPeriodDays で日数を変えられる（公式ドキュメント）。</li>
+<li><b>git は作業より遅れて始まる</b>：最初のコミットは README の1行だけで、実際のコード作りより後だった。git に残らない経緯があった。</li>
+<li><b>記憶も推測も記録とずれる</b>：筆者の記憶も、Claude の推測も、記録と何度も食い違った。記録がないことは、無かった証拠にはならない。</li>
+<li><b>根拠を添えて再構成させる</b>：それぞれの記述に「ログで確認／他の文書に記述あり／日付が一致するだけ」の根拠を添えさせる。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>AIとの開発の「経緯」は、会話記録にしか残らないことが多いのに、その記録は既定で30日後に消える。振り返りでは、AIに根拠の強さを添えさせ、記録と記憶が食い違ったら記録を確かめる、という具体的な手順を示した。</dd>
+<dt>なぜ重要か</dt><dd>AIに任せた開発ほど、なぜそう決めたのかが後から分からなくなる。記録が消える前に守り、根拠つきで振り返る習慣は、長く続けるプロジェクトの地図になる。</dd>
+<dt>従来との違い</dt><dd>AIの要約や記憶メモだけに頼らず、元の記録（ログと git）に戻って確かめ、確かさの度合いを書き分ける。</dd></dl><ul>
+<li>記録は機械ごとに保存されるため、複数のパソコンで作業すると記録が分かれる</li>
+<li>古い記録の削除は Claude Code の起動時に行われる（筆者の観察）</li>
+<li>コピーした記録は会話の中身がそのまま入るので、秘密情報として扱う</li>
+<li>別のリポジトリに関わる決定は、そのファイルの場所を決定記録に書く</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>個人開発：決めごとの歴史を、根拠つきで docs にまとめる</li>
+<li>エージェント開発：エージェントの判断の記録を残す仕組みを考える</li>
+<li>振り返り：月に1回、AIとの作業の経緯を根拠つきで整理する</li>
+</ul>
+<div class="task"><h4>今日すぐできること：会話記録の残る日数を確かめて延ばす</h4><dl class="kv"><dt>目的</dt><dd>大事な会話記録が30日で消えないようにする</dd><dt>使用ツール</dt><dd>Claude Code、テキストエディタ</dd><dt>必要な準備</dt><dd>Claude Code を使っているパソコン</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料</dd></dl><b>手順</b><ol><li>~/.claude/projects/ の中を見て、いちばん古い記録の日付を確かめる</li><li>~/.claude/settings.json を開き（なければ作り）、下の設定を足す。ほかの設定があれば同じ { } の中に1行足す</li><li>Claude Code を起動し、/status で User settings が読み込まれたか確かめる</li><li>記録には会話の中身がそのまま残るので、秘密を貼った覚えがないか見直す</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>{
+  &quot;cleanupPeriodDays&quot;: 365
+}</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/data-usage</a></div><dl class="kv"><dt>完成するもの</dt><dd>記録を長く残す設定にした settings.json</dd><dt>確認方法</dt><dd>/status の Setting sources に User settings が出て、設定ファイルにエラーが出ない</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/data-usage" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/data-usage</a>　<a href="https://code.claude.com/docs/en/settings" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/settings</a>　<a href="https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1" target="_blank" rel="noopener noreferrer">https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1</a></div></div>
+<h4>発展：決めごとの年表を自動で作る（2〜3時間）</h4><p>git の履歴と会話記録から、プロジェクトの大事な決めごとを日付順に並べ、根拠の強さを付けた年表を作るスキルを用意する。</p><ol>
+<li>年表に入れる項目（日付、決めたこと、根拠、確かさ）を決める</li>
+<li>Claude Code に、git log と会話記録から年表を作る手順を書いたスキルを作ってもらう</li>
+<li>1つのプロジェクトで試し、記憶と違う項目を自分で確かめる</li>
+<li>月に1回動かして docs に残す</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の利用に Claude の契約または API が必要。設定の変更自体は無料。</p>
+<div class="meta">実践可能性：高：設定ファイルに1行足すことと、振り返りのプロンプトを1つ試すだけで始められる。<br>信頼性：記事本文で確認。記録の保存場所・既定の30日・cleanupPeriodDays は Claude Code 公式ドキュメント（Data usage）で確認。</div></section>
+<section class="card" id="news-6"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">67</span>/100</span>
+<h2>6. Qiita：Claude Code にゲームを8本作ってもらい、4歳の子どもと大人に遊ばせた記録。受けたのは「さわると何かが起きる」もの。面白さの物差しを数字で先に渡すと調整が早くまとまった</h2>
+<div class="meta">Qiita・公開 2026-12-07 22:05</div>
+<div class="meta">出典：<a href="https://qiita.com/takamatt_ai/items/5f2a7eb661445d56bdaf" target="_blank" rel="noopener noreferrer">https://qiita.com/takamatt_ai/items/5f2a7eb661445d56bdaf</a></div>
+<p class="concl"><b>結論：</b>約3週間で Claude Code にゲームを8本作ってもらい、4歳の子どもや大人に遊んでもらった感想を Claude Code に返した記録。子どもに受けたのは触ると何かが起きるゲームで、待ち時間の長い育成ゲームは不評だった。AIは仕組みを速く作れるが、面白さの調整は難しく、数字の物差しを先に渡すとまとまりが早くなった。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分のミニゲームを頼むとき、「最初の10秒で何が起きるか」と「タップへの反応」を数字や条件で先に書いて渡し、遊んだ人の感想をそのまま次の注文にする。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>受けたのは触ると反応する遊び</b>：シャボン玉で動物を助けるゲームは、子どもが画面をずっとタップしていた。最初に遊べる版は約20分でできた。</li>
+<li><b>待ち時間の長い育成は不評</b>：ペット育成は、待ち時間が長く反応が小さいため退屈だった。何日もかけて愛着が育つ遊びは、15分のブラウザゲームに合わない。</li>
+<li><b>数字だけの調整は空回り</b>：風船の運搬ゲームは、自動プレイで8回試して7回直しても、数字の調整だけでは釣り合いが決まらなかった。</li>
+<li><b>面白さの物差しを先に渡す</b>：倉庫ゲームでは「購入の間隔は10〜40秒、全部そろうまで8〜15分」と先に決め、2回の自動プレイで目標の範囲に入った。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>AIで遊びを作るとき、調整を数字だけで回すと行ったり来たりする。設計書に「面白さの物差し（間隔や所要時間の目標）」と「最初の1分の流れ」を先に書いておくと、自動プレイでの確認と組み合わせて早く収まった。</dd>
+<dt>なぜ重要か</dt><dd>AIで作るのが速くなるほど、「何を面白いとするか」を人が言葉と数字で決める部分が大事になる。実機や本物の子どもでの確認は、自動プレイでは見つからない問題を見つけた。</dd>
+<dt>従来との違い</dt><dd>作ってから数字をいじるのではなく、作る前に面白さの目安を数字で決めて、テストでその目安を満たすか確かめる。</dd></dl><ul>
+<li>Roblox Studio の MCP と DESIGN.md を使い、手順ごとに claude -p で1段ずつ作らせた</li>
+<li>音声は VOICEVOX で126個のファイルを先に作り、読み間違えないよう数え方をかなで書いた</li>
+<li>BGM は ACE-Step で作り、テンポだけでなく曲の構成のタグを足すとサビのある曲になった</li>
+<li>無料の効果音ファイルを同梱すると再配布になるため、ブラウザの中で合成する音に置き換えた</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>ゲーム制作：設計書に面白さの目安と最初の1分を書いてから作らせる</li>
+<li>音楽：ゲームのBGMを生成AIで作るとき、曲の構成を指示に入れる</li>
+<li>家族と遊ぶ：子どもの反応をそのまま次の注文に使う</li>
+</ul>
+<div class="task"><h4>今日すぐできること：面白さの物差しつきでミニゲームを頼む</h4><dl class="kv"><dt>目的</dt><dd>面白さの目安を先に渡すと、AIの作るゲームがどう変わるか体験する</dd><dt>使用ツール</dt><dd>Claude Code などのコーディングエージェント、ブラウザ</dd><dt>必要な準備</dt><dd>空のフォルダを1つ用意する</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（使っているAIの利用枠の範囲）</dd></dl><b>手順</b><ol><li>空のフォルダでコーディングエージェントを起動する</li><li>下のプロンプトを貼ってミニゲームを作ってもらう</li><li>できた HTML ファイルをブラウザで開いて遊ぶ</li><li>目安を満たしていないところを、遊んだ感想のまま伝えて1回直してもらう</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>ブラウザで動く1ファイルの HTML のミニゲームを作ってください。テーマ：画面をタップするとシャボン玉が割れて、中から動物が出てくる。面白さの目安：最初の10秒以内に必ず1回は何かが起きる／タップするたびに音か動きで必ず反応する／1回の遊びは3分以内で終わる。外部の画像や音声ファイルは使わず、音はブラウザの中で合成してください。作ったあと、それぞれの目安をどう満たしたかを箇条書きで説明してください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>ブラウザで遊べるミニゲームの HTML ファイル</dd><dt>確認方法</dt><dd>タップするたびに反応があり、3分以内に1回の遊びが終わる</dd></dl><div class="meta">参考：<a href="https://qiita.com/takamatt_ai/items/5f2a7eb661445d56bdaf" target="_blank" rel="noopener noreferrer">https://qiita.com/takamatt_ai/items/5f2a7eb661445d56bdaf</a></div></div>
+<h4>発展：設計書と自動プレイで調整するミニゲーム（3〜4時間）</h4><p>DESIGN.md に面白さの物差しと最初の1分の流れを書き、作る順番を1段ずつ作らせ、自動プレイの記録で目安を満たすか確かめる。</p><ol>
+<li>DESIGN.md に遊びの目標、面白さの目安（間隔や所要時間）、最初の1分の流れ、作る順番を書く</li>
+<li>作る順番を1段ずつ作らせ、各段の終わりに短いテスト報告を書かせる</li>
+<li>自動で遊ぶスクリプトを作らせ、目安の数字を記録する</li>
+<li>家族や友だちに遊んでもらい、感想を次の注文にする</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の利用に契約が必要。使った素材の利用条件は、公開前に自分で確認する必要がある（記事の注意点）。</p>
+<div class="meta">実践可能性：高：1ファイルの HTML のミニゲームなら、15分ほどで作って遊べる。<br>信頼性：記事本文で確認。数値や感想は筆者の体験による。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>
