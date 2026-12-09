@@ -1,0 +1,442 @@
+{
+ "date": "2026-12-02",
+ "made_at": "2026-12-02T07:16:14",
+ "seconds": 454.628,
+ "tts": {
+  "provider": "azure",
+  "chars": 5152,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 54,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 6,
+   "sec": 6.8
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.1
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.1
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 10.6
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 3,
+   "sec": 0.1
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 9,
+   "sec": 0.3
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.8
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.6
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 2.5
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.8
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.7
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.1
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.8
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 5,
+   "sec": 0.0
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.4
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.9
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.6
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.0
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.3
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_c13aec133d",
+   "fetched": true,
+   "scores": {
+    "practice": 32,
+    "novelty": 13,
+    "reliability": 25,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "手元の /code-review が REVIEW.md を読むようになり、今日すぐ試せる一次情報。"
+  },
+  {
+   "candidate_id": "c_8ce253a3f8",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 17,
+    "reliability": 23,
+    "relevance": 17
+   },
+   "selected": true,
+   "reason": "Apache 2.0 で公開された調べもの用エージェントで、練習用の環境で育てる方法が新しい。"
+  },
+  {
+   "candidate_id": "c_9481c9bad7",
+   "fetched": true,
+   "scores": {
+    "practice": 27,
+    "novelty": 13,
+    "reliability": 23,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "モデルを変えず設定だけでエージェントを改善した具体的な3つの工夫と数値がある。"
+  },
+  {
+   "candidate_id": "c_34ec4dcd72",
+   "fetched": true,
+   "scores": {
+    "practice": 29,
+    "novelty": 9,
+    "reliability": 17,
+    "relevance": 17
+   },
+   "selected": true,
+   "reason": "AI間の引き継ぎ文書の項目が具体的で、今日から真似できる。"
+  },
+  {
+   "candidate_id": "c_a358b1be04",
+   "fetched": true,
+   "scores": {
+    "practice": 27,
+    "novelty": 11,
+    "reliability": 19,
+    "relevance": 17
+   },
+   "selected": true,
+   "reason": "スキル一覧の上限という公式仕様を実験で確かめ、配布時の対策まで示している。"
+  },
+  {
+   "candidate_id": "c_6b9160deed",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 8,
+    "reliability": 22,
+    "relevance": 14
+   },
+   "selected": true,
+   "reason": "動画制作ツールにエージェント向けの指示文と文字起こしのスキルが加わったAI関連の更新。"
+  },
+  {
+   "candidate_id": "c_a65115cf95",
+   "fetched": true,
+   "scores": {
+    "practice": 25,
+    "novelty": 9,
+    "reliability": 17,
+    "relevance": 19
+   },
+   "selected": false,
+   "reason": "内容は良いが範囲が広い総まとめで、今日は REVIEW.md の一次情報を優先した。"
+  },
+  {
+   "candidate_id": "c_ca89ad2677",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 8,
+    "reliability": 15,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "実測は丁寧だが特定サービスの予備利用の話で、無料枠の条件を公式で確認できていない。"
+  },
+  {
+   "candidate_id": "c_f95a414dae",
+   "fetched": true,
+   "scores": {
+    "practice": 17,
+    "novelty": 8,
+    "reliability": 22,
+    "relevance": 14
+   },
+   "selected": false,
+   "reason": "JetBrains 利用者向けの更新で、変更点の説明が少ない。"
+  },
+  {
+   "candidate_id": "c_f8eab44f34",
+   "fetched": true,
+   "scores": {
+    "practice": 8,
+    "novelty": 13,
+    "reliability": 19,
+    "relevance": 13
+   },
+   "selected": false,
+   "reason": "専用ハードウェアの話で個人は試せず、記事内の数値にも食い違いがある。"
+  },
+  {
+   "candidate_id": "c_22383b6ebf",
+   "fetched": true,
+   "scores": {
+    "practice": 13,
+    "novelty": 11,
+    "reliability": 21,
+    "relevance": 11
+   },
+   "selected": false,
+   "reason": "発表が多岐にわたり、多くはこれから提供される予定のもの。"
+  },
+  {
+   "candidate_id": "c_982c31265a",
+   "fetched": true,
+   "scores": {
+    "practice": 9,
+    "novelty": 15,
+    "reliability": 17,
+    "relevance": 11
+   },
+   "selected": false,
+   "reason": "オープンなモデルだが、ページに入手方法やライセンスが書かれていない。"
+  },
+  {
+   "candidate_id": "c_11cdfbad29",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 11,
+    "reliability": 15,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "面白い道具だが、今日は実践コーナーの本数と発表元の偏りを考えて見送り。"
+  },
+  {
+   "candidate_id": "c_806a7ddd10",
+   "fetched": true,
+   "scores": {
+    "practice": 13,
+    "novelty": 4,
+    "reliability": 15,
+    "relevance": 11
+   },
+   "selected": false,
+   "reason": "個人用の小さな道具の紹介で、AIの技術的な新しさは少ない。"
+  },
+  {
+   "candidate_id": "c_4d5fa69e80",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 0,
+    "reliability": 0,
+    "relevance": 0
+   },
+   "selected": false,
+   "reason": "リリースノート本文が読み込めず内容を確認できなかった。"
+  },
+  {
+   "candidate_id": "c_a404d4615f",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 0,
+    "reliability": 0,
+    "relevance": 0
+   },
+   "selected": false,
+   "reason": "前回の放送で扱ったため除外。"
+  },
+  {
+   "candidate_id": "c_84f3da1eb6",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 0,
+    "reliability": 0,
+    "relevance": 0
+   },
+   "selected": false,
+   "reason": "1つのモデルの提供終了のお知らせで、実践への応用が少ない。"
+  },
+  {
+   "candidate_id": "c_8b5c671d2f",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 0,
+    "reliability": 0,
+    "relevance": 0
+   },
+   "selected": false,
+   "reason": "大企業向けのクラウド計算資源の話で個人には遠い。"
+  },
+  {
+   "candidate_id": "c_50726fb210",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 0,
+    "reliability": 0,
+    "relevance": 0
+   },
+   "selected": false,
+   "reason": "試験版の番号だけで、変更内容の説明がない。"
+  },
+  {
+   "candidate_id": "c_a20805e4e2",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 0,
+    "reliability": 0,
+    "relevance": 0
+   },
+   "selected": false,
+   "reason": "二次的な比較記事で、今日は一次情報を優先した。"
+  }
+ ],
+ "warnings": []
+}

@@ -1,0 +1,767 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-09",
+ "title": "AIに任せる前に、決めることと止める仕組み",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。十二月九日、水曜日の放送です。",
+   "show": "AI Discovery & Build Radio 12月9日(水)"
+  },
+  {
+   "say": "今日いちばん大事なのは、AIに作業を任せる前に、人が決めることと、機械で止める仕組みを用意しておく、という話です。",
+   "show": "任せる前に「決めること」と「止める仕組み」"
+  },
+  {
+   "say": "アプリを作って、アップストアの審査に出した人の記録から、そのコツを今日の実験にします。",
+   "show": "App Store 公開の記録から今日の実験へ"
+  },
+  {
+   "say": "ほかに、クロードコードの新しい版、アマゾンの大きな公開AI、グーグルの新しい画像AIも紹介します。",
+   "show": "Claude Code／Amazon Ergo／Nano Banana 3"
+  }
+ ],
+ "news": [
+  {
+   "label": "Claude Code v2.1.340",
+   "points": [
+    "ファイル移動に毎回確認",
+    "自動実行は許可ルールが必要",
+    "Windowsの記号の扱いが変更",
+    "貼り付けや文字化けを修正"
+   ],
+   "details": [
+    "編集を自動で認める accept edits モードでも、mv（ファイルを移すコマンド）の前に毎回確認するようになった。",
+    "人がいない自動実行（headless・バックグラウンド・定期実行）でこのモードを使う場合は、Bash(mv *) のような許可ルールが必要。",
+    "Windows の Bash コマンドでのバックスラッシュの扱いが Git Bash と同じに。バックスラッシュが2つ続く手順は見直すよう案内されている。",
+    "続けて2回貼り付けると文章が消える不具合や、英語以外の文字の一部が化ける不具合が直った。"
+   ],
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+   "lines": [
+    {
+     "say": "まずは、クロードコードの新しい版、ツー ポイント ワン ポイント サンビャクヨンジュウです。",
+     "show": "Claude Code v2.1.340"
+    },
+    {
+     "say": "ひとことで言うと、ファイルを移す操作に確認が入るなど、安全側の変更と、不具合の修正がたくさん入りました。",
+     "show": "安全側の変更と多数の不具合修正"
+    },
+    {
+     "say": "クロードコードは、指示すると自分で手順を考えて、プログラムを書いてくれるAIの道具です。",
+     "show": "Claude Code＝自分で手順を考えるAIの道具"
+    },
+    {
+     "say": "編集を自動で認める設定でも、ファイルを移すコマンドは、毎回確認されるようになりました。",
+     "show": "accept edits モードでも mv は毎回確認"
+    },
+    {
+     "say": "人がいない自動実行でこの設定を使っている人は、許可のルールを足す必要があります。",
+     "show": "自動実行では許可ルールが必要"
+    },
+    {
+     "say": "ウィンドウズでは、バックスラッシュという記号の扱いが変わったので、手順書の見直しが案内されています。",
+     "show": "Windows：バックスラッシュの扱いを変更"
+    },
+    {
+     "say": "続けて貼り付けた文章が消えたり、英語以外の文字が一部化けたりする不具合も直りました。",
+     "show": "貼り付けの消失・文字化けを修正"
+    },
+    {
+     "say": "たとえば、毎晩動かしている自動の作業があれば、更新後に一度手で動かして、止まらないか見ておくと安心ですね。",
+     "show": "自動の作業は更新後に一度試す"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+    "title": "Release v2.1.340 · anthropics/claude-code",
+    "site": "GitHub",
+    "description": "What's changed\n\nAdded lockedEffortLevel to managed settings, so admins can lock the effort level for their organization\nAdded Google sign-in in /login for organizations that use Vertex AI and are m...",
+    "image": "https://opengraph.githubassets.com/2dd9a837df24ae4751eac8dfcb37990f972e3a0ad722103c3e3e425e389202a8/anthropics/claude-code/releases/tag/v2.1.340",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "news",
+   "idea": "毎晩動かしている自動の作業があれば、更新した後に一度だけ手で動かして、ファイルの移動の確認で止まらないかを見ておくと安心です。",
+   "guide": "guides/2026-12-09.html#news-1"
+  },
+  {
+   "label": "Amazon Ergo を速く動かす",
+   "points": [
+    "中身を公開したコーディングAI",
+    "とても長い文章を覚えられる",
+    "一部の担当だけが働く設計",
+    "個人はクラウド経由が現実的"
+   ],
+   "details": [
+    "Amazon Ergo は、プログラム作りと長く続くエージェントの作業向けに作られた、重みを公開したモデル。",
+    "一度に扱える文章の量は最大100万トークン。",
+    "全体は1.1兆パラメータだが、文字ごとに256の担当のうち8つ（と共通の1つ）だけが働くので、計算は全体の約5%で済む。",
+    "最小の版でもファイルは626GB。個人は Amazon Bedrock から使った分だけ払う形で使える。"
+   ],
+   "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+   "lines": [
+    {
+     "say": "次は、アマゾンが公開した大きなAI、エルゴの話です。",
+     "show": "Amazon Ergo"
+    },
+    {
+     "say": "結論から言うと、プログラム作りが得意なAIの中身を、アマゾンが誰でもダウンロードできる形で公開しています。",
+     "show": "コーディング向けAIの中身を公開"
+    },
+    {
+     "say": "そして今回、エヌビディアが、このAIを自社の最新の機械で速く動かす工夫を紹介しました。",
+     "show": "NVIDIA が高速に動かす工夫を紹介"
+    },
+    {
+     "say": "エルゴは、とても長い文章を一度に覚えておけるのが特徴です。",
+     "show": "最大100万トークンを扱える"
+    },
+    {
+     "say": "中には専門の担当がたくさんいて、文字ごとに一部の担当だけが働くので、大きさのわりに計算が少なく済みます。",
+     "show": "256の担当のうち一部だけが働く"
+    },
+    {
+     "say": "ただし、ファイルは小さい版でも六百ギガバイト以上あり、家のパソコンで動かすのは現実的ではありません。",
+     "show": "最小でも626GB"
+    },
+    {
+     "say": "個人で試すなら、アマゾンのクラウドから、使った分だけ払う形で呼び出せます。",
+     "show": "Amazon Bedrock で従量課金"
+    }
+   ],
+   "link": {
+    "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+    "title": "Scale Coding Agents with Amazon Ergo on NVIDIA Vera Rubin and NVIDIA Blackwell | NVIDIA Technical Blog",
+    "site": "NVIDIA Technical Blog",
+    "description": "Serve more coding-agent workloads at the same per-user token rate with Amazon Ergo on NVIDIA Vera Rubin NVL72.",
+    "image": "https://developer-blogs.nvidia.com/wp-content/uploads/2026/09/open-model-unbox.webp",
+    "icon": "https://developer-blogs.nvidia.com/wp-content/themes/nvidia/dist/images/favicon_300a1064.ico"
+   },
+   "corner": "news",
+   "idea": null,
+   "guide": "guides/2026-12-09.html#news-2"
+  },
+  {
+   "label": "任せる前の4つの仕組み",
+   "points": [
+    "未決のことは質問させる",
+    "ルールは自動チェックで守る",
+    "テストは初日から",
+    "機能ごとに並行で作る"
+   ],
+   "details": [
+    "決まっていないことは1つのファイルにまとめ、CLAUDE.md で「推測で埋めない」と決めた。Claude はおすすめ付きで質問してきた。",
+    "色や翻訳のルールは文章で頼むだけでなく、破ると lint や型チェック、CI が失敗するようにした。",
+    "機能ごとに PR を分け、毎回型チェック・lint・テストを実行。データベースの権限も SQL のテストで確かめた。",
+    "課金・AI・通知などを複数の Claude で同時に作り、触るファイルが重ならないようにした。"
+   ],
+   "url": "https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c",
+   "lines": [
+    {
+     "say": "ここからは、エンジニアの実践ノウハウです。",
+     "show": "エンジニアの実践ノウハウ"
+    },
+    {
+     "say": "ゼンの記事で、人の作業は約十二時間で、クロードにアプリを作らせ、アップストアで公開した記録です。",
+     "show": "人の作業約12時間で App Store 公開"
+    },
+    {
+     "say": "うまくいった理由は、任せる前に、四つの仕組みを作っておいたからだそうです。",
+     "show": "任せる前に4つの仕組み"
+    },
+    {
+     "say": "一つ目は、決まっていないことを推測で埋めず、人に質問させることです。未決のことは一つのファイルにまとめました。",
+     "show": "①未決のことは推測せず質問させる"
+    },
+    {
+     "say": "二つ目は、色や翻訳のルールを、文章で頼むだけでなく、破ると自動チェックが失敗するようにしたことです。",
+     "show": "②ルールは自動チェックで守らせる"
+    },
+    {
+     "say": "三つ目は初日からテストを用意したこと、四つ目は機能ごとに複数のクロードを同時に動かしたことです。",
+     "show": "③初日からテスト ④機能ごとに並行"
+    },
+    {
+     "say": "翻訳の抜けや、ログインできなくなる失敗も、実際に起きたと正直に書かれています。",
+     "show": "失敗例も正直に記録"
+    },
+    {
+     "say": "たとえば、作りたいアプリのまだ決めていないことを書き出して、AIに一つずつ質問させると、思い込みの失敗が減りそうですね。",
+     "show": "未決のことをAIに質問させる"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c",
+    "title": "人間の作業は約 12 時間。キー設定と仕様の決定だけで、Claude にアプリを作らせて App Store 審査に出した",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--yP_MG9V_--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E4%25BA%25BA%25E9%2596%2593%25E3%2581%25AE%25E4%25BD%259C%25E6%25A5%25AD%25E3%2581%25AF%25E7%25B4%2584%252012%2520%25E6%2599%2582%25E9%2596%2593%25E3%2580%2582%25E3%2582%25AD%25E3%2583%25BC%25E8%25A8%25AD%25E5%25AE%259A%25E3%2581%25A8%25E4%25BB%2595%25E6%25A7%2598%25E3%2581%25AE%25E6%25B1%25BA%25E5%25AE%259A%25E3%2581%25A0%25E3%2581%2591%25E3%2581%25A7%25E3%2580%2581Claude%2520%25E3%2581%25AB%25E3%2582%25A2%25E3%2583%2597%25E3%2583%25AA%25E3%2582%2592%25E4%25BD%259C%25E3%2582%2589%25E3%2581%259B%25E3%2581%25A6%2520App%2520Store%2520%25E5%25AF%25A9%25E6%259F%25BB...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%259F%25E3%2581%2584%25E3%2582%2589%25E3%2583%25BC%2540AI%25E3%2582%25A8%25E3%2583%25B3%25E3%2582%25B8%25E3%2583%258B%25E3%2582%25A2%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS2FqS0ZiSXZmUHl5eFhvUGR5SExuc0ZxV2cxM3NBZ3FQU0QzU21COU1SVUdBcDhKQT1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "作りたいアプリのまだ決めていないことを1つのファイルに書き出して、AIに1つずつ質問させると、思い込みで作られる失敗が減りそうです。",
+   "guide": "guides/2026-12-09.html#news-3"
+  },
+  {
+   "label": "MCPとスキルの使い分け",
+   "points": [
+    "つなぐことと頼むことを分ける",
+    "道具は設定で絞る",
+    "削除を頼んで止まるか確認",
+    "スキルは使う場面を書く"
+   ],
+   "details": [
+    "MCP は外の道具につなぐ決まりごと、スキルは道具を使う手順を伝える仕組み。権限と指示は別々に管理する。",
+    "Claude Code は権限ルール（mcp__サーバー名__道具名）、Codex は enabled_tools や disabled_tools で使える道具を絞る。",
+    "読むだけの道具を許可して読み取りを頼み、次に削除を頼んで、拒否や確認になるかを確かめる。",
+    "スキルの説明（description）に、いつ使うか、いつ使わないかを書く。"
+   ],
+   "url": "https://qiita.com/spumoni/items/3507d7484e97f8b5405e",
+   "lines": [
+    {
+     "say": "次はキータの記事で、エムシーピーとスキルの使い分けです。",
+     "show": "MCP と Skills の使い分け（Qiita）"
+    },
+    {
+     "say": "結論は、AIを道具につなぐことと、AIに指示することは、分けて管理しよう、ということです。",
+     "show": "接続と指示は分けて管理"
+    },
+    {
+     "say": "エムシーピーは、AIを外の道具につなぐための決まりごと。スキルは、道具の使い方の手順書をAIに渡す仕組みです。",
+     "show": "MCP＝接続／スキル＝手順書"
+    },
+    {
+     "say": "使わせてよい道具は、説明文で頼むのではなく、設定の許可と禁止のルールで決めます。",
+     "show": "使える道具は設定で決める"
+    },
+    {
+     "say": "記事では、読むだけの道具を許可し、削除の道具は禁止する例を、クロードコードとコーデックスの両方で紹介しています。",
+     "show": "Claude Code と Codex で設定例"
+    },
+    {
+     "say": "さらに、わざと削除を頼んでみて、本当に止まるかを確かめる手順まで書かれています。",
+     "show": "削除を頼んで止まるか確かめる"
+    },
+    {
+     "say": "たとえば、自分の道具を一覧にして、書き込みや削除をするものだけ禁止すると、安心して任せられますね。",
+     "show": "危ない道具だけ禁止にする"
+    }
+   ],
+   "link": {
+    "url": "https://qiita.com/spumoni/items/3507d7484e97f8b5405e",
+    "title": "エージェントと開発する　第II部　第８章　実践編　MCPサーバーの接続とSkills - Qiita",
+    "site": "Qiita",
+    "description": "MCPは外部の道具へ接続する規約であり、Skillsは道具を使う手順を伝える仕組みである。表計算アプリケーションの開発では、次の二つの作業を分けて設定する。 不具合報告に添付されたサンプルファイルを、MCP 経由で読み取り専用で参照する。 保存後に読み込むと元に戻ることを...",
+    "image": "https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-user-contents.imgix.net%2Fhttps%253A%252F%252Fcdn.qiita.com%252Fassets%252Fpublic%252Fadvent-calendar-ogp-background-7940cd1c8db80a7ec40711d90f43539e.jpg%3Fixlib%3Drb-4.1.1%26w%3D1200%26blend64%3DaHR0cHM6Ly9xaWl0YS11c2VyLXByb2ZpbGUtaW1hZ2VzLmltZ2l4Lm5ldC9odHRwcyUzQSUyRiUyRnFpaXRhLWltYWdlLXN0b3JlLnMzLmFwLW5vcnRoZWFzdC0xLmFtYXpvbmF3cy5jb20lMkYwJTJGODY0MDc1JTJGcHJvZmlsZS1pbWFnZXMlMkYxNjM5NjMzODY5P2l4bGliPXJiLTQuMS4xJmFyPTElM0ExJmZpdD1jcm9wJm1hc2s9ZWxsaXBzZSZiZz1GRkZGRkYmZm09cG5nMzImcz05N2YxY2FhMjhkYTVlYmJmNmJhODU1YWYwY2Q2ZTJiMA%26blend-x%3D120%26blend-y%3D467%26blend-w%3D82%26blend-h%3D82%26blend-mode%3Dnormal%26s%3D10dc70b830940cb8366012dc9d420206?ixlib=rb-4.1.1&w=1200&fm=jpg&mark64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTk2MCZoPTMyNCZ0eHQ9JUUzJTgyJUE4JUUzJTgzJUJDJUUzJTgyJUI4JUUzJTgyJUE3JUUzJTgzJUIzJUUzJTgzJTg4JUUzJTgxJUE4JUU5JTk2JThCJUU3JTk5JUJBJUUzJTgxJTk5JUUzJTgyJThCJUUzJTgwJTgwJUU3JUFDJUFDSUklRTklODMlQTglRTMlODAlODAlRTclQUMlQUMlRUYlQkMlOTglRTclQUIlQTAlRTMlODAlODAlRTUlQUUlOUYlRTglQjclQjUlRTclQjclQTglRTMlODAlODBNQ1AlRTMlODIlQjUlRTMlODMlQkMlRTMlODMlOTAlRTMlODMlQkMlRTMlODElQUUlRTYlOEUlQTUlRTclQjYlOUElRTMlODElQThTa2lsbHMmdHh0LWFsaWduPWxlZnQlMkN0b3AmdHh0LWNvbG9yPSUyMzNBM0MzQyZ0eHQtZm9udD1IaXJhZ2lubyUyMFNhbnMlMjBXNiZ0eHQtc2l6ZT01NiZ0eHQtcGFkPTAmcz1iMTAyYTIyN2MzYzM3NzM3MDIyMjhiZmUyY2M0MmQzYw&mark-x=120&mark-y=112&blend64=aHR0cHM6Ly9xaWl0YS11c2VyLWNvbnRlbnRzLmltZ2l4Lm5ldC9-dGV4dD9peGxpYj1yYi00LjEuMSZ3PTgzOCZoPTU4JnR4dD0lNDBzcHVtb25pJnR4dC1jb2xvcj0lMjMzQTNDM0MmdHh0LWZvbnQ9SGlyYWdpbm8lMjBTYW5zJTIwVzYmdHh0LXNpemU9MzYmdHh0LXBhZD0wJnM9ZDc3N2E3NjE1OTAyMmQ4NjhhNjc5NzVmZWVjNDUyYjU&blend-x=242&blend-y=480&blend-w=838&blend-h=46&blend-fit=crop&blend-crop=left%2Cbottom&blend-mode=normal&s=cc4dba8811aba227a59da6acb1b93f73",
+    "icon": "https://cdn.qiita.com/assets/favicons/public/production-c620d3e403342b1022967ba5e3db1aaa.ico"
+   },
+   "corner": "practice",
+   "idea": "自分が使っているエムシーピーの道具を一覧にして、書き込みや削除をするものだけ禁止にしておくと、安心してAIに任せられます。",
+   "guide": "guides/2026-12-09.html#news-4"
+  },
+  {
+   "label": "Nano Banana 3",
+   "points": [
+    "一部だけ狙って直せる",
+    "背景・物・文字の層に分割",
+    "透明な背景に対応",
+    "見えない印で出どころを示す"
+   ],
+   "details": [
+    "タップ、落書き、言葉で物を選ぶと、ほかの部分を変えずにそこだけ編集できる。",
+    "平らな1枚の絵を、背景・物・文字に分け、隠れていた部分も埋める。",
+    "ステッカーやアイコン作りに使える透明な背景の画像を作れる。",
+    "作った・編集した画像には、目に見えない SynthID の印と C2PA の来歴情報が入る。"
+   ],
+   "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+   "lines": [
+    {
+     "say": "最後はクリエイティブAIです。グーグルが新しい画像AI、ナノバナナ スリーを発表しました。",
+     "show": "Google「Nano Banana 3」"
+    },
+    {
+     "say": "結論は、作った画像の一部だけを、狙いどおりに直しやすくなった、ということです。",
+     "show": "一部だけ狙って直せる"
+    },
+    {
+     "say": "タップや落書き、言葉で物を選ぶと、ほかの部分を変えずに、そこだけ編集できます。",
+     "show": "選んだ物だけを編集"
+    },
+    {
+     "say": "一枚の絵を、背景、物、文字の層に分けることもできます。",
+     "show": "背景・物・文字の層に分割"
+    },
+    {
+     "say": "背景が透明な画像も作れるので、ステッカーやアイコン作りに向いています。",
+     "show": "透明な背景に対応"
+    },
+    {
+     "say": "ジェミニのアプリやグーグル検索などで使えます。作った画像には、AIで作ったと分かる見えない印が入ります。",
+     "show": "Gemini アプリ・検索など／SynthID 入り"
+    },
+    {
+     "say": "たとえば、自分のアプリやチャンネルのアイコンを背景なしで作って、そのまま使うと面白そうですね。",
+     "show": "背景なしのアイコンを作る"
+    }
+   ],
+   "link": {
+    "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+    "title": "Nano Banana 3 brings precise creative control to your images",
+    "site": "Google",
+    "description": "Nano Banana 3 is our most precise image model with transparent backgrounds, consistent characters, and durable multi-turn edits.",
+    "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/nano-banana__blog-header__light__16-9.width-1300.png",
+    "icon": "https://deepmind.google/static/blogv2/images/favicon.ico?version=pr20261202-2024"
+   },
+   "corner": "creative",
+   "idea": "自分のアプリやチャンネルのアイコンを背景なしで作って、そのまま素材として使うと面白そうです。",
+   "guide": "guides/2026-12-09.html#news-5"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "未決のことを1つのファイルに",
+    "CLAUDE.md に「推測しない」ルール",
+    "あいまいに頼んで質問が来るか",
+    "答えはファイルに記録"
+   ],
+   "details": [
+    null,
+    null,
+    null,
+    null
+   ],
+   "url": "https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c",
+   "lines": [
+    {
+     "say": "今日の実験です。テーマは、決めていないことを、AIに推測させずに質問させる、です。",
+     "show": "今日の実験：未決のことはAIに質問させる"
+    },
+    {
+     "say": "さっきのアップストアの記事のまねを、小さく試します。",
+     "show": "App Store 公開の記録をまねる"
+    },
+    {
+     "say": "まず、練習用のフォルダに、まだ決めていないことを書くファイルを一つ作り、三つ書き出します。",
+     "show": "docs/open_items.md に未決のことを3つ"
+    },
+    {
+     "say": "次に、クロード エムディーに、未決のことは推測せず、おすすめの案を付けて質問する、というルールを足します。",
+     "show": "CLAUDE.md に「推測しない」ルール"
+    },
+    {
+     "say": "クロード エムディーは、クロードコードが毎回最初に読む、決まりごとのメモです。",
+     "show": "CLAUDE.md＝毎回読む決まりごとのメモ"
+    },
+    {
+     "say": "そのうえで、わざとあいまいな頼みごとをしてみます。たとえば、一覧に並べ替えの機能を足して、と頼みます。",
+     "show": "わざとあいまいに頼む"
+    },
+    {
+     "say": "AIが勝手に決めずに質問してきたら成功です。答えた内容は、ファイルに記録させましょう。",
+     "show": "質問が来たら成功、答えは記録"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c",
+    "title": "人間の作業は約 12 時間。キー設定と仕様の決定だけで、Claude にアプリを作らせて App Store 審査に出した",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--yP_MG9V_--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:%25E4%25BA%25BA%25E9%2596%2593%25E3%2581%25AE%25E4%25BD%259C%25E6%25A5%25AD%25E3%2581%25AF%25E7%25B4%2584%252012%2520%25E6%2599%2582%25E9%2596%2593%25E3%2580%2582%25E3%2582%25AD%25E3%2583%25BC%25E8%25A8%25AD%25E5%25AE%259A%25E3%2581%25A8%25E4%25BB%2595%25E6%25A7%2598%25E3%2581%25AE%25E6%25B1%25BA%25E5%25AE%259A%25E3%2581%25A0%25E3%2581%2591%25E3%2581%25A7%25E3%2580%2581Claude%2520%25E3%2581%25AB%25E3%2582%25A2%25E3%2583%2597%25E3%2583%25AA%25E3%2582%2592%25E4%25BD%259C%25E3%2582%2589%25E3%2581%259B%25E3%2581%25A6%2520App%2520Store%2520%25E5%25AF%25A9%25E6%259F%25BB...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:%25E3%2581%259F%25E3%2581%2584%25E3%2582%2589%25E3%2583%25BC%2540AI%25E3%2582%25A8%25E3%2583%25B3%25E3%2582%25B8%25E3%2583%258B%25E3%2582%25A2%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS2FqS0ZiSXZmUHl5eFhvUGR5SExuc0ZxV2cxM3NBZ3FQU0QzU21COU1SVUdBcDhKQT1zMjUwLWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "experiment",
+   "name": "決めていないことを、AIに推測させず質問させる",
+   "guide": "guides/2026-12-09.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。AIに任せる前に、人が決めることを分けて、守らせたいことは仕組みで止めましょう。",
+   "show": "要点：決めることを分け、仕組みで止める"
+  },
+  {
+   "say": "クロードコードを使っている人は、更新して、ファイルを移す操作の確認が増えたことを覚えておきましょう。",
+   "show": "Claude Code は更新して mv の確認に注意"
+  },
+  {
+   "say": "今日やってみることは、未決のことのファイルを作って、AIに質問させる実験です。",
+   "show": "今日やること：未決リストでAIに質問させる"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオ、また明日お会いしましょう。",
+   "show": "AI Discovery & Build Radio また明日"
+  }
+ ],
+ "highlight": 5,
+ "guide": "guides/2026-12-09.html",
+ "seconds": 411.582,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 9.706,
+   "show": "AI Discovery & Build Radio 12月9日(水)",
+   "part": 0
+  },
+  {
+   "start": 9.956,
+   "end": 19.736,
+   "show": "任せる前に「決めること」と「止める仕組み」",
+   "part": 0
+  },
+  {
+   "start": 19.986,
+   "end": 27.196,
+   "show": "App Store 公開の記録から今日の実験へ",
+   "part": 0
+  },
+  {
+   "start": 27.446,
+   "end": 36.488,
+   "show": "Claude Code／Amazon Ergo／Nano Banana 3",
+   "part": 0
+  },
+  {
+   "start": 37.388,
+   "end": 43.823,
+   "show": "Claude Code v2.1.340",
+   "part": 1
+  },
+  {
+   "start": 44.073,
+   "end": 53.359,
+   "show": "安全側の変更と多数の不具合修正",
+   "part": 1
+  },
+  {
+   "start": 53.609,
+   "end": 60.866,
+   "show": "Claude Code＝自分で手順を考えるAIの道具",
+   "part": 1
+  },
+  {
+   "start": 61.116,
+   "end": 68.454,
+   "show": "accept edits モードでも mv は毎回確認",
+   "part": 1
+  },
+  {
+   "start": 68.704,
+   "end": 75.424,
+   "show": "自動実行では許可ルールが必要",
+   "part": 1
+  },
+  {
+   "start": 75.674,
+   "end": 82.992,
+   "show": "Windows：バックスラッシュの扱いを変更",
+   "part": 1
+  },
+  {
+   "start": 83.242,
+   "end": 90.29,
+   "show": "貼り付けの消失・文字化けを修正",
+   "part": 1
+  },
+  {
+   "start": 90.54,
+   "end": 99.447,
+   "show": "自動の作業は更新後に一度試す",
+   "part": 1
+  },
+  {
+   "start": 100.347,
+   "end": 105.718,
+   "show": "Amazon Ergo",
+   "part": 2
+  },
+  {
+   "start": 105.968,
+   "end": 114.692,
+   "show": "コーディング向けAIの中身を公開",
+   "part": 2
+  },
+  {
+   "start": 114.942,
+   "end": 122.864,
+   "show": "NVIDIA が高速に動かす工夫を紹介",
+   "part": 2
+  },
+  {
+   "start": 123.114,
+   "end": 128.507,
+   "show": "最大100万トークンを扱える",
+   "part": 2
+  },
+  {
+   "start": 128.757,
+   "end": 138.03,
+   "show": "256の担当のうち一部だけが働く",
+   "part": 2
+  },
+  {
+   "start": 138.28,
+   "end": 146.694,
+   "show": "最小でも626GB",
+   "part": 2
+  },
+  {
+   "start": 146.944,
+   "end": 153.379,
+   "show": "Amazon Bedrock で従量課金",
+   "part": 2
+  },
+  {
+   "start": 154.279,
+   "end": 158.04,
+   "show": "エンジニアの実践ノウハウ",
+   "part": 3
+  },
+  {
+   "start": 158.29,
+   "end": 166.52,
+   "show": "人の作業約12時間で App Store 公開",
+   "part": 3
+  },
+  {
+   "start": 166.77,
+   "end": 172.996,
+   "show": "任せる前に4つの仕組み",
+   "part": 3
+  },
+  {
+   "start": 173.246,
+   "end": 182.795,
+   "show": "①未決のことは推測せず質問させる",
+   "part": 3
+  },
+  {
+   "start": 183.045,
+   "end": 191.516,
+   "show": "②ルールは自動チェックで守らせる",
+   "part": 3
+  },
+  {
+   "start": 191.766,
+   "end": 199.529,
+   "show": "③初日からテスト ④機能ごとに並行",
+   "part": 3
+  },
+  {
+   "start": 199.779,
+   "end": 206.643,
+   "show": "失敗例も正直に記録",
+   "part": 3
+  },
+  {
+   "start": 206.893,
+   "end": 216.458,
+   "show": "未決のことをAIに質問させる",
+   "part": 3
+  },
+  {
+   "start": 217.358,
+   "end": 222.207,
+   "show": "MCP と Skills の使い分け（Qiita）",
+   "part": 4
+  },
+  {
+   "start": 222.457,
+   "end": 230.508,
+   "show": "接続と指示は分けて管理",
+   "part": 4
+  },
+  {
+   "start": 230.758,
+   "end": 240.978,
+   "show": "MCP＝接続／スキル＝手順書",
+   "part": 4
+  },
+  {
+   "start": 241.228,
+   "end": 248.461,
+   "show": "使える道具は設定で決める",
+   "part": 4
+  },
+  {
+   "start": 248.711,
+   "end": 258.089,
+   "show": "Claude Code と Codex で設定例",
+   "part": 4
+  },
+  {
+   "start": 258.339,
+   "end": 265.248,
+   "show": "削除を頼んで止まるか確かめる",
+   "part": 4
+  },
+  {
+   "start": 265.498,
+   "end": 273.948,
+   "show": "危ない道具だけ禁止にする",
+   "part": 4
+  },
+  {
+   "start": 274.848,
+   "end": 282.947,
+   "show": "Google「Nano Banana 3」",
+   "part": 5
+  },
+  {
+   "start": 283.197,
+   "end": 290.003,
+   "show": "一部だけ狙って直せる",
+   "part": 5
+  },
+  {
+   "start": 290.253,
+   "end": 297.324,
+   "show": "選んだ物だけを編集",
+   "part": 5
+  },
+  {
+   "start": 297.574,
+   "end": 303.083,
+   "show": "背景・物・文字の層に分割",
+   "part": 5
+  },
+  {
+   "start": 303.333,
+   "end": 309.386,
+   "show": "透明な背景に対応",
+   "part": 5
+  },
+  {
+   "start": 309.636,
+   "end": 318.941,
+   "show": "Gemini アプリ・検索など／SynthID 入り",
+   "part": 5
+  },
+  {
+   "start": 319.191,
+   "end": 326.781,
+   "show": "背景なしのアイコンを作る",
+   "part": 5
+  },
+  {
+   "start": 327.681,
+   "end": 335.771,
+   "show": "今日の実験：未決のことはAIに質問させる",
+   "part": 6
+  },
+  {
+   "start": 336.021,
+   "end": 340.453,
+   "show": "App Store 公開の記録をまねる",
+   "part": 6
+  },
+  {
+   "start": 340.703,
+   "end": 348.341,
+   "show": "docs/open_items.md に未決のことを3つ",
+   "part": 6
+  },
+  {
+   "start": 348.591,
+   "end": 357.245,
+   "show": "CLAUDE.md に「推測しない」ルール",
+   "part": 6
+  },
+  {
+   "start": 357.495,
+   "end": 363.595,
+   "show": "CLAUDE.md＝毎回読む決まりごとのメモ",
+   "part": 6
+  },
+  {
+   "start": 363.845,
+   "end": 373.057,
+   "show": "わざとあいまいに頼む",
+   "part": 6
+  },
+  {
+   "start": 373.307,
+   "end": 381.316,
+   "show": "質問が来たら成功、答えは記録",
+   "part": 6
+  },
+  {
+   "start": 382.216,
+   "end": 390.862,
+   "show": "要点：決めることを分け、仕組みで止める",
+   "part": 7
+  },
+  {
+   "start": 391.112,
+   "end": 398.908,
+   "show": "Claude Code は更新して mv の確認に注意",
+   "part": 7
+  },
+  {
+   "start": 399.158,
+   "end": 405.697,
+   "show": "今日やること：未決リストでAIに質問させる",
+   "part": 7
+  },
+  {
+   "start": 405.947,
+   "end": 410.982,
+   "show": "AI Discovery & Build Radio また明日",
+   "part": 7
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 37.388
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 37.388,
+   "end": 100.347
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 100.347,
+   "end": 154.279
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 154.279,
+   "end": 217.358
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 217.358,
+   "end": 274.848
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 274.848,
+   "end": 327.681
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 327.681,
+   "end": 382.216
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 382.216,
+   "end": 411.582
+  }
+ ],
+ "made_at": "2026-12-09T07:15:47",
+ "tts": {
+  "provider": "azure",
+  "chars": 4525,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}

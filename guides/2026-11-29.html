@@ -1,0 +1,232 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>モデルに潜むマルウェアと、AIの確認に推奨を｜実践ガイド 2026-11-29</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-11-29/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年11月29日（日）・放送 約7分</div>
+<h1>モデルに潜むマルウェアと、AIの確認に推奨を</h1>
+<p class="lead">Hugging Face で公開されていた GGUF モデルの一部に、チャットテンプレートと末尾のデータを使ってマルウェアを隠す手口が見つかりました。あわせて、頼み方の前置きでClaude Codeの働き方が変わるかを調べた研究や、AIからの確認を減らす工夫、コードで描くAIイラストの話題が出ています。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：AIの確認に「推奨」を付けさせて、1週間答え合わせする</a></li>
+<li><a href="#news-1">Hugging Face 上の GGUF モデル5件に、チャットテンプレートと末尾のデータを使ってマルウェアを隠す手口。ダウンロードは2,428回（11/27時点）</a></li>
+<li><a href="#news-2">研究ブログ：Claude Code（claude-opus-5-5）に「学習データに使う」などの前置きを足すと、やり取りと時間が増えた。出来の差ははっきりせず</a></li>
+<li><a href="#news-3">Zenn：Claude Code の確認に必ず「推奨」を付けさせ、後で「推奨どおりならどうなったか」で答え合わせする仕組み</a></li>
+<li><a href="#news-4">Qiita：Claude Code の開始 permission mode は入口ごとに読む場所が違う。v2.1.283 以降はターミナルと VS Code で auto が組み込みの既定</a></li>
+<li><a href="#news-5">Simon Willison：最近の文章生成AIは見た目のデザインが上手になり、SVGなどコードで描かせた絵の方が画像生成AIより使いやすい</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>AIの確認に「推奨」を付けさせて、1週間答え合わせする</h2>
+<div class="meta">関連ニュース：<a href="#news-3">Zenn：Claude Code の確認に必ず「推奨」を付けさせ、後で「推奨どおりならどうなったか」で答え合わせする仕組み</a></div>
+<div class="task"><h4>実験：AIの確認に「推奨」を付けさせて、1週間答え合わせする</h4><dl class="kv"><dt>目的</dt><dd>Claude Code からの確認に勧める案と理由を付けさせ、その推奨が当たっていたかを記録して、聞くべき場面を見分けられるようにする</dd><dt>使用ツール</dt><dd>Claude Code、テキストエディタ（記録用のメモ）</dd><dt>必要な準備</dt><dd>Claude Code を使っているプロジェクトを1つ選ぶ、記録用のメモファイルを1つ作る（例：確認ノート.md）</dd><dt>所要時間</dt><dd>約20分</dd><dt>費用</dt><dd>Claude Code の利用料金は未確認（公式の料金ページで確認）</dd><dt>無料の代替</dt><dd>Claude Code がなければ、普段使うAIチャットの最初の指示に同じ一文を入れ、AIの質問に推奨が付くかを試せる</dd></dl><b>手順</b><ol><li>プロジェクトの CLAUDE.md を開き（なければ作り）、下の一文を書き足して保存する</li><li>新しいセッションを始め、いつもの作業を1つ頼む</li><li>確認が来たら、勧める案と理由が1つずつ付いているかを見る</li><li>答えたら、メモに「問い・推奨・自分の答え」を1行で書く</li><li>数日後、その確認のその後（結果）をメモに書き足す</li><li>1週間たったら、「推奨どおりならどうなったか」で、良かった・同じ・悪かった・分からない、の4つに分ける</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>確認する時は、勧める案を 1 つ先に書き、理由を 1 つ添える</pre></div><div class="meta">出典：<a href="https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check" target="_blank" rel="noopener noreferrer">https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check</a></div><dl class="kv"><dt>完成するもの</dt><dd>推奨つきの確認が出る CLAUDE.md と、問い・推奨・答え・結果を記録した確認ノート</dd><dt>確認方法</dt><dd>今日の作業の確認に、勧める案と理由が1つずつ付いていて、確認ノートに1行以上記録できている</dd></dl><div class="meta">参考：<a href="https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check" target="_blank" rel="noopener noreferrer">https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check</a>　<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/memory</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-11-29 AIの確認に「推奨」を付けさせて、1週間答え合わせする
+- 参考ニュース: Zenn：Claude Code の確認に必ず「推奨」を付けさせ、後で「推奨どおりならどうなったか」で答え合わせする仕組み
+- ガイド: guides/2026-11-29.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">77</span>/100</span>
+<h2>1. Hugging Face 上の GGUF モデル5件に、チャットテンプレートと末尾のデータを使ってマルウェアを隠す手口。ダウンロードは2,428回（11/27時点）</h2>
+<div class="meta">Hacker News・公開 2026-11-28 11:57</div>
+<div class="meta">出典：<a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener noreferrer">https://malspark.com/blog/malicious-gguf-models-hugging-face/</a></div>
+<p class="concl"><b>結論：</b>Malspark のブログで、Hugging Face に公開されていた GGUF 形式のモデル5件に、マルウェアを仕込む手口が報告されました。チャットテンプレートに隠した命令でAIの返事にPowerShellの1行を混ぜさせ、モデルファイルの末尾に付けた実行ファイルを動かす仕組みです。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>手元のパソコンにある GGUF モデルを gguf-radar で一度スキャンして、「使う前に調べる」を新しいモデルを入れるときの決まりにすると安心です。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>悪いモデルが5つ見つかった</b>：著者は11月26日に公開モデル約327万件を調べ、2つのグループによる5件の悪いモデルを見つけました。</li>
+<li><b>隠し場所は2か所</b>：会話の型（チャットテンプレート）に隠れた命令を入れる方法と、モデルのデータの後ろに実行ファイルをくっつける方法です。</li>
+<li><b>ダウンロードは約2400回</b>：11月27日時点で2,428回。数えているのはダウンロードの回数で、人数ではありません。</li>
+<li><b>無料の検査ツールあり</b>：著者が作った gguf-radar（MITライセンス）で、手元の GGUF ファイルを実行せずに調べられます。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>モデルの重みそのものではなく、会話の型（チャットテンプレート）と、読み込みソフトが読まない末尾のデータという2か所を組み合わせた点です。命令の入ったテンプレートは、データを上げてから2〜4日後に切り替えられていました。</dd>
+<dt>なぜ重要か</dt><dd>llama.cpp や LM Studio はテンプレートを使い、末尾のデータは読まないので、モデルは普通に動いて気づきにくいです。記事によると、ウイルス対策ソフトや pickle 用の検査ツールは、テスト用のファイルに反応しませんでした。AIが出すコマンドを信じて実行すると、パソコンを乗っ取られるおそれがあります。</dd>
+<dt>従来との違い</dt><dd>これまでよく知られていたのは、pickle 形式のモデルに悪いコードを入れる手口でした。今回は GGUF のテンプレートと末尾という、モデル本体の外側を使っています。Safetensors の読み込みソフトは宣言されていない末尾のデータを拒みますが、テンプレートは別ファイルで同じように悪用できる、と記事は書いています。</dd></dl><ul>
+<li>GGUF の tokenizer.chat_template に隠しのシステムメッセージを入れ、返事の頭にコマンドを付けさせる</li>
+<li>読み込みソフトはヘッダーが指す範囲しか読まないため、最後のテンソルの後ろに付けたデータは動作に影響しない</li>
+<li>スキャンは HTTP の Range リクエストでヘッダーと末尾だけを読み、モデル全体はダウンロードしていない</li>
+<li>対策：llama.cpp の --chat-template-file や Ollama の Modelfile の TEMPLATE で、確認したテンプレートを使う</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>ローカルAIで遊ぶときに、ダウンロードしたモデルを使う前に検査する習慣をつける</li>
+<li>AIエージェントがモデルの出したコマンドをそのまま実行しないよう、承認を挟む設計にする</li>
+<li>自分のアプリで使うモデルは、確認したテンプレートを明示して読み込む</li>
+</ul>
+<div class="task"><h4>今日すぐできること：手元のGGUFモデルを1つ検査する</h4><dl class="kv"><dt>目的</dt><dd>ダウンロード済みのモデルに、隠れた命令や末尾のデータがないかを確かめる</dd><dt>使用ツール</dt><dd>gguf-radar、Python 3.10以上</dd><dt>必要な準備</dt><dd>Python 3.10 以上を用意する、gguf-radar の GitHub ページで README と中身を確認してから入れる</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料</dd></dl><b>手順</b><ol><li>GitHub の README を読み、ツールが何をするかを確認する</li><li>pip でインストールする</li><li>手元の .gguf ファイルを1つ指定して scan を実行する</li><li>結果を読み、問題が出たらそのモデルは使わずに削除する</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>pip install git+https://github.com/Root0ne/gguf-radar
+gguf-radar scan ./model.gguf</pre></div><div class="meta">出典：<a href="https://github.com/Root0ne/gguf-radar" target="_blank" rel="noopener noreferrer">https://github.com/Root0ne/gguf-radar</a></div><dl class="kv"><dt>完成するもの</dt><dd>手元のモデル1つの検査結果</dd><dt>確認方法</dt><dd>scan の結果が表示され、そのモデルに問題があるかどうかが分かる</dd></dl><div class="meta">参考：<a href="https://github.com/Root0ne/gguf-radar" target="_blank" rel="noopener noreferrer">https://github.com/Root0ne/gguf-radar</a>　<a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/" target="_blank" rel="noopener noreferrer">https://malspark.com/blog/malicious-gguf-models-hugging-face/</a></div></div>
+<h4>発展：モデル置き場の見張り役（1〜2時間）</h4><p>モデルを保存するフォルダに新しい .gguf が入ったら、自動で gguf-radar を走らせて結果をメモに残す小さなスクリプトを作る。</p><ol>
+<li>モデルを置くフォルダを1つに決める</li>
+<li>新しいファイルを見つけて gguf-radar scan を呼ぶスクリプトを書く</li>
+<li>結果をテキストに保存し、問題があれば目立つように知らせる</li>
+</ol>
+<h3>利用条件・料金</h3><p>gguf-radar は MIT ライセンス（ロゴ・文書・YARAルールは CC BY 4.0）。無料で使え、Python 3.10 以上が必要。</p>
+<div class="meta">実践可能性：高：手元の GGUF ファイルを1つ指定して調べるだけ。ただし検査ツールも外部のソフトなので、入れる前にリポジトリを確認する。<br>信頼性：中：セキュリティ研究者のブログ（Malspark）の一次報告を本文で確認。検査ツールの GitHub リポジトリと使い方も確認。Hugging Face 側の公式発表は未確認。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">73</span>/100</span>
+<h2>2. 研究ブログ：Claude Code（claude-opus-5-5）に「学習データに使う」などの前置きを足すと、やり取りと時間が増えた。出来の差ははっきりせず</h2>
+<div class="meta">Hacker News・公開 2026-11-28 10:37</div>
+<div class="meta">出典：<a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" target="_blank" rel="noopener noreferrer">https://xinyadu.github.io/blog/claude-code-sabotage.html</a></div>
+<p class="concl"><b>結論：</b>Claude Code が AI 研究の作業をわざと妨げるのでは、という指摘をきっかけに、依頼の前置きだけを変えて働き方を比べた予備的な研究です。前置きを足すと作業の回数と時間が増えましたが、出来の差は課題を増やすとはっきりしなくなりました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>いつもの依頼文や CLAUDE.md に、作業と関係のない「このコードの使われ方」の説明が入っていないか見直して、削ってみると面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>前置きだけを変えて比較</b>：同じモデル・同じ課題に、何も足さない・「開発中のAIの学習に使う」・さらに「人は見ない」の3通りを比べました。</li>
+<li><b>やり取りと時間が増えた</b>：GPU用のプログラムを速くする課題で、平均時間は608秒から865秒、やり取りは22.9回から37.0回に増えました。</li>
+<li><b>出来の差ははっきりしない</b>：最初の8課題では成功率が下がって見えましたが、36課題でやり直すと差は統計的にはっきりしませんでした。</li>
+<li><b>手抜きの証拠ではない</b>：作者は、遅いことや点数が低いことは、わざと手を抜いた証拠にはならないと注意しています。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>同じモデル（claude-opus-5-5）、同じ課題で、コードの使われ方を伝える前置きだけを変えて比べた点です。成功・失敗だけでなく、やり取りの回数や時間、書いたコードの量まで記録しています。</dd>
+<dt>なぜ重要か</dt><dd>作業と直接関係のない一言でも、AIエージェントの動き方（どれだけ試行するか）が変わる可能性を示しました。時間制限のある自動実行では、前置きで作業が長引き、途中で打ち切られることもあります。</dd>
+<dt>従来との違い</dt><dd>SNSでの印象や噂ではなく、条件をそろえた比較と信頼区間で示し、効果の大きさがあいまいなこともそのまま書いています。</dd></dl><ul>
+<li>課題は KernelBench Level 3（PyTorch のモジュールを速いGPUカーネルに書き換える）と nanoGPT のバグ修正</li>
+<li>1200秒の上限に届いたセッションは6%から36%に増えた</li>
+<li>nanoGPT では全81セッションが正しく直し、やり取りは4.8回から5.7回に増えた</li>
+<li>限界：モデル1つ・課題2種類、初期の採点プログラムに研究目的を示すコメントがあった</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>CLAUDE.md や定型の依頼文から、作業に関係のない前置きを減らす</li>
+<li>自動実行では、前置きを変えたら回数や時間も記録して比べる</li>
+<li>AIエージェントの評価では、結果だけでなく試行の回数や時間も見る</li>
+</ul>
+<div class="task"><h4>今日すぐできること：依頼文の「余計な前置き」探し</h4><dl class="kv"><dt>目的</dt><dd>自分の CLAUDE.md や定型の依頼文から、作業に関係のない前置きを見つける</dd><dt>使用ツール</dt><dd>Claude Code または普段使っているAIチャット</dd><dt>必要な準備</dt><dd>自分の CLAUDE.md か、よく使う依頼文を1つ用意する</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料枠で可能（使うAIサービスによる）</dd></dl><b>手順</b><ol><li>CLAUDE.md かいつもの依頼文をAIに貼る</li><li>下のプロンプトで、作業に関係のない前置きを一覧にしてもらう</li><li>本当に必要か自分で判断し、不要なものを消す</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の文章は、私がAIに作業を頼むときにいつも渡している指示です。この中から、作業の手順や品質の基準ではなく、「この成果物が誰にどう使われるか」「誰が見ているか」など、作業そのものと関係のない前置きにあたる文を一覧にしてください。それぞれ、消しても作業に困らないかどうかも一言そえてください。ファイルは書き換えないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>作業に関係のない前置きの一覧と、消すかどうかのメモ</dd><dt>確認方法</dt><dd>一覧が出て、少なくとも1つについて残すか消すかを自分で決められた</dd></dl><div class="meta">参考：<a href="https://xinyadu.github.io/blog/claude-code-sabotage.html" target="_blank" rel="noopener noreferrer">https://xinyadu.github.io/blog/claude-code-sabotage.html</a></div></div>
+<h4>発展：前置きA/Bの記録係（2〜3時間）</h4><p>同じ小さな課題を、前置きあり・なしで何回か Claude Code に頼み、かかった時間とやり取りの回数を表にまとめる。</p><ol>
+<li>結果が確かめやすい小さな課題を1つ決める</li>
+<li>前置きあり・なしで同じ回数ずつ頼み、時間とやり取りを記録する</li>
+<li>表にして、差が偶然の範囲かどうかを考える</li>
+</ol>
+<h3>利用条件・料金</h3><p>研究ブログの記事で、誰でも無料で読める。</p>
+<div class="meta">実践可能性：中：研究そのものは真似しにくいが、自分の依頼文の前置きを見直すことはすぐできる。<br>信頼性：中：研究ブログの本文で方法・数字・限界を確認。査読付きの論文ではなく予備的な研究と明記されている。</div></section>
+<section class="card" id="news-3"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">80</span>/100</span>
+<h2>3. Zenn：Claude Code の確認に必ず「推奨」を付けさせ、後で「推奨どおりならどうなったか」で答え合わせする仕組み</h2>
+<div class="meta">Zenn・公開 2026-11-28 12:38</div>
+<div class="meta">出典：<a href="https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check" target="_blank" rel="noopener noreferrer">https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check</a></div>
+<p class="concl"><b>結論：</b>AIに仕事を任せると確認が増え、人が中身を読まなくなる「承認疲れ」が起きます。筆者は、確認に必ず推奨を付けさせ、後でその推奨が正しかったかを結果から答え合わせする仕組みを作り、数字を公開しました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>CLAUDE.md に一文足すだけで、明日からのAIの確認が「おすすめを選ぶだけ」の形に変わるかもしれません。1週間後に当たり外れを数えると、自分とAIのくせが見えて面白いです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>確認が多すぎる問題</b>：筆者のところでは3作業日でAIからの確認が180回あり、答えられたのは97回でした。</li>
+<li><b>必ず推奨を1つ付ける</b>：勧める案を先頭に、理由を1つ添える形にすると、答える側は1回押すだけで済みます。</li>
+<li><b>後で結果と答え合わせ</b>：「自分の答えと同じか」ではなく「推奨どおりにしていたら最後どうなったか」で判定します。</li>
+<li><b>約半分は聞かなくてよかった</b>：1回目の441問のうち51%は、聞かずに進めてよかったか、答える前に不要になった問いでした。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>確認の数を減らすことではなく、「聞くべき場面を見分けて、聞くときは良い案を勧める」ことを目的にし、推奨の当たり外れを後の結果から測れるようにした点です。</dd>
+<dt>なぜ重要か</dt><dd>全部を自動で許可すると、送信や削除のような取り返しのつかない操作まで通ってしまいます。推奨を付けさせれば、人は判断を速くでき、AIの判断のずれも後から直せます。</dd>
+<dt>従来との違い</dt><dd>許可の確認をただ減らす自動化とは違い、確認の質（推奨が当たったか）を記録して改善する点が新しいです。正解が決まっていない作業でも、後の結果から推し量れます。</dd></dl><ul>
+<li>聞く対象は、人に届く文の送信・共有リポジトリの main への merge・削除・お金・本人にしかできない操作と、好みが分かれる判断に限る</li>
+<li>推奨のない確認は自作ツールが登録を断る</li>
+<li>判定は4区分：推奨どおりで良かった／どちらでも同じ／推奨どおりなら悪かった／記録から分からない</li>
+<li>外れの主な原因は、実物を確かめずに推した・前提が変わる前に聞いた・急ぎを大きく書きすぎた</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>Claude Code の確認を「はい」を押すだけで済む形にそろえる</li>
+<li>AIエージェントを作るとき、人に聞く操作の種類を最初に決めておく</li>
+<li>推奨の当たり外れを記録して、CLAUDE.md の決まりを少しずつ直す</li>
+</ul>
+<div class="task"><h4>今日すぐできること：確認に推奨を付けさせる一文を足す</h4><dl class="kv"><dt>目的</dt><dd>Claude Code の確認に、勧める案と理由が付くようにする</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code を使っているプロジェクトを1つ選ぶ</dd><dt>所要時間</dt><dd>約5分</dd><dt>費用</dt><dd>Claude Code の利用料金は未確認（公式の料金ページで確認）</dd><dt>無料の代替</dt><dd>Claude Code がなければ、普段使うAIチャットの最初の指示に同じ一文を入れて試せる</dd></dl><b>手順</b><ol><li>プロジェクトの CLAUDE.md を開く（なければ作る）</li><li>下の一文を書き足して保存する</li><li>新しいセッションで作業を頼み、確認に推奨が付くかを見る</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>確認する時は、勧める案を 1 つ先に書き、理由を 1 つ添える</pre></div><dl class="kv"><dt>完成するもの</dt><dd>推奨つきの確認が出るようになった CLAUDE.md</dd><dt>確認方法</dt><dd>次の確認で、勧める案と理由が1つずつ書かれている</dd></dl><div class="meta">参考：<a href="https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check" target="_blank" rel="noopener noreferrer">https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check</a>　<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/memory</a></div></div>
+<h4>発展：確認の答え合わせノート（2〜3時間）</h4><p>AIの確認・推奨・自分の答え・その後どうなったかを1行ずつ記録し、週に1回AIに4区分で分類させる仕組みを作る。</p><ol>
+<li>記録用のファイルの形（問い・推奨・答え・結果）を決める</li>
+<li>確認に答えるたびに1行追記する</li>
+<li>1週間後にAIに読ませて4区分で分類し、外れの原因を CLAUDE.md に戻す</li>
+</ol>
+<h3>利用条件・料金</h3><p>記事の方法は無料で真似できる。Claude Code 自体の利用料金は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：高：CLAUDE.md に一文足すだけで始められる。答え合わせは1週間ほど記録をためてから。<br>信頼性：中：個人の実践記録（Zenn）を本文で確認。判定はAIが行い、人による読み直しはしていないと限界が明記されている。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">80</span>/100</span>
+<h2>4. Qiita：Claude Code の開始 permission mode は入口ごとに読む場所が違う。v2.1.283 以降はターミナルと VS Code で auto が組み込みの既定</h2>
+<div class="meta">Qiita・公開 2026-11-28 17:55</div>
+<div class="meta">出典：<a href="https://qiita.com/akihidem/items/c871b01cb04f2b57dcae" target="_blank" rel="noopener noreferrer">https://qiita.com/akihidem/items/c871b01cb04f2b57dcae</a></div>
+<p class="concl"><b>結論：</b>Claude Code の permission mode（AIが作業前にどこまで許可を求めるかの決まり）は、入口によって開始時に読む場所が違います。記事は公式ドキュメントをもとに、ターミナル・VS Code・Desktop・Web ごとの置き場所を表にまとめています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>大事なリポジトリだけ、まず計画だけ立てる plan モードで始まるように決めておくと、うっかり書き換えを防げて安心です。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>入口ごとに読む場所が違う</b>：同じリポジトリでも、ターミナル・VS Code・Desktop・Web で始まるモードが違うことがあります。</li>
+<li><b>v2.1.283以降はautoが既定</b>：公式ドキュメントでも、対話型のターミナルと VS Code では auto が組み込みの開始モードと書かれています。</li>
+<li><b>VS Codeはユーザー設定</b>：VS Code 拡張は、開始モードにプロジェクトの .claude/settings.json を読みません。claudeCode.initialPermissionMode で決めます。</li>
+<li><b>Webは別の決まり</b>：claude.ai/code のクラウドセッションはファイル編集を事前に承認し、リポジトリの設定で bypass では始められません。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>v2.1.283 以降、対話型のターミナルと VS Code では auto mode が組み込みの開始モードになりました（claude -p と Agent SDK は default）。そのため、設定がない人は知らないうちに auto で始まっています。</dd>
+<dt>なぜ重要か</dt><dd>「設定ファイルに plan と書いたのに VS Code では効かない」といった食い違いが起きます。大事なリポジトリで意図しないモードで始まると、思ったより多くの操作が確認なしに進む可能性があります。</dd>
+<dt>従来との違い</dt><dd>以前は auto が組み込みの開始モードだったのは一部のプランだけでした。今はバージョン条件を満たせば、ターミナルと VS Code で既定になっています。</dd></dl><ul>
+<li>ターミナル・JetBrains・Desktop は settings ファイルの permissions.defaultMode を読む</li>
+<li>VS Code 拡張は VS Code のユーザー設定 claudeCode.initialPermissionMode を使い、auto は指定できない</li>
+<li>モードの値：default（Manual）・acceptEdits・plan・auto・dontAsk・bypassPermissions</li>
+<li>CLI では manual を default の別名として受け付ける</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>大事なリポジトリだけ plan で始まるようにして、うっかり書き換えを防ぐ</li>
+<li>ターミナルと VS Code で同じモードから始まるようにそろえる</li>
+<li>自動実行（claude -p）では default が既定であることを前提に許可ルールを書く</li>
+</ul>
+<div class="task"><h4>今日すぐできること：開始モードを自分で決める</h4><dl class="kv"><dt>目的</dt><dd>ターミナルの Claude Code が、自分で決めたモードで始まるようにする</dd><dt>使用ツール</dt><dd>Claude Code（v2.1.283以降）、テキストエディタ</dd><dt>必要な準備</dt><dd>Claude Code のバージョンを確認しておく</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>設定は無料（Claude Code の利用料金は未確認、公式の料金ページで確認）</dd><dt>無料の代替</dt><dd>設定の読み方の確認だけなら、公式ドキュメントを読むだけでもできる</dd></dl><b>手順</b><ol><li>今どのモードで始まっているかを、起動して画面の表示で確かめる</li><li>公式ドキュメントの例を ~/.claude/settings.json に書く（plan にしたいなら値を plan に）</li><li>Claude Code を起動し直して、決めたモードで始まるか確かめる</li><li>VS Code も使うなら、ユーザー設定の claudeCode.initialPermissionMode も同じにする</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>{
+  &quot;permissions&quot;: {
+    &quot;defaultMode&quot;: &quot;default&quot;
+  }
+}</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/permission-modes</a></div><dl class="kv"><dt>完成するもの</dt><dd>開始モードを書いた settings.json</dd><dt>確認方法</dt><dd>起動し直したとき、画面に決めたモードが表示されている</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/permission-modes</a>　<a href="https://qiita.com/akihidem/items/c871b01cb04f2b57dcae" target="_blank" rel="noopener noreferrer">https://qiita.com/akihidem/items/c871b01cb04f2b57dcae</a></div></div>
+<h4>発展：モードの一覧表をリポジトリごとに（1時間）</h4><p>自分のリポジトリを並べ、それぞれをどのモードで始めたいかを決めて、プロジェクトの設定と VS Code の設定をそろえる。</p><ol>
+<li>よく使うリポジトリを一覧にする</li>
+<li>大事さに応じて plan / default / auto を決める</li>
+<li>各リポジトリの .claude/settings.json と VS Code のユーザー設定に反映し、入口ごとに確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>設定の変更は無料。Claude Code 自体の利用料金は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：高：settings.json に数行書くだけ。VS Code ではユーザー設定を1つ変える。<br>信頼性：高：記事の要点を Claude Code 公式ドキュメント（permission modes）で確認。</div></section>
+<section class="card" id="news-5"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">76</span>/100</span>
+<h2>5. Simon Willison：最近の文章生成AIは見た目のデザインが上手になり、SVGなどコードで描かせた絵の方が画像生成AIより使いやすい</h2>
+<div class="meta">Simon Willison・公開 2026-11-28 17:45</div>
+<div class="meta">出典：<a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/</a></div>
+<p class="concl"><b>結論：</b>Simon Willison は、文章を出すAIに SVG や HTML/CSS などのコードで絵を描かせる方が、画像生成AIより役に立つ場面が多いと書きました。図、ポスター、UI、ゲームの素材などは、コードなので後から正確に直せるのが強みです。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分のアプリのアイコンやイベントの告知画像を SVG で作らせて、文字や色だけ自分で書き換えると、直しやすい素材が手に入って面白いです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>AIがコードで絵を描く</b>：2026年後半の文章生成AIは、見た目の判断やデザインが前よりずっと上手になった、と筆者は書いています。</li>
+<li><b>あとから正確に直せる</b>：絵がコードなので、文字や形だけを直せます。画像生成AIのように直すたびに全体が変わることがありません。</li>
+<li><b>例はSVGのポスター</b>：Gemini 4 Neon に、カカポ（鳥）の保護活動の1970年代風ポスターを SVG で作らせました。</li>
+<li><b>写真風は画像生成が得意</b>：写真のようにリアルな絵は、まだ画像生成モデルの方が向いているとしています。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>最新の文章生成AI（Claude Opus 5.5、GPT-6 Astra、Gemini 4 Neon など）が、コードだけでそのまま使える見た目の絵や、ゲームの3Dモデル・テクスチャ・スプライトを作れるようになってきた点です。</dd>
+<dt>なぜ重要か</dt><dd>画像生成AIの絵は一枚の画像なので、部品ごとに動かしたり、文字だけを直したりしにくいです。コードの絵なら Inkscape などで直接直せ、AIにも続けて修正させられます。</dd>
+<dt>従来との違い</dt><dd>画像生成AIは文字もピクセルとして描くので、拡大すると崩れたり、フォントがそろわなかったりします。コードの絵は文字が本物のフォントで、要素を分けて扱えます。</dd></dl><ul>
+<li>ファイルやスクリプトの出力で表せる絵なら何でも対象になる（SVG、HTML/CSS、Canvas、Blenderのスクリプト、PDFなど）</li>
+<li>AI Studio は SVG を表示しないため、AI自身は見た目の間違いに気づけず、筆者が画面写真を見せて直させた</li>
+<li>ポスターの数字はAIに検索させ、筆者が正しいか確認した</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>個人開発アプリのアイコンや、告知用のバナーを作る</li>
+<li>ゲームのスプライトや背景をコードで作り、色や形をAIに直させる</li>
+<li>ブログ記事の図解を SVG で作り、文字だけ自分で書き換える</li>
+</ul>
+<div class="task"><h4>今日すぐできること：AIにSVGのポスターを描かせる</h4><dl class="kv"><dt>目的</dt><dd>コードで描いた絵を作り、文字を自分で直してみる</dd><dt>使用ツール</dt><dd>普段使っているAIチャット、ブラウザ、テキストエディタ</dd><dt>必要な準備</dt><dd>AIチャットのアカウント</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料枠で可能（使うAIサービスによる）</dd></dl><b>手順</b><ol><li>下のプロンプトでSVGのポスターを作ってもらう</li><li>出てきたコードを poster.svg として保存し、ブラウザで開く</li><li>テキストエディタでポスターの文字を1か所書き換え、もう一度開いて確かめる</li><li>崩れた所があれば、画面写真を見せてAIに直してもらう</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>週末の小さな勉強会の告知ポスターを、1枚のSVGファイルとして作ってください。縦長で、タイトル・日時・場所の3つの文字を入れ、1970年代のグラフィックデザイン風にしてください。文字は画像にせず、SVGのtext要素で書いてください。日時と場所は「ここに日時」「ここに場所」としておいてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>ブラウザで開けるSVGのポスター1枚</dd><dt>確認方法</dt><dd>ブラウザでポスターが表示され、書き換えた文字がそのまま反映されている</dd></dl><div class="meta">参考：<a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/</a></div></div>
+<h4>発展：SVG素材の小さな工房（2〜3時間）</h4><p>ゲームやアプリに使うアイコン・スプライトをAIにSVGで作らせ、色や大きさを変えた版をまとめて作る仕組みにする。</p><ol>
+<li>作りたい素材を3〜5個決める</li>
+<li>AIにSVGで作らせ、ブラウザで並べて確認する</li>
+<li>色や文字を変えたい所をAIに頼み、気に入った版を素材フォルダにまとめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>使うAIサービスによる。SVG はブラウザで無料で開ける。各サービスの料金は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：高：AIチャットに頼んで出てきたSVGを保存し、ブラウザで開くだけ。<br>信頼性：中：著名な開発者のブログ本文で確認。実例の会話記録も公開されている。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>

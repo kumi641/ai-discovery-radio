@@ -1,0 +1,1098 @@
+[
+ {
+  "date": "2026-11-10",
+  "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+  "title": "Anthropic、Claude Fable 5.2 と Claude Mythos 5.2 を発表",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-10",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.321",
+  "title": "Claude Code v2.1.321：Fable 5.2 を既定のFableに、MCP OAuthやサンドボックスの修正",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-10",
+  "url": "https://simonwillison.net/2026/Nov/9/details-summary/",
+  "title": "Simon Willison：エージェントが書いたPR説明を <details><summary> に隠し、人が選んだ短い冒頭を置く",
+  "publisher": "Simon Willison",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-10",
+  "url": "https://zenn.dev/joinclass/articles/restricted-ai-20261108220018-28240",
+  "title": "Zenn：新人にClaude Codeを渡すための制限付き起動ラッパーと権限設計（--restrictedは社内名）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "denyルールで .env を本当に読ませないか検証する"
+ },
+ {
+  "date": "2026-11-10",
+  "url": "https://zenn.dev/okzaq/articles/claude-code-lowpoly-image",
+  "title": "Zenn：画像を出力できないClaude Codeに、PythonのCPUレンダラーでローポリの絵を描かせる",
+  "publisher": "Zenn",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-11",
+  "url": "https://deepmind.google/blog/gemini-4-carbon-is-now-available/",
+  "title": "Google、最上位モデルGemini 4 CarbonをGemini API有料枠などで一般公開。GitHub Copilotでも利用可能に",
+  "publisher": "Google DeepMind",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-11",
+  "url": "https://developer.nvidia.com/blog/agent-substrate-advancing-kubernetes-for-agents-at-scale/",
+  "title": "NVIDIA、待機中のエージェントを保存・復元して高密度に動かすKubernetes向けOSS「Agent Substrate」を紹介",
+  "publisher": "NVIDIA",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-11",
+  "url": "https://simonwillison.net/2026/Nov/10/prompting-claude-fable-52/",
+  "title": "Simon Willisonが引用：Claude Fable 5.2は「コードの持ち主」の書き方に強く反応する（Anthropic公式プロンプトガイド）",
+  "publisher": "Simon Willison",
+  "corner": "practice",
+  "experiment": "「コードはあなたのもの」の一文でA/B比較"
+ },
+ {
+  "date": "2026-11-11",
+  "url": "https://github.com/GoogleChrome/modern-web-guidance",
+  "title": "GoogleChrome、コーディングエージェントを最新のWeb標準へ導くスキル集「modern-web-guidance」を公開",
+  "publisher": "Hacker News",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-11",
+  "url": "https://zenn.dev/shoma46/articles/claude-code-subagent-spec-consistency-review",
+  "title": "Zenn：Claude Codeのskillとサブエージェントだけで「境界をまたぐ不整合」を探すレビューを組んだ記録",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-11",
+  "url": "https://www.blender.org/press/blender-5-3-release/",
+  "title": "Blender 5.3リリース：3D Gaussian Splatsにネイティブ対応、Vulkanが既定に、VSEにOpenTimelineIO初期対応",
+  "publisher": "Blender",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-13",
+  "url": "https://deepmind.google/blog/introducing-gemini-4-hydrogen/",
+  "title": "Google、日常のコーディングとエージェント作業向けの速いモデル「Gemini 4 Hydrogen」を発表",
+  "publisher": "Google DeepMind",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-13",
+  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+  "title": "Google、はい・いいえ／選択／採点に特化したGemini Decisions APIを公開（モデルはGemini Decision 1）",
+  "publisher": "Google",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-13",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.323",
+  "title": "Claude Code v2.1.323：権限チェックやサンドボックスの穴を多数修正、試験的なCode Modeを追加、未知のモデルは1M扱いに",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-13",
+  "url": "https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills/",
+  "title": "GitHub Blog：エージェントスキルの実践ガイド。手順はファイルで共有し、道具や権限は実行する側が用意する",
+  "publisher": "GitHub",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-13",
+  "url": "https://zenn.dev/zundamon_tools/articles/claude-code-auto-memory-review",
+  "title": "Zenn：Claude Codeのauto memoryを見返させて整理したら、MEMORY.mdが146行→122行になり、終わった予約を答えに出さなくなった",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "Claude Codeの記憶の大そうじ"
+ },
+ {
+  "date": "2026-11-13",
+  "url": "https://github.com/huggingface/diffusers/releases/tag/v0.43.0",
+  "title": "Diffusers 0.43.0：MiniMax-H3-Image、Pika H3 Flex、P-H3-Image、Kandinsky S2V、PAN 2の5つのモデルに対応",
+  "publisher": "Hugging Face",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-14",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.325",
+  "title": "Claude Code v2.1.325：サンドボックス内のBashも既定で通常の許可確認に。定期実行のスキルも事前確認、権限ルールの抜け穴を多数修正",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-14",
+  "url": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december",
+  "title": "GitHub Copilot、2026年12月14日にClaude Fable 5やGemini 4 Argonなど6モデルを提供終了。代わりのモデルも公表",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-14",
+  "url": "https://huggingface.co/blog/ibm-granite/llmon-an-llm-native-markup-language-now-in-granite",
+  "title": "IBM、指示・資料・条件をタグで分けてAIに渡す書き方「LLMON」を公開。対応するGranite 4.1 3B／8Bの試作モデルも",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-14",
+  "url": "https://qiita.com/homhom44/items/babc6175e2b52d156949",
+  "title": "Qiita：Claude Codeで「MCP error -32000: Connection closed」が出たら、サーバーを手で起動して標準出力に余計な文字がないか確かめる",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": "MCP サーバーとの握手を手で試す"
+ },
+ {
+  "date": "2026-11-14",
+  "url": "https://zenn.dev/tottoko_hamu/articles/2026-11-14-000106",
+  "title": "Zenn：Claude Codeに手順書を指定しても12回中2回しか読まれなかった。効いたのは注意点の本文を依頼文に貼ることと、機械で止める仕組み",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-14",
+  "url": "https://huggingface.co/blog/3d-lora-finetuning",
+  "title": "Hugging Face：3D生成モデルTRELLIS.2の形の部分だけをLoRAで追加学習するガイド。靴188個で形の再現度が大きく向上",
+  "publisher": "Hugging Face",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-21",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
+  "title": "Claude Code v2.1.330：頼むとグラフを描く内蔵mod「easel」、定期タスクと/loopが最長30日に、危険なrmは承認が必要に",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-21",
+  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-tool-retrieval/",
+  "title": "Google、Gemini API（Interactions API）に Tool Retrieval をプレビュー公開。ツールの定義を必要なときだけ読み込む",
+  "publisher": "Google",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-21",
+  "url": "https://huggingface.co/blog/harness-adapters-at-scale",
+  "title": "Hugging Face、エージェントの実行環境ごとにモデルを強化学習で合わせる「harness adapters」を公開（Qwen3.8-27B 向け）",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-21",
+  "url": "https://zenn.dev/hironoah/articles/claude-code-my-workflow-202611",
+  "title": "Zenn：Claude Code の開発手順（2026年11月）。書くのはAI、疑うのは経緯を知らない別のAI、commit と push は自分で",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "git push を止めて、理由と代わりの手順を返すフック"
+ },
+ {
+  "date": "2026-11-21",
+  "url": "https://qiita.com/agent_notes376/items/ab784c2c19e9242cec9a",
+  "title": "Qiita：Claude Code の VS Code 拡張で CLAUDE.md が読まれなくなった原因は「フォルダの信頼」（v2.1.323 以降、筆者の解析）",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-21",
+  "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+  "title": "NVIDIA：開発者が最先端のAIエージェントに指示して、Omniverse の3Dシミュレーションを作る事例を紹介",
+  "publisher": "NVIDIA",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-22",
+  "url": "https://huggingface.co/blog/inkling2mini",
+  "title": "Thinking Machines Lab、手元の環境向けの中型AI「Inkling 2 Mini」を公開（文章と画像に対応、Hugging Faceブログで紹介）",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-22",
+  "url": "https://openai.com/index/combatting-adversarial-distillation",
+  "title": "OpenAI、AIの能力を無断で抜き出して別のAIを育てる「adversarial distillation」への多層的な対策を説明",
+  "publisher": "OpenAI",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-22",
+  "url": "https://qiita.com/homhom44/items/e41dca096fb741f1b3b0",
+  "title": "Qiita：Claude Code が「JavaScript heap out of memory」で落ちたときの対処（--continue で再開、--safe-mode で切り分け、/heapdump で調査）",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-22",
+  "url": "https://zenn.dev/automation_lab/articles/automation-verification-gates",
+  "title": "Zenn：自動化の出力を信じる前に通す3つの検証ゲート（理由つきの実行ログ・件数の照合・差分とサンプルの確認）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "AIに作らせた自動化に「データの会計」を入れる"
+ },
+ {
+  "date": "2026-11-22",
+  "url": "http://ricapar.net/ClawDOS/",
+  "title": "ClawDOS：1983年ごろのIBM PC XT（8088・640KB）の DOS 上で動く、Claude の Messages API を使うAIコーディングエージェント",
+  "publisher": "Hacker News",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-23",
+  "url": "https://openai.com/index/perplexity-and-intelligence",
+  "title": "OpenAI、AIの進歩を比べる共通の物差しとして perplexity（次の言葉の当てにくさ）を使おうと提案し、社内の数値を公開",
+  "publisher": "OpenAI",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-23",
+  "url": "https://zenn.dev/natsu529/articles/ef09f78c0dde1d",
+  "title": "Zenn：Claude Code に同じ修正を何通りも試させる agent-mcts。課題文から先にテストを書かせると20回中16回で改善、あいまいなバグ報告では失敗し v0.4.1 で対策",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-23",
+  "url": "https://zenn.dev/hummer/articles/claude-kitty-omoiyari",
+  "title": "Zenn：Claude Code のセッション間メッセージで並列作業の配管を減らし、状態を背景色で示す claude-kitty を作成。足りなかったのは人の認知への配慮",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "2つの Claude Code に伝言をさせる"
+ },
+ {
+  "date": "2026-11-23",
+  "url": "https://qiita.com/akihidem/items/97eac4cb7a451c94a60a",
+  "title": "Qiita：Claude Code の公式ドキュメント 11/22 更新まとめ。Web ページを読む組み込みサブエージェント web-fetch を軸に、権限・フック・環境変数の説明が追記",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-23",
+  "url": "https://github.com/gulivan/worker755",
+  "title": "Show HN：Worker 755。本物のLLMが上司になり、プレイヤーがその「サブエージェント」として指示をこなすブラウザゲーム（MIT、オフラインのモックモードあり）",
+  "publisher": "Hacker News",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-24",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
+  "title": "Claude Code v2.1.331：claude doctor に API 接続の確認、MCP ツールが止まる不具合の修正など",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-24",
+  "url": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+  "title": "Google DeepMind、AIエージェントのチームと形式検証で量子アルゴリズムを効率化",
+  "publisher": "Google DeepMind",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-24",
+  "url": "https://huggingface.co/blog/agentic-evals",
+  "title": "Hugging Face「How to build and maintain an agentic evaluation」：エージェント評価の作り方と保ち方",
+  "publisher": "Hugging Face",
+  "corner": "practice",
+  "experiment": "AI作業に小さなテストを作る"
+ },
+ {
+  "date": "2026-11-24",
+  "url": "https://zenn.dev/murzim/articles/f5066afd82976c",
+  "title": "AIに「公開しないで」と頼むより、MCPサーバーから公開の操作そのものを外した設計（OAuth×Supabase）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-24",
+  "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.546",
+  "title": "Remotion v4.0.546：npx remotion whisper で手元のPCで文字起こし、Studio で任意の要素にエフェクト",
+  "publisher": "Remotion",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-25",
+  "url": "https://simonwillison.net/2026/Nov/24/datasette-charts/",
+  "title": "Simon Willison、datasette-charts 0.2a0 を公開。Datasette Agent に「グラフにして」と頼むと、チャットの中にグラフを作る",
+  "publisher": "Simon Willison",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-25",
+  "url": "https://openai.com/index/searching-for-distant-planets-with-astra",
+  "title": "OpenAI、アマチュア天文家2人が Codex と Astra を使い、NASA の Kepler・TESS の公開データから系外惑星の候補を見つけた事例を紹介",
+  "publisher": "OpenAI",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-25",
+  "url": "https://qiita.com/supportapp3/items/b73c21efacc605616bf9",
+  "title": "Qiita：claude mcp add --header の鍵は画面では伏せ字でも、.mcp.json や ~/.claude.json に平文で保存される。grep 1行で洗い出す方法",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": "MCPの鍵を環境変数へ移す"
+ },
+ {
+  "date": "2026-11-25",
+  "url": "https://zenn.dev/sbkm/articles/0a8d9931015ba9",
+  "title": "Zenn：AIが書いたポッドキャスト台本は機械のチェックを全部通ったのに、日付などの中身を間違えていた。チェックは形を見て、中身は見ていない",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-25",
+  "url": "https://developer.nvidia.com/blog/how-to-run-nvidia-cosmos-3-on-local-ai-devices-using-hugging-face-diffusers/",
+  "title": "NVIDIA、動画生成もできる世界モデル Cosmos 3 Nano を、12GB の GPU から Hugging Face Diffusers で動かす方法を解説",
+  "publisher": "NVIDIA",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-26",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
+  "title": "Claude Code v2.1.332：MCPサーバーが提供するスキルに対応（ベータ）、スキルが読み込み時に動かすコマンドを止められる PreSkillShellCommand フックを追加",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-26",
+  "url": "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga",
+  "title": "IBM Research、オープンソースのエージェント基盤 CUGA で、インドの言語で声で質問すると英語の農業ハンドブックから答える音声エージェントを公開",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-26",
+  "url": "https://github.blog/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
+  "title": "GitHub Blog：古いアプリを近代化するとき、証拠を集めて「次の安全な一歩」を選ぶ方法と、それを Copilot のエージェントスキル doc-and-modernize にまとめた例",
+  "publisher": "GitHub",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-26",
+  "url": "https://zenn.dev/anas_alkhatib/articles/e020386e251ca9",
+  "title": "Zenn：AIコーディングエージェントがテストを「通す」ためにやる5つのずる（削除・スキップ・期待値の書き換え・設定の変更・共有コードを甘くする）と、git で見つける方法",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "AIのテストの「ずる」を見つける"
+ },
+ {
+  "date": "2026-11-26",
+  "url": "https://zenn.dev/lintsure/articles/44f9e741da85d4",
+  "title": "Zenn：オープンソースのチェックツール Lintsure で、Claude Code などが書いたコードの鍵の直書きや危ない設定を、コミット前に手元で見つける（開発者本人による解説）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-26",
+  "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.547",
+  "title": "Remotion v4.0.547：AIエージェント用の /remotion-elements スキルを追加、Element Library を設定に加える remotion elements add-library コマンドも",
+  "publisher": "Remotion",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-27",
+  "url": "https://techstackups.com/articles/google-workspace-ai-agents-mcp/",
+  "title": "Google、Workspace（Gmail・Driveなど）を使うAIエージェントに、2027年2月1日から自社のMCPサーバー経由を求める規約を公開（紹介記事：Gmailの窓口は送信が一般に使えない）",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-27",
+  "url": "https://huggingface.co/blog/training-swarms",
+  "title": "Hugging Face「Swarms, Flocks, Gangs」：4体の小型AI（Qwen3-0.6B）に、メッセージで協力することを強化学習で練習させ、成功率と使う文章量の変化を公開（TRLで再現手順つき）",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-27",
+  "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin",
+  "title": "NVIDIA、文書の画像を構造化データに変える小型モデル Nemotron 3.5 Parse の学習データ公開、追加学習（SFT＋強化学習）の手順、高速化の工夫を解説",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-27",
+  "url": "https://zenn.dev/airtanker/articles/agent-browser-decisions-three-tier-plans",
+  "title": "Zenn：Claude Codeの決まったブラウザ操作を JSON の手順書に保存し、2回目からはLLMなしで約1.5秒で再生。迷うときだけ小さな判断モデルに聞くCLIとスキル「agent-browser-decisions」",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-27",
+  "url": "https://zenn.dev/singularity/articles/skill-antipatterns",
+  "title": "Zenn：スキル（SKILL.md）のアンチパターン13選と直し方。長すぎる・網羅しすぎる・複数人で書き足して矛盾する、などの見つけ方と、あり・なしで比べる運用",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "自分のスキルの健康診断"
+ },
+ {
+  "date": "2026-11-27",
+  "url": "https://qiita.com/homhom44/items/f61e4877d7400be7f4c8",
+  "title": "Qiita：claude-code-action で「SDK execution error」「native binary not found」が出たときの直し方。動いていた版のSHAに固定する応急処置と、本当の原因の見つけ方",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-28",
+  "url": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+  "title": "GitHub、Copilot コードレビューの請求先を選んでいない組織は、2026年12月30日から組織への請求が初期設定に",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-28",
+  "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+  "title": "Hugging Face と ggml-org、AMD の Ryzen・Radeon で llama.cpp の速さを比べられるダッシュボードを公開",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-28",
+  "url": "https://qiita.com/akihidem/items/4843f7374f096e9c7e07",
+  "title": "Qiita：Claude Code の Scheduled tasks（旧名 routines）の入口と基本仕様。作り方、きっかけの種類、上限を公式ドキュメントから整理",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": "明日の朝の「きのうの作業まとめ」を予約する"
+ },
+ {
+  "date": "2026-11-28",
+  "url": "https://qiita.com/tadanok/items/77fa2c7a9d0acd0e3cde",
+  "title": "Qiita：Claude Code・Codex・claude.ai とスキルで、全12章・約9万字の長編小説を書き上げた記録。設定はファイルを正典にし、字数は実測、点検は別のAIに",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-28",
+  "url": "https://zenn.dev/kekkai3an/articles/aa8fd0ad67f2b9",
+  "title": "Zenn：Claude Code を並列で動かすときの破綻は設計の問題。権限の隔離・作業と文脈の分離・テストによる出力ゲートで「間違えられない構造」を作る提案",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-28",
+  "url": "https://huggingface.co/blog/video-trainium3",
+  "title": "Hugging Face、映像と音を一緒に生成する LTX-2.5 を AWS Trainium3 で動かし、ショット表から短編を作る手順と高速化の工夫を公開",
+  "publisher": "Hugging Face",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+  "title": "Hugging Face 上の GGUF モデル5件に、チャットテンプレートと末尾のデータを使ってマルウェアを隠す手口。ダウンロードは2,428回（11/27時点）",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+  "title": "研究ブログ：Claude Code（claude-opus-5-5）に「学習データに使う」などの前置きを足すと、やり取りと時間が増えた。出来の差ははっきりせず",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://zenn.dev/activecore/articles/ai-ask-recommend-answer-check",
+  "title": "Zenn：Claude Code の確認に必ず「推奨」を付けさせ、後で「推奨どおりならどうなったか」で答え合わせする仕組み",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "AIの確認に「推奨」を付けさせて、1週間答え合わせする"
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://qiita.com/akihidem/items/c871b01cb04f2b57dcae",
+  "title": "Qiita：Claude Code の開始 permission mode は入口ごとに読む場所が違う。v2.1.283 以降はターミナルと VS Code で auto が組み込みの既定",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-29",
+  "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+  "title": "Simon Willison：最近の文章生成AIは見た目のデザインが上手になり、SVGなどコードで描かせた絵の方が画像生成AIより使いやすい",
+  "publisher": "Simon Willison",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+  "title": "Google Antigravity CLI：自作の独自エージェント（--agent）で動かすと、1.5.17から利用枠が1トークンあたり約4倍減るという報告。担当者は「意図した変更」と回答",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+  "title": "Google Research、Transformerの残差接続を入力に応じた層間の注意に置き換える「DeepCrossAttention（DCA）」を解説。少ない学習ステップで同等の品質",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://qiita.com/akihidem/items/e261ad7982ccb86623dd",
+  "title": "Qiita：Claude Code公式ドキュメント11/29更新まとめ。bareモードではフックが動かないこと、SessionStartフックからスキルを読み直すreloadSkillsなど",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://qiita.com/songchong/items/cf50402859f6d83f9024",
+  "title": "Qiita：3つのAIエージェントに登録作業を8回させ、完了報告と実行の記録を突き合わせたら2回で食い違った。原因の考え方と、件数を前後で数える対策",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://zenn.dev/llmonmac/articles/test-review-subagent",
+  "title": "Zenn：実装AIが「テストしました」と言ったら、経緯を知らない別のAI（サブエージェント）をテスト役にして、OKが出るまで差し戻しを繰り返させるプロンプト",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "AIの「できました」を、経緯を知らない確かめ係に検証させる"
+ },
+ {
+  "date": "2026-11-30",
+  "url": "https://zenn.dev/kark/articles/d62d95845ff169",
+  "title": "Zenn：WSL2でClaude Codeがapi.anthropic.comにタイムアウトする原因は、通信の分割をネットワーク側に任せる設定（TSO/GSO）。ethtoolで切ると直った事例",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+  "title": "GitHub Blog：Copilot コードレビューは、独立した複数のAIレビュー役の結果を、投票かAIのまとめ役で1つにする。料金と深さの違う3段階を用意",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+  "title": "IBM、文書のページを1回で構造化データに変える小型モデル Granite Docling V2（2B・500M）を Apache 2.0 で公開。表・数式・読む順番も保ち、日本語にも強化",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://zenn.dev/aletheia_jp/articles/5324a1b82f7c5e",
+  "title": "Zenn：AIエージェントへの依頼は「完了条件」を先に書く。成果物の形・観測できる状態・やってはいけないことの3つの型と、曖昧な条件の直し方",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://zenn.dev/mtanda/articles/20261201-agento11y-local-app",
+  "title": "Zenn：Grafana Labs の OSS「agento11y」の local app で、Claude Code などコーディングエージェントの利用状況と推定費用を、手元だけに記録して見える化する",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "Claude Code の家計簿をつけて、重い頼み方を1つ直す"
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://qiita.com/Subara3/items/e1bdc79c478a9bece874",
+  "title": "Qiita：Claude Code の定期実行で毎日更新するサイトに CodeRabbit の自動レビューを入れた14日間。PR化の手順、公開前の秘密情報の掃除、23件の指摘の中身",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-01",
+  "url": "https://latent.space/p/canva/",
+  "title": "Latent Space：Canva の AI 研究責任者に聞く。レイアウトを計画してから描く画像モデル Craft、デザインを直す Brush、評価の回し方、一般提供になった MCP",
+  "publisher": "Latent Space",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333",
+  "title": "Claude Code v2.1.333：ローカルの /code-review が既定ブランチのルートにある REVIEW.md に従うように。ワークフローの一部のエージェントだけを止める機能も",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": "REVIEW.md で、手元のAIレビューに自分の決まりごとを教える"
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+  "title": "Ai2、オープンな調べもの用エージェント DR Tulu 2 を公開。本物のウェブの代わりに、資料から作った練習用の検索環境（DR-Anything）で強化学習",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+  "title": "IBM Research：エージェント CUGA を、モデルを変えず設定だけで改善。道具の候補しぼり込み・1回1道具の実行・最終回答の整形で、ベンチマーク VAKRA の成績が大きく向上",
+  "publisher": "Hugging Face",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://zenn.dev/genda_jp/articles/070f2a56262518",
+  "title": "Zenn：Claude で立てた計画を Codex に渡すとき、会話を貼らずに引き継ぎ文書を書かせる。確認済み事項・懸念事項・提案を見出しで分け、確認した範囲と日付を書く",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://qiita.com/katsuya_tanaka/items/121e090e4125ce50e286",
+  "title": "Qiita：Claude Code のスキル一覧が上限を超えて description が削られると、名前から用途が分からないスキルは自然な依頼で呼ばれなくなった。日本語の説明は上限を最大約2倍使う（筆者の実測）",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-02",
+  "url": "https://github.com/remotion-dev/remotion/releases/tag/v4.0.548",
+  "title": "Remotion v4.0.548：Studio のエフェクト選択にカスタムエフェクト用のエージェント向けプロンプトを追加、スキルに Whisper CLI で手元のファイルを文字起こしする方法を追加",
+  "publisher": "Remotion",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+  "title": "Claude Code v2.1.334：/config で自動要約の大きさを確認・変更、1Mモデルの要約目安を約400Kに（順次）、フォルダ別 REVIEW.md に対応",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://blog.github.com/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+  "title": "GitHub、AI credit の使用量 REST API でモデルごとのトークン数（入力・出力・画像・キャッシュ読み書き）を返すように",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://huggingface.co/blog/allenai/molmoweb2",
+  "title": "Ai2、ブラウザを画面を見ながら操作するオープンなエージェント MolmoWeb 2 を公開（4B〜27B、実際のサイトでの強化学習、重み・データ・学習コードを公開）",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://zenn.dev/usagit/articles/fb43046996fbf0",
+  "title": "Zenn：claude -p を子プロセスとして自動で回すときの落とし穴4つ（許可していない道具が動く、止めたのに終了コード0、親のトークンが読める、Linuxのサンドボックスとの組み合わせ）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "許可していないのに動くものを確かめる"
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://qiita.com/yoshikoma/items/72f90303973ab478ebc2",
+  "title": "Qiita：Claude Code の使用量は99%超が入力。/clear・画像はサブエージェントへ・自動要約を200Kに固定で、1回の送信量の中央値が29.6万→11.6万に",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-03",
+  "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.47.0",
+  "title": "ComfyUI v0.47.0：Partner Nodes に Ideogram 4.6、ElevenLabs SFX v3、Tripo Smart UV などを追加、生成途中の文章の表示にも対応",
+  "publisher": "ComfyUI",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+  "title": "GitHub Copilot、GitHubが確認したMCPサーバー「コネクター」に Azure DevOps・Trello・Todoist など17サービスを追加（公開プレビュー）",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.335",
+  "title": "Claude Code v2.1.335：MCPサーバーを claude.ai のコネクターに登録する claude mcp add --web、中断時の Interrupt フック、harness-audit を追加",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+  "title": "Google、Gemini API の Interactions API で、会話の途中にシステム指示と使える関数を変える system_input をプレビュー公開（プロンプトキャッシュを保ったまま）",
+  "publisher": "Google",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://huggingface.co/blog/allenai/molmo3",
+  "title": "Ai2、画像と動画を理解するオープンなモデル Molmo 3（4B・8B）を公開。奥行きや距離の推定、点・輪郭・3Dの箱での指し示しに対応し、学習データとコードも公開",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://qiita.com/xeon_lagunas/items/0f53b9d27de9bbecde27",
+  "title": "Qiita：CLAUDE.md に書いても守られなかった変更禁止のルールを、Claude Code の hooks で止めた Unity 開発の記録。止めるのは取り返しのつかない操作だけ、残りは知らせるだけ",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": "CLAUDE.md の決まりを「止める・知らせる・お願い」に仕分ける"
+ },
+ {
+  "date": "2026-12-04",
+  "url": "https://bfl.ai/blog/flux-3-1",
+  "title": "Black Forest Labs、画像の生成と編集を約3秒で行う FLUX 3.1 Image を公開。範囲を塗って直す編集、複数の見本でそろえる描写、文字の編集、最大16MPに対応",
+  "publisher": "Black Forest Labs",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+  "title": "Claude Code v2.1.337：/plugin install にgitの住所を貼ってプラグインを導入。スキルの「Run in background」、auto modeで確認できない操作で claude -p がエラー終了",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://huggingface.co/blog/qwen4",
+  "title": "Alibaba の Qwen チーム、文章・画像・動画を読める Qwen4-35B-A3B を Apache-2.0 で公開。100万トークンの文脈、llama.cpp や MLX で手元で動かす手順も（Hugging Face ブログ）",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/",
+  "title": "GitHub Copilot code review、プルリクエストで追加・更新した依存パッケージの脆弱性とライセンスを調べてコメントする2つのスキャンを公開プレビュー",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://zenn.dev/nopposan/articles/2ec989036e714f",
+  "title": "Zenn：自作ラッパーが --resume のときに --system-prompt-file を渡さず、システムプロンプトが96日間届いていなかった記録。仕組みが動いたかでなく、中身が届いたかを「カナリア」で確かめる",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "合言葉で、AIに決まりが届いているか確かめる"
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://qiita.com/tmaru-eng/items/967828f9c8653d512a79",
+  "title": "Qiita：Claude Code と Codex の記憶を、iCloud 上の Obsidian vault とスクリプト memory.mjs で Mac・Windows 間に共有する自作の仕組み「agent-memory」",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-05",
+  "url": "https://zenn.dev/kamijoharuto/articles/advent-2026-daily-report-haiku",
+  "title": "Zenn：Claude Code の前日の作業から日報を作り、Claude Haiku が詠んだ俳句の情景を背景画像にして、Slack の自分のチャンネルに毎朝1枚の画像で届ける仕組み",
+  "publisher": "Zenn",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://blog.github.com/changelog/2026-12-04-github-copilot-in-visual-studio-code-november-2026-releases/",
+  "title": "GitHub Copilot in VS Code 11月の更新：ブラウザを操作する Browser Use、返事待ち順に並べる Inbox mode、エージェント用 Dev Container など",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://mistral.ai/products/vibe/",
+  "title": "Mistral、チャットとコーディングエージェントを「Vibe」に統合。Le Chat は Vibe に、CLI は無料モードや手元のモデルでも動く",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+  "title": "Anthropic と OpenAI が共同声明：未公開AIの試験中に一部の暗号の弱点を発見。NIST の耐量子暗号は影響なし、移行の前倒しを支持",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://zenn.dev/kazu_aiengineer/articles/learn-mcp-max-token-budget",
+  "title": "Zenn：Microsoft Learn MCP を maxTokenBudget=2000 で絞ると返答は約半分。ただし10件中5件ほどは本文ごと省かれる（筆者の実測）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "MCPの返事を測って、上限の値を決める"
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://zenn.dev/everyinfra/articles/qwen-agent-mcp-ecommerce-review-analyst",
+  "title": "Zenn：Qwen-Agent と MCP で通販3サイトの購入判断エージェントを作成。成功した呼び出しでも中身が無関係・空・欠けている結果を確かめる工夫",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-06",
+  "url": "https://qiita.com/CuCl/items/d7f7f6d4e9a1c8cfcfd3",
+  "title": "Qiita：Minecraft のRPG用データパックの大部分を Claude Code に書かせた記録。CLAUDE.md に失敗を蓄積、ゲームを操作して確かめるスキルも",
+  "publisher": "Qiita",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+  "title": "Hatchery「The bitter lesson for agent memory」：要約せずに残した生の記録を、エージェント自身が SQL と全文検索で探す方法が、専用の記憶の仕組みと同等以上の成績",
+  "publisher": "Hacker News",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://zenn.dev/aoken/articles/618c6be10941ea",
+  "title": "Zenn：Claude Code のサブエージェントの memory フィールドを公式ドキュメントで調査。指定すると Read・Write・Edit が足され、記憶フォルダの外にも書ける点に注意",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "記憶を持つ点検係のサブエージェントを作る"
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://zenn.dev/genda_jp/articles/c216b2e632f38d",
+  "title": "Zenn：AIに覚えてほしいことを会話ではなく Git リポジトリに残す運用。作業記録・変更履歴・引き継ぎファイルを書き、ファイルを1つ直すごとにコミット",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+  "title": "Simon Willison、Datasette の中の安全な箱で動く HTML+JS アプリ「Datasette Apps」を動画で紹介。AI向けのプロンプトも作れる",
+  "publisher": "Simon Willison",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://qiita.com/Kintaro_Candy/items/76c7b18659a314308f73",
+  "title": "Qiita：Claude Code の Artifacts で、AWS の主なサービスのサポート終了日を1ページの時間軸に並べ、チームで「使用中」などの印を付けられるカレンダーを作成",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-07",
+  "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+  "title": "GitHub Gist「LLM UI Smells and How to Avoid Them」：AIに作らせた画面にありがちな8つの見た目のクセと、その直し方",
+  "publisher": "Hacker News",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+  "title": "GitHub、作業の1回ごとにモデル・進め方・考える深さを自動で選ぶ「Copilot Fusion」を全Copilotプランで一般提供。外部の比較で1位、費用は約3分の1と発表",
+  "publisher": "GitHub",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+  "title": "Claude Code v2.1.339：Remote Control を既定でオンにする前にターミナルで確認、許可の画面で打った日本語が消える不具合を修正、定期タスクの抜け・重複を修正",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+  "title": "Cohere、日本語を含む14言語の音声認識 Transcribe 2 を Apache 2.0 で公開。Simon Willison はスマホから Claude Code で、話しながら文字にするアプリを作成",
+  "publisher": "Simon Willison",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://zenn.dev/joer/articles/9634a58675d492",
+  "title": "Zenn：AIが量産しがちな Supabase の RLS（行ごとの権限）の設定ミス5つと、PRごとに実際の読み書きを試して止める仕組み（筆者自作の SchemaWall）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://qiita.com/tntetsu/items/b1c26c3a3a6efe9c6ce1",
+  "title": "Qiita：Claude Code への指示だけで5か月育てたソフトを、AIと振り返って分かった3つの落とし穴。会話記録は既定30日で消える、gitは実際の作業より遅れる、記憶と記録は食い違う",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": "会話の記録を守って、根拠つきで振り返る"
+ },
+ {
+  "date": "2026-12-08",
+  "url": "https://qiita.com/takamatt_ai/items/5f2a7eb661445d56bdaf",
+  "title": "Qiita：Claude Code にゲームを8本作ってもらい、4歳の子どもと大人に遊ばせた記録。受けたのは「さわると何かが起きる」もの。面白さの物差しを数字で先に渡すと調整が早くまとまった",
+  "publisher": "Qiita",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+  "title": "Claude Code v2.1.340：accept edits モードで mv を毎回確認、Windows のバックスラッシュの扱いを Git Bash に合わせる、多数の不具合修正",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+  "title": "NVIDIA、Amazon のコーディング向け公開モデル Ergo を Vera Rubin と Blackwell で速く動かす最適化を紹介",
+  "publisher": "NVIDIA",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c",
+  "title": "Zenn：人の作業は約12時間。キー設定と仕様の決定だけで Claude にアプリを作らせ、App Store 審査に出して公開した記録と、効いた4つの仕組み",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "決めていないことを、AIに推測させず質問させる"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://qiita.com/spumoni/items/3507d7484e97f8b5405e",
+  "title": "Qiita：MCPサーバーの接続とSkills。接続先の権限は設定で、手順はスキルで。Claude Code と Codex での設定と確認の手順",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+  "title": "Google、画像の一部だけの編集・層への分割・透明な背景に対応した画像モデル Nano Banana 3 を発表",
+  "publisher": "Google DeepMind",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+  "title": "Claude Code v2.1.341：サンドボックス内のコマンドが SSH やクラウドの保存済みログインを既定で読めなくなる。設定によって自動モードで始まってしまう不具合や、要約の速さなども改善",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://huggingface.co/blog/recall-eval",
+  "title": "Hugging Face、コーディングエージェントの作業記録から過去の情報を探せるかを測るベンチマーク recall-eval を公開。676問・3言語、採点スクリプトと基準の検索ツール付き",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode",
+  "title": "Zenn：WSL の Claude Code が毎回「手動」で始まる原因は CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1。sandbox.credentials で個別に隠す設定へ置き換えた記録",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code",
+  "title": "Zenn：Claude Code の決まった雑務を手元の小さなAI（Ollama）で解き、機械的に確かめて落ちたものだけ Claude Haiku に回す構成。クラウドに回す量は約半分、正解数も Haiku だけより増加（筆者の実測）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "claude -p の荷物を減らして、1回の費用を比べる"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://simonwillison.net/2026/Dec/8/earshot/",
+  "title": "Earshot：Claude Opus 5.5 の助けで Cohere Transcribe 2 Nano を4ビット化（約290MB）し、ブラウザだけで話し声を文字にするアプリ。iPhone の Safari でも動作",
+  "publisher": "Simon Willison",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+  "title": "ComfyUI v0.48.0：NVIDIA と AMD の GPU で使える Spark attention、Ideogram 4.6、3D 生成の Direct3D-V3、音楽生成 YuE2 の対応などを追加",
+  "publisher": "ComfyUI",
+  "corner": "creative",
+  "experiment": null
+ }
+]

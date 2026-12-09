@@ -1,0 +1,267 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIレビューは何人で見る？とAIの家計簿｜実践ガイド 2026-12-01</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-01/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月1日（火）・放送 約8分</div>
+<h1>AIレビューは何人で見る？とAIの家計簿</h1>
+<p class="lead">GitHub が、複数のAIに別々にコードを見させて結果をまとめる Copilot コードレビューの仕組みを公開し、IBM は文書を構造化データに変える小型モデル Granite Docling V2 を出しました。実践面では、AIへの依頼を「完了条件」から書く方法や、コーディングエージェントの費用を手元で記録する OSS が話題です。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：Claude Code の家計簿をつけて、重い頼み方を1つ直す</a></li>
+<li><a href="#news-1">GitHub Blog：Copilot コードレビューは、独立した複数のAIレビュー役の結果を、投票かAIのまとめ役で1つにする。料金と深さの違う3段階を用意</a></li>
+<li><a href="#news-2">IBM、文書のページを1回で構造化データに変える小型モデル Granite Docling V2（2B・500M）を Apache 2.0 で公開。表・数式・読む順番も保ち、日本語にも強化</a></li>
+<li><a href="#news-3">Zenn：AIエージェントへの依頼は「完了条件」を先に書く。成果物の形・観測できる状態・やってはいけないことの3つの型と、曖昧な条件の直し方</a></li>
+<li><a href="#news-4">Zenn：Grafana Labs の OSS「agento11y」の local app で、Claude Code などコーディングエージェントの利用状況と推定費用を、手元だけに記録して見える化する</a></li>
+<li><a href="#news-5">Qiita：Claude Code の定期実行で毎日更新するサイトに CodeRabbit の自動レビューを入れた14日間。PR化の手順、公開前の秘密情報の掃除、23件の指摘の中身</a></li>
+<li><a href="#news-6">Latent Space：Canva の AI 研究責任者に聞く。レイアウトを計画してから描く画像モデル Craft、デザインを直す Brush、評価の回し方、一般提供になった MCP</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>Claude Code の家計簿をつけて、重い頼み方を1つ直す</h2>
+<div class="meta">関連ニュース：<a href="#news-4">Zenn：Grafana Labs の OSS「agento11y」の local app で、Claude Code などコーディングエージェントの利用状況と推定費用を、手元だけに記録して見える化する</a></div>
+<div class="task"><h4>実験：Claude Code の家計簿をつけて、重い頼み方を1つ直す</h4><dl class="kv"><dt>目的</dt><dd>同じくらいの作業を2回頼み、頼み方を直す前と後で、推定費用とやり取りの量を比べる</dd><dt>使用ツール</dt><dd>agento11y（local app）、Claude Code</dd><dt>必要な準備</dt><dd>Claude Code が使える環境、agento11y のインストール（macOS は brew install grafana/grafana/agento11y。Linux は公式 README のインストール用スクリプト、Windows は go install）、練習に使ってよい小さなリポジトリ（記録にはプロンプト本文も全文残るので、秘密の情報を扱わないもの）</dd><dt>所要時間</dt><dd>約30分</dd><dt>費用</dt><dd>無料（agento11y は Apache 2.0 の OSS。Claude Code の利用料は別）</dd></dl><b>手順</b><ol><li>下のコマンドで、匿名の利用統計を止めてから、記録を手元だけに残すモードで Claude Code を起動する</li><li>いつもの頼み方で小さな作業を1つ頼む（例：「READMEを読みやすくして」）</li><li>終わったら agento11y local open で画面を開き、Sessions でそのセッションの推定費用・トークン数・ツールの使用回数をメモする</li><li>詳細画面の「注目すべきターン」で、いちばん重いやり取りを開き、なぜ重かったか（大きなファイルを丸ごと読んだ、など）を1行で書く</li><li>頼み方を直す（読む場所を指定する、完了条件を先に書く、など）</li><li>同じくらいの作業を、直した頼み方でもう一度頼み、2つのセッションの数字を並べて比べる</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>export DO_NOT_TRACK=1
+agento11y claude --local
+agento11y local open</pre></div><div class="meta">出典：<a href="https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md" target="_blank" rel="noopener noreferrer">https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md</a></div><dl class="kv"><dt>完成するもの</dt><dd>直す前と後の2セッションの数字を並べたメモと、「重かった理由」1行</dd><dt>確認方法</dt><dd>Sessions 画面に2つのセッションが表示され、それぞれの推定費用とトークン数をメモに書けていれば成功。数字が下がらなくても、理由が1行書ければ合格</dd></dl><div class="meta">参考：<a href="https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md" target="_blank" rel="noopener noreferrer">https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md</a>　<a href="https://github.com/grafana/agento11y" target="_blank" rel="noopener noreferrer">https://github.com/grafana/agento11y</a>　<a href="https://zenn.dev/mtanda/articles/20261201-agento11y-local-app" target="_blank" rel="noopener noreferrer">https://zenn.dev/mtanda/articles/20261201-agento11y-local-app</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-01 Claude Code の家計簿をつけて、重い頼み方を1つ直す
+- 参考ニュース: Zenn：Grafana Labs の OSS「agento11y」の local app で、Claude Code などコーディングエージェントの利用状況と推定費用を、手元だけに記録して見える化する
+- ガイド: guides/2026-12-01.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">84</span>/100</span>
+<h2>1. GitHub Blog：Copilot コードレビューは、独立した複数のAIレビュー役の結果を、投票かAIのまとめ役で1つにする。料金と深さの違う3段階を用意</h2>
+<div class="meta">GitHub・公開 2026-11-30 17:30</div>
+<div class="meta">出典：<a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noopener noreferrer">https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/</a></div>
+<p class="concl"><b>結論：</b>GitHub は Copilot のコードレビューで、複数のAIレビュー役に別々に変更を見させ、その結果を1つにまとめる仕組みを解説しました。同じ費用なら、強いAI1体より、違う種類の小さめのAIを複数使う方が良いことが多いとしています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>大事な変更をマージする前に、同じ差分をクロードと別の会社のAIに見せて、両方が指摘したところから直すと、見落としが減って面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>別々のAIが同じ変更を見る</b>：1つのAIが不具合を見つける確率が6割なら、別々に2回見ると約84%、3回で約94%になる、という考え方です。</li>
+<li><b>違う種類のAIを混ぜると強い</b>：同じAIを繰り返すと3回ほどで効果が頭打ちになります。会社の違うAIを混ぜると、見落としの癖が違うので、より多く見つかりました。</li>
+<li><b>結果は投票かまとめ役で整理</b>：投票は「何体が同じ指摘をしたか」で弱い指摘を消す方法です。まとめ役は、別の賢いAIが指摘を確かめて整理する方法で、手間はかかるが質が高いとしています。</li>
+<li><b>軽い・標準・念入りの3段階</b>：作業の途中は安くて速い軽いレビュー、マージ前は念入りなレビュー、という使い分けを想定しています。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>レビュー役を複数にし、違う会社のAIを混ぜ、指摘を「投票」か「AIのまとめ役」で整理する設計と、その効果の数字を公開した点。</dd>
+<dt>なぜ重要か</dt><dd>AIレビューは「見落とし」と「どうでもいい指摘の多さ」の両方が悩みでした。複数で見て、意見が重なるものを残すと、両方を減らせることを数字で示しています。</dd>
+<dt>従来との違い</dt><dd>従来は1体のAIが1回レビューする形が基本でした。今回は、独立した複数のレビューを組み合わせ、確かめてから出す形です。</dd></dl><ul>
+<li>少なくとも1体が見つける確率は 1 −（1 − 1体の確率）の n 乗で考えられる</li>
+<li>同じモデルの繰り返しは見落としが重なるので、効果は3回ほどで頭打ち</li>
+<li>投票は速くて安いが、何体以上で残すかの線引きは変更ごとに最適が違う</li>
+<li>AIのまとめ役は、意見の食い違いを解消し、正しさを確かめ、細かすぎる指摘を消す</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自分のプルリクエストを、違う会社のAI2つにレビューさせて重なった指摘から直す</li>
+<li>エージェントの成果物チェックを、軽い確認と念入りな確認の2段階に分ける</li>
+</ul>
+<div class="task"><h4>今日すぐできること：2つのAIに同じ変更をレビューさせる</h4><dl class="kv"><dt>目的</dt><dd>違うAIの指摘を比べて、重なる指摘と片方だけの指摘を見分ける</dd><dt>使用ツール</dt><dd>Claude、別の会社のチャットAI（どれか1つ）</dd><dt>必要な準備</dt><dd>最近の小さな変更（数十行程度）があるリポジトリ</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料枠で可能</dd><dt>無料の代替</dt><dd>各AIの無料プランで試せる</dd></dl><b>手順</b><ol><li>小さな変更の差分（git diff の結果）をコピーする</li><li>下のプロンプトに差分を貼り、Claude と別の会社のAIの両方に送る</li><li>返ってきた指摘を「両方が言った」「片方だけ」に分けて並べる</li><li>片方だけの指摘は、自分でコードを見て本当かどうか確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の変更（差分）をレビューしてください。見つけた問題は1件ずつ、(1)場所（ファイルと行）(2)何がまずいか (3)それが実際に起きる具体的な場面、の3つで書いてください。確信がないものは「要確認」と書き、見た目の好みだけの指摘は出さないでください。
+
+（ここに差分を貼る）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>2つのAIの指摘を「重なり／片方だけ」に分けた一覧</dd><dt>確認方法</dt><dd>重なった指摘が1件以上あるか、片方だけの指摘を本物か誤りかに分けられていれば成功</dd></dl><div class="meta">参考：<a href="https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/" target="_blank" rel="noopener noreferrer">https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/</a></div></div>
+<h4>発展：自分用「AIレビュー投票」スクリプト（2〜3時間）</h4><p>同じ差分を複数のAIに送り、指摘を場所ごとにまとめて、2体以上が言ったものだけを先に表示する小さな道具を作る。</p><ol>
+<li>差分を受け取り、同じプロンプトで2〜3種類のAIに送る</li>
+<li>指摘を「ファイルと行」でまとめて重複を数える</li>
+<li>2体以上が指摘したものを上に、1体だけのものを「要確認」として下に出す</li>
+</ol>
+<h3>利用条件・料金</h3><p>Copilot の各段階の個人向け料金は記事に記載なし。未確認（GitHub の Copilot 料金ページで確認）。</p>
+<div class="meta">実践可能性：高：考え方は、手元の差分を2つの違うAIに見せて比べるだけで真似できる。<br>信頼性：GitHub 公式ブログの本文で確認。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">75</span>/100</span>
+<h2>2. IBM、文書のページを1回で構造化データに変える小型モデル Granite Docling V2（2B・500M）を Apache 2.0 で公開。表・数式・読む順番も保ち、日本語にも強化</h2>
+<div class="meta">Hugging Face・公開 2026-11-30 15:10</div>
+<div class="meta">出典：<a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</a></div>
+<p class="concl"><b>結論：</b>IBM の Docling チームが、文書のページをまとめて構造化データに変える小型モデル Granite Docling V2 を公開しました。出力は DocLang という形式で、Docling を使うとマークダウン、HTML、JSON に変えられます。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>たとえば、紙の取扱説明書や学校のプリントをスキャンして、表や見出しを保ったままマークダウンにすると、自分用のAIに質問できる資料集が作れて面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>文書の1ページを一度に変換</b>：画像として見たページを、見出し・本文・表などの種類と並び順つきのデータに、1回で変えます。</li>
+<li><b>表・数式・読む順番も保つ</b>：細かい文字、複雑な表、数式、論文・決算資料・申込書・スライドなど、いろいろな文書に対応するとしています。</li>
+<li><b>2Bと500Mの2サイズ</b>：2B が最も正確で、500M は少しだけ精度を下げて、ずっと速く動きます。</li>
+<li><b>Apache 2.0 で公開</b>：商用でも使いやすい Apache 2.0 ライセンスです。モデルカードには、日本語などで前の版より大きく強くなったと書かれています。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>前の版より正確で、2B と 500M の2サイズになり、表だけ・数式だけなど一部の要素だけを取り出す使い方もできる点。</dd>
+<dt>なぜ重要か</dt><dd>PDF や紙の資料をAIに読ませるとき、表や読む順番が崩れると答えの質が落ちます。手元で動く小さなモデルで、構造を保ったまま変換できるのは、資料をAIに渡す下ごしらえに役立ちます。</dd>
+<dt>従来との違い</dt><dd>前の Granite Docling 258M や SmolDocling の後継で、精度と速さの両方を上げ、英語以外の文書にも強くなった。</dd></dl><ul>
+<li>画像と文章を両方扱えるAI（ビジョン言語モデル）が、ページ全体を一度に読む</li>
+<li>出力はオープンな文書形式 DocLang で、Docling でマークダウンなどに変換できる</li>
+<li>Transformers、vLLM、Apple シリコン向けの MLX-VLM、Docling で動かせる</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>手持ちのPDF資料をマークダウンに変えて、自作のAIエージェントの資料棚に入れる</li>
+<li>スキャンした表を取り出して表計算に貼る</li>
+</ul>
+<div class="task"><h4>今日すぐできること：Granite Docling V2 の使い方を確認して準備する</h4><dl class="kv"><dt>目的</dt><dd>手元で1ページの文書を変換する準備をする</dd><dt>使用ツール</dt><dd>Python、Hugging Face Transformers</dd><dt>必要な準備</dt><dd>Python が使えるパソコン（モデルカードの例は NVIDIA の GPU を使う設定）</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（自分のパソコンで動かす場合）</dd><dt>無料の代替</dt><dd>GPU が無い場合は、Hugging Face 上のプレイグラウンド（Space）で試す</dd></dl><b>手順</b><ol><li>モデルカード（granite-docling-v2-500m）を開き、使い方の欄を読む</li><li>下のコマンドで必要なライブラリを入れる</li><li>モデルカードの Python の例をコピーし、画像のパスを自分の1ページ画像に変えて実行する</li><li>出てきた結果を元のページと見比べ、表や見出しの順番が保たれているか確かめる</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>pip install &quot;transformers&gt;=5.23.0&quot; torch torchvision pillow docling-core</pre></div><div class="meta">出典：<a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m" target="_blank" rel="noopener noreferrer">https://huggingface.co/ibm-granite/granite-docling-v2-500m</a></div><dl class="kv"><dt>完成するもの</dt><dd>1ページ分の文書を変換した結果</dd><dt>確認方法</dt><dd>元のページの見出しと表が、変換結果にも同じ順番で入っていれば成功</dd></dl><div class="meta">参考：<a href="https://huggingface.co/ibm-granite/granite-docling-v2-500m" target="_blank" rel="noopener noreferrer">https://huggingface.co/ibm-granite/granite-docling-v2-500m</a>　<a href="https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models</a></div></div>
+<h4>発展：PDFフォルダを「AIが読める資料棚」に変える道具（3〜4時間）</h4><p>フォルダ内の文書を1ページずつ変換し、マークダウンにして保存し、エージェントが検索できるようにする。</p><ol>
+<li>PDFをページごとの画像にする</li>
+<li>Granite Docling V2 で変換し、Docling でマークダウンに書き出す</li>
+<li>できたファイルをエージェントの参照フォルダに置き、質問して答えを確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>モデルは Apache 2.0 で無料。手元で動かす場合のパソコンの性能は各自で確認（モデルカードの例は NVIDIA の GPU を使う設定）。</p>
+<div class="meta">実践可能性：中：インストールとPythonの例をコピーすれば動かせるが、例はGPU前提。<br>信頼性：Hugging Face 上の IBM 公式ブログとモデルカードで確認。</div></section>
+<section class="card" id="news-3"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">74</span>/100</span>
+<h2>3. Zenn：AIエージェントへの依頼は「完了条件」を先に書く。成果物の形・観測できる状態・やってはいけないことの3つの型と、曖昧な条件の直し方</h2>
+<div class="meta">Zenn・公開 2026-11-30 21:22</div>
+<div class="meta">出典：<a href="https://zenn.dev/aletheia_jp/articles/5324a1b82f7c5e" target="_blank" rel="noopener noreferrer">https://zenn.dev/aletheia_jp/articles/5324a1b82f7c5e</a></div>
+<p class="concl"><b>結論：</b>AIエージェントへの依頼で手戻りが起きる主な原因は、「何ができたら完了か」を書いていないこと、という記事です。完了条件を3つの型で依頼の最初に書き、形容詞を数・場所・形式・期限に置き換えると、受け取りでもめにくくなるとしています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>たとえば、エーアイに頼む前に「これがそろっていたら即OK」を3行だけ書いて、依頼文の頭に置くと、受け取りの手直しが減って面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>条件は依頼の最初に書く</b>：「何ができたら終わりか」が無いと、AIが止まる場所が毎回ずれます。筆者は、条件を先に書くと手直しの回数が平均2回前後から1回未満に減ったとしています。</li>
+<li><b>型1：成果物の形</b>：何を、どこに、どの形で作るかを決めます。形が決まれば、進め方はAIが選べます。</li>
+<li><b>型2：外から確かめられる状態</b>：「正しく動くこと」ではなく、「前提・操作・結果」の3点で、外から見て判定できる形にします。</li>
+<li><b>型3：やってはいけないこと</b>：「既存のファイルを上書きしない」など。筆者はこれを毎回3〜5個入れています。条件は全部で5〜8個までが目安です。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>完了条件を「成果物の形」「観測できる状態」「否定条件」の3つに分け、曖昧な言葉の具体的な直し方を実例で示した点。</dd>
+<dt>なぜ重要か</dt><dd>AIに長い作業を任せるほど、最後に「思っていたのと違う」が起きたときの損が大きくなります。最初に条件を書くだけで、その多くを防げます。</dd>
+<dt>従来との違い</dt><dd>完了条件を受け取り時のチェック表として使うのではなく、作業前に依頼文に入れて、AIの進め方そのものを決める点。</dd></dl><ul>
+<li>型2はテストの書き方（前提・操作・結果）と同じ考え方</li>
+<li>「いい感じに」「漏れなく」「速く」などの形容詞は、数・場所・形式・期限に置き換える</li>
+<li>「丁寧に」のように置き換えられない言葉は、条件ではなく感想なので外す</li>
+<li>条件にない理由で差し戻したくなったら記録し、次回の条件に足す</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>Claude Code への作業依頼の冒頭に完了条件ブロックを付ける</li>
+<li>毎回の定期実行の指示書に、やってはいけないことを3つ入れる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：次の依頼を「完了条件」つきで書き直す</h4><dl class="kv"><dt>目的</dt><dd>曖昧な依頼を、判定できる条件つきの依頼に変える</dd><dt>使用ツール</dt><dd>Claude、Claude Code（どちらでも可）</dd><dt>必要な準備</dt><dd>最近AIに頼んだ、または頼みたい作業を1つ</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料枠で可能</dd><dt>無料の代替</dt><dd>AIを使わず、紙に3行書いて振り分けるだけでも効果がある</dd></dl><b>手順</b><ol><li>受け取る場面を想像し、「これがそろっていたら即OK」を3行で書く</li><li>3行を型1（形）・型2（前提・操作・結果）・型3（やってはいけないこと）に振り分ける</li><li>下のプロンプトで、自分の依頼文の曖昧な言葉を直してもらう</li><li>直した依頼文でAIに作業を頼み、条件どおりに終わったか確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の依頼文を、AIエージェントに渡す前に点検してください。
+(1)「いい感じに」「漏れなく」「速く」のような形容詞を探し、数・場所・形式・期限のどれかに置き換えた案を出してください。
+(2) 完了条件を3つの型に分けて書き直してください。型1：成果物の形（何を・どこに・どの形式で）、型2：外から確かめられる状態（前提・操作・結果）、型3：やってはいけないこと（3〜5個）。
+(3) 条件は全部で5〜8個までにしてください。
+
+依頼文：
+（ここに貼る）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>完了条件つきの依頼文</dd><dt>確認方法</dt><dd>型2の条件が1つ以上あり、それを見ればOKかどうか迷わず判定できれば成功</dd></dl><div class="meta">参考：<a href="https://zenn.dev/aletheia_jp/articles/5324a1b82f7c5e" target="_blank" rel="noopener noreferrer">https://zenn.dev/aletheia_jp/articles/5324a1b82f7c5e</a></div></div>
+<h4>発展：完了条件テンプレートをスキルにする（1〜2時間）</h4><p>依頼のたびに3つの型を聞いてくる手順を、Claude Code のスキルやプロジェクトの指示ファイルにまとめる。</p><ol>
+<li>3つの型と書き方の目安を短い文書にまとめる</li>
+<li>依頼の最初に条件を確認するよう、スキルか指示ファイルに入れる</li>
+<li>1週間使い、条件にない理由で差し戻した例を記録して条件を足す</li>
+</ol>
+<h3>利用条件・料金</h3><p>考え方なので無料。使うAIの料金は各サービスによる。</p>
+<div class="meta">実践可能性：高：次の依頼文から、5分ほどで試せる。<br>信頼性：Zenn の個人記事の本文で確認（筆者自身の運用記録で、数字は筆者の集計）。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">84</span>/100</span>
+<h2>4. Zenn：Grafana Labs の OSS「agento11y」の local app で、Claude Code などコーディングエージェントの利用状況と推定費用を、手元だけに記録して見える化する</h2>
+<div class="meta">Zenn・公開 2026-11-30 15:08</div>
+<div class="meta">出典：<a href="https://zenn.dev/mtanda/articles/20261201-agento11y-local-app" target="_blank" rel="noopener noreferrer">https://zenn.dev/mtanda/articles/20261201-agento11y-local-app</a></div>
+<p class="concl"><b>結論：</b>Grafana Labs が開発する Apache 2.0 の OSS「agento11y」は、コーディングエージェントとのやり取りを記録するツールです。local app を使えばクラウドのアカウントなしで、自分のパソコンだけに記録を残し、費用の高いセッションや重いやり取りをブラウザで振り返れます。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>たとえば、一週間記録して、いちばん高くついたやり取りを一つ見直すと、自分のエーアイの使い方の癖が分かって面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>使い方と推定費用を記録</b>：セッションごとの推定費用、使った文字の量（トークン）、ツールを使った回数などを集計します。費用はトークン数と公開料金からの推定です。</li>
+<li><b>記録は自分のPCだけ</b>：Local only を選ぶと、記録は自分のパソコンに保存され、ブラウザで見られます。ただしプロンプトの本文も全文残るので、扱いに注意が必要です。</li>
+<li><b>重いやり取りを見つけられる</b>：失敗したやり取り、いちばん長かったやり取り、たくさん読み込んだやり取りなどを目立たせて表示します。</li>
+<li><b>Claude Code・Codex などに対応</b>：Claude Code、Codex、Copilot CLI、Cursor などに対応。記録される内容はエージェントによって違うことがあります。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>クラウドに送らずに、エージェントの使用量と推定費用をセッション単位・やり取り単位で見られるローカルの画面がある点。</dd>
+<dt>なぜ重要か</dt><dd>エージェントの付属画面だけでは、どの頼み方がたくさん使ったかまでは分かりにくいです。記録が残れば、無駄の多い頼み方を見つけて直せます。</dd>
+<dt>従来との違い</dt><dd>エージェント付属の利用状況表示より細かく、セッションやモデル、作業フォルダ、ブランチごとの内訳を後から見られる。</dd></dl><ul>
+<li>エージェントのフック（決まったタイミングで動く仕掛け）から呼ばれ、手元の local app に情報を送る</li>
+<li>フックが失敗してもエージェントの作業は止まらない</li>
+<li>既知の形の API キーなどは自動で隠すが、それ以外の秘密情報は隠されない</li>
+<li>Local only でも匿名の利用統計は送られる。DO_NOT_TRACK=1 で止められる</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>Claude Code の重いセッション上位を見て、頼み方を直す</li>
+<li>作業フォルダごとの費用を比べ、どのプロジェクトにAIを多く使っているか知る</li>
+</ul>
+<div class="task"><h4>今日すぐできること：agento11y で1回分の作業を記録する</h4><dl class="kv"><dt>目的</dt><dd>Claude Code の1セッションの推定費用とやり取りを、手元の画面で見る</dd><dt>使用ツール</dt><dd>agento11y、Claude Code</dd><dt>必要な準備</dt><dd>Claude Code が使える環境、macOS なら Homebrew（Linux は README のインストール用スクリプト）</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（OSS。Claude Code の利用料は別）</dd></dl><b>手順</b><ol><li>下のコマンドの1行目でインストールする</li><li>2行目で、記録を手元だけに残すモードで Claude Code を起動する</li><li>小さな作業を1つ頼んで終える</li><li>3行目で画面を開き、Sessions に今のセッションが出ているか見る</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>brew install grafana/grafana/agento11y
+agento11y claude --local
+agento11y local open</pre></div><div class="meta">出典：<a href="https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md" target="_blank" rel="noopener noreferrer">https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md</a></div><dl class="kv"><dt>完成するもの</dt><dd>1セッション分の記録が入った手元の画面</dd><dt>確認方法</dt><dd>Sessions 画面に今日のセッションが表示され、推定費用とトークン数が見えれば成功</dd></dl><div class="meta">参考：<a href="https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md" target="_blank" rel="noopener noreferrer">https://github.com/grafana/agento11y/blob/main/plugins/agento11y/README.md</a>　<a href="https://zenn.dev/mtanda/articles/20261201-agento11y-local-app" target="_blank" rel="noopener noreferrer">https://zenn.dev/mtanda/articles/20261201-agento11y-local-app</a></div></div>
+<h4>発展：週1回の「AI使い方ふり返り」（30分〜1時間）</h4><p>Analytics 画面で1週間の費用上位を見て、改善点を1つずつ記録する習慣を作る。</p><ol>
+<li>Settings の History タブで、導入前の過去セッションも取り込む</li>
+<li>費用やトークン数で並べ替え、上位3セッションを開く</li>
+<li>重かった理由と次の頼み方を1行ずつメモし、翌週に変化を比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>OSS（Apache License 2.0）で無料。エージェント自体の利用料は別。</p>
+<div class="meta">実践可能性：高：インストールして起動コマンドを変えるだけで記録が始まる。<br>信頼性：Zenn の解説記事と、GitHub の公式 README（インストールと local モードのコマンド）で確認。</div></section>
+<section class="card" id="news-5"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">71</span>/100</span>
+<h2>5. Qiita：Claude Code の定期実行で毎日更新するサイトに CodeRabbit の自動レビューを入れた14日間。PR化の手順、公開前の秘密情報の掃除、23件の指摘の中身</h2>
+<div class="meta">Qiita・公開 2026-11-30 22:05</div>
+<div class="meta">出典：<a href="https://qiita.com/Subara3/items/e1bdc79c478a9bece874" target="_blank" rel="noopener noreferrer">https://qiita.com/Subara3/items/e1bdc79c478a9bece874</a></div>
+<p class="concl"><b>結論：</b>Claude Code の定期実行で毎朝1ページ追加するサイトに、AIレビューの CodeRabbit を入れた記録です。公開リポジトリなら無料なので公開に切り替え、その前に履歴の秘密情報を掃除した手順や、14日間で見つかった指摘の内訳がまとめられています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>たとえば、自分の CLAUDE.md の決めごとを「機械で確かめられるもの」と「レビューでしか見られないもの」に分けると、検査とレビューの役割分担ができて面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>毎日の更新をPR経由に変更</b>：それまでは検査が通るとそのまま本番の枝に入れていました。日付ごとの枝に入れてPR（変更の提案）を作り、レビューを待つ形に変えました。</li>
+<li><b>14日で23件の指摘</b>：14本の毎日のPRに23件の指摘。画面を縮めると動きが止まる、など開いた直後には気づけない不具合も見つかりました。</li>
+<li><b>決めごと違反が7件で最多</b>：CLAUDE.md に書いた決めごとをレビューの基準として読ませたところ、その違反の指摘が7件ありました。</li>
+<li><b>繰り返す指摘は検査に移す</b>：5回指摘された決めごとは検査スクリプトに移し、それ以降その指摘は出なくなりました。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>AIが毎日自動で書くコードを、AIレビューで点検する流れを実際に回し、指摘の数と種類、限界まで公開した点。</dd>
+<dt>なぜ重要か</dt><dd>AIに自動で作らせるほど、人が全部を見るのは難しくなります。決めごとを読ませたAIレビューを挟み、繰り返す指摘は機械の検査に移す、という育て方が分かります。</dd>
+<dt>従来との違い</dt><dd>検査スクリプトだけでは判定できなかった、文章で書いた決めごとや端の場合の不具合まで点検できるようになった。</dd></dl><ul>
+<li>公開前に履歴を調べ、直書きの合言葉などを設定ファイルとシークレットに移し、古い値は無効化</li>
+<li>ギットハブの自動処理でPRを作るには、リポジトリ設定で作成の許可をオンにする</li>
+<li>設定ファイルでレビューを日本語にし、CLAUDE.md を基準として読ませる</li>
+<li>お試し期間が終わると、ボットが作ったPRはレビューされなくなった</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>Claude Code の定期実行の出力をPRにして、AIレビューを挟む</li>
+<li>CLAUDE.md の決めごとのうち、機械で確かめられるものを検査スクリプトに移す</li>
+</ul>
+<div class="task"><h4>今日すぐできること：決めごとを「検査向き」と「レビュー向き」に分ける</h4><dl class="kv"><dt>目的</dt><dd>CLAUDE.md のルールのうち、検査スクリプトに移せるものを見つける</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>CLAUDE.md などの指示ファイルがあるリポジトリ</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code の利用枠内</dd><dt>無料の代替</dt><dd>CLAUDE.md を自分で読み、手で A・B に分けても同じ効果がある</dd></dl><b>手順</b><ol><li>リポジトリで Claude Code を開く</li><li>下のプロンプトを送る</li><li>「検査向き」の中から、いちばん簡単なものを1つ選ぶ</li><li>それを確かめる短い検査を作るか、作り方をメモする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>CLAUDE.md に書かれた決めごとを1つずつ読み、次の2つに分けて表にしてください。(A) スクリプトで機械的に確かめられるもの（例：文字数、禁止語、ファイルの置き場所）と、その確かめ方の案。(B) 人やAIのレビューでしか判断できないもの（例：動きの自然さ、設計の良し悪し）。ファイルは変更しないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>決めごとを A・B に分けた表</dd><dt>確認方法</dt><dd>A に1つ以上の決めごとが入り、それぞれに確かめ方の案が付いていれば成功</dd></dl><div class="meta">参考：<a href="https://qiita.com/Subara3/items/e1bdc79c478a9bece874" target="_blank" rel="noopener noreferrer">https://qiita.com/Subara3/items/e1bdc79c478a9bece874</a>　<a href="https://www.coderabbit.ai/pricing" target="_blank" rel="noopener noreferrer">https://www.coderabbit.ai/pricing</a></div></div>
+<h4>発展：AIの定期作業を「PR＋AIレビュー」経由にする（2〜3時間）</h4><p>自動で作られる変更を直接入れず、PRにしてAIレビューを通してから入れる流れを作る。</p><ol>
+<li>公開前に履歴を検索し、秘密情報があれば設定とシークレットに移して古い値を無効化する</li>
+<li>定期作業の出力先を日付ごとの枝に変え、PRを作るようにする</li>
+<li>公開リポジトリに CodeRabbit を入れ、CLAUDE.md を基準として読ませる</li>
+</ol>
+<h3>利用条件・料金</h3><p>CodeRabbit は公開リポジトリのレビューが無料（公式料金ページで確認）。非公開リポジトリは有料プラン、14日間のお試しあり。</p>
+<div class="meta">実践可能性：中：公開リポジトリなら無料だが、公開前の秘密情報の確認が必須。<br>信頼性：Qiita の個人記事の本文と、CodeRabbit 公式の料金ページで確認。</div></section>
+<section class="card" id="news-6"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">59</span>/100</span>
+<h2>6. Latent Space：Canva の AI 研究責任者に聞く。レイアウトを計画してから描く画像モデル Craft、デザインを直す Brush、評価の回し方、一般提供になった MCP</h2>
+<div class="meta">Latent Space・公開 2026-11-30 15:00</div>
+<div class="meta">出典：<a href="https://latent.space/p/canva/" target="_blank" rel="noopener noreferrer">https://latent.space/p/canva/</a></div>
+<p class="concl"><b>結論：</b>ポッドキャスト Latent Space が、Canva の AI 研究責任者に新しい自社モデルについて聞きました。画像を作る Craft は描く前に配置を計画し、Brush はデザインを編集します。動画は自社で作らず、外部のモデルと MCP 経由で組み合わせるとしています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>たとえば、自分の曲や動画の告知画像を、タイトルの文字の位置まで指定して作らせ、文字が読みやすいか比べてみると面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>Craft：配置を考えてから描く</b>：Canva が一から作った初の自社モデル。読みやすさやコントラストなど9項目の採点基準を、学習に戻しています。Canva AI の Dream Lab で世界中から使えます。</li>
+<li><b>Brush：デザインを直すAI</b>：デザインの文字や配置などを直すモデル。「Craft が絵を作り、Brush がその周りのデザインを整える」と説明しています。Pro プランで利用できます。</li>
+<li><b>評価を学習に戻す</b>：評価をいいね・よくないねだけでなく、エディタでの利用者の操作から好みを読み取っているとしています。</li>
+<li><b>MCPでAIアシスタントから使える</b>：Canva の MCP（AIアシスタントと外部サービスをつなぐ共通の窓口）は一般提供になり、製品と同じ機能が使えるとしています。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>Canva が画像生成モデルを自社で一から作り、デザインの採点基準を学習に組み込んだ点と、MCP の一般提供。</dd>
+<dt>なぜ重要か</dt><dd>画像生成AIは、文字の読みやすさやレイアウトが苦手になりがちでした。デザインの道具を作ってきた会社が、その点を採点して学習させているのは、チラシやサムネ作りに直結します。</dd>
+<dt>従来との違い</dt><dd>一般的な画像生成は絵を直接描くが、Craft は先に配置を計画してから描く。さらに別のモデル Brush でデザイン全体を整える。</dd></dl><ul>
+<li>Craft は描く前にレイアウトを計画する</li>
+<li>読みやすさ・コントラストなど9項目の採点基準を学習に戻す</li>
+<li>Brush は公開されている基盤モデルをもとにした、画像と文章を扱うモデル</li>
+<li>動画は自社モデルを作らず、MCP 経由で外部モデルと組み合わせる</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>動画のサムネイルやイベントの告知画像を、文字入りで作る</li>
+<li>AIアシスタントから MCP 経由で Canva のデザインを作る流れを試す</li>
+</ul>
+<div class="task"><h4>今日すぐできること：文字入りの告知画像を作らせて読みやすさを見る</h4><dl class="kv"><dt>目的</dt><dd>配置を指定した画像生成で、文字の読みやすさを確かめる</dd><dt>使用ツール</dt><dd>Canva AI（Dream Lab）</dd><dt>必要な準備</dt><dd>Canva のアカウント</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>未確認（Canva の料金ページで確認）</dd><dt>無料の代替</dt><dd>文章生成AIにSVGで告知画像を描かせる方法もある</dd></dl><b>手順</b><ol><li>Canva AI の Dream Lab を開く</li><li>下のプロンプトの（ ）を自分の作品に変えて画像を作る</li><li>文字が読めるか、背景と文字の色の差が十分かを確かめる</li><li>配置の指定を1つ変えてもう一度作り、見比べる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>（作品名）の告知画像を作ってください。横長。上の3分の1に大きなタイトル文字「（作品名）」、下の右すみに小さく「（公開日）」。背景は（雰囲気）。文字と背景の色の差をはっきりさせ、文字に絵が重ならないようにしてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>文字入りの告知画像2枚</dd><dt>確認方法</dt><dd>2枚とも、タイトルと日付が正しい文字で読めれば成功</dd></dl><div class="meta">参考：<a href="https://latent.space/p/canva/" target="_blank" rel="noopener noreferrer">https://latent.space/p/canva/</a></div></div>
+<h4>発展：告知画像の「読みやすさチェック表」（1〜2時間）</h4><p>記事で触れられた読みやすさ・コントラストなどの観点を参考に、自分用のチェック表を作り、生成した画像を毎回それで点検する。</p><ol>
+<li>読みやすさ・色の差・文字の位置など、自分が気にする観点を5つ書く</li>
+<li>同じ告知内容で画像を3枚作り、表で採点する</li>
+<li>点の低い観点をプロンプトに足して、もう一度作って比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Craft は Dream Lab で利用可能、Brush は Pro プラン。利用者の料金や無料枠は未確認（Canva の料金ページで確認）。</p>
+<div class="meta">実践可能性：中：Craft はブラウザで試せるが、Brush は有料プラン。<br>信頼性：Latent Space のインタビュー記事で確認（二次情報。Canva 公式の発表文は今回未確認）。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>

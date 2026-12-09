@@ -1,0 +1,754 @@
+{
+ "date": "2026-12-05",
+ "made_at": "2026-12-05T07:17:56",
+ "seconds": 461.11,
+ "tts": {
+  "provider": "azure",
+  "chars": 5133,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 46,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 6,
+   "sec": 6.9
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.1
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 13.8
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 5,
+   "sec": 0.1
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 7,
+   "sec": 0.2
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.3
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 3,
+   "sec": 4.5
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 2.6
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.6
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.5
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.2
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.5
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.5
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.5
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.0
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.9
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_0efb5d25a0",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 13,
+    "reliability": 25,
+    "relevance": 20
+   },
+   "selected": true,
+   "reason": "公式リリースノートで確認。プラグインを住所から入れる機能など、すぐ試せる変更が多い。"
+  },
+  {
+   "candidate_id": "c_98f0ee3b52",
+   "fetched": true,
+   "scores": {
+    "practice": 12,
+    "novelty": 10,
+    "reliability": 25,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "組織向けの認証の一般公開で、個人がすぐ試す話題になりにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_507ce3c342",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 8,
+    "reliability": 15,
+    "relevance": 14
+   },
+   "selected": false,
+   "reason": "要約から企業の管理機能が中心と分かり、個人向けではないため本文確認せず見送り。"
+  },
+  {
+   "candidate_id": "c_5f7e4623a4",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 6,
+    "reliability": 12,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "AIと直接の関係が薄いデータベース用プラグインの更新のため見送り。"
+  },
+  {
+   "candidate_id": "c_9c6b575547",
+   "fetched": true,
+   "scores": {
+    "practice": 25,
+    "novelty": 13,
+    "reliability": 25,
+    "relevance": 16
+   },
+   "selected": true,
+   "reason": "AIのコード見直しが危ない部品を指摘する機能。有効化の手順と対象プランが公式で確認できた。"
+  },
+  {
+   "candidate_id": "c_f77ee3d12f",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 12,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "要約に変更内容がなく、語れる中身がないため見送り。"
+  },
+  {
+   "candidate_id": "c_9d249009f4",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 13,
+    "reliability": 25,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "内容は良いがGitHubの話題は1本に絞り、設定手順が明確な依存チェックを優先。"
+  },
+  {
+   "candidate_id": "c_d3dbdf2927",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 6,
+    "reliability": 12,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "datasette-charts は11月25日に扱っており、AIとの関係も薄いため見送り。"
+  },
+  {
+   "candidate_id": "c_a7a57e128e",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 10,
+    "reliability": 15,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "本番運用チーム向けの高速化の話で、個人の実践につながりにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_42823a1970",
+   "fetched": true,
+   "scores": {
+    "practice": 10,
+    "novelty": 10,
+    "reliability": 22,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "11月の発表のまとめで、多くは既報。新しく試せることが少ないため見送り。"
+  },
+  {
+   "candidate_id": "c_0712a927f5",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 8,
+    "reliability": 15,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "大規模学習のGPU効率の話で、個人向けではないため見送り。"
+  },
+  {
+   "candidate_id": "c_294380d1fa",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 12,
+    "reliability": 10,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "ロボット向けモデルで個人の制作に結びつきにくく、本文未確認のため見送り。"
+  },
+  {
+   "candidate_id": "c_af355786fa",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 3,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "試験版の番号だけで変更内容が書かれていないため見送り。"
+  },
+  {
+   "candidate_id": "c_49e55bbd6a",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 3,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "試験版の番号だけで変更内容が書かれていないため見送り。"
+  },
+  {
+   "candidate_id": "c_fb701bc6c7",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 4,
+    "reliability": 12,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "AIと関係の薄いデータ入力の解説のため見送り。"
+  },
+  {
+   "candidate_id": "c_9d20888656",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 3,
+    "reliability": 15,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "行政機関向けの契約の話で、個人には関係が薄いため見送り。"
+  },
+  {
+   "candidate_id": "c_01e8ab4285",
+   "fetched": true,
+   "scores": {
+    "practice": 26,
+    "novelty": 12,
+    "reliability": 15,
+    "relevance": 17
+   },
+   "selected": true,
+   "reason": "作業記録から俳句と絵つきの日報を作る具体的な制作例。仕組みと失敗が本文で確認できた。"
+  },
+  {
+   "candidate_id": "c_9a30e65f7f",
+   "fetched": false,
+   "scores": {
+    "practice": 15,
+    "novelty": 8,
+    "reliability": 10,
+    "relevance": 14
+   },
+   "selected": false,
+   "reason": "構想段階の記事で、Zennの枠は確認済みの2本を優先したため見送り。"
+  },
+  {
+   "candidate_id": "c_fcbfe48cc3",
+   "fetched": true,
+   "scores": {
+    "practice": 31,
+    "novelty": 14,
+    "reliability": 17,
+    "relevance": 20
+   },
+   "selected": true,
+   "reason": "指示が96日届いていなかった失敗と、合言葉で届いたかを確かめる方法が具体的で、今日の実験にできる。"
+  },
+  {
+   "candidate_id": "c_2d2bcf849d",
+   "fetched": true,
+   "scores": {
+    "practice": 24,
+    "novelty": 9,
+    "reliability": 15,
+    "relevance": 18
+   },
+   "selected": false,
+   "reason": "良い内容だが、12月4日の放送と同じCLAUDE.mdの話題が続くため見送り。"
+  },
+  {
+   "candidate_id": "c_230b196f7d",
+   "fetched": true,
+   "scores": {
+    "practice": 26,
+    "novelty": 12,
+    "reliability": 15,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "ClaudeとCodexの記憶を端末をまたいで共有する仕組みを、設計と課題まで具体的に説明している。"
+  },
+  {
+   "candidate_id": "c_908ea31a0c",
+   "fetched": false,
+   "scores": {
+    "practice": 15,
+    "novelty": 4,
+    "reliability": 10,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "初心者向けのフォルダ整理で、ここ数日の話題と重なるため見送り。"
+  },
+  {
+   "candidate_id": "c_dbb2285f26",
+   "fetched": true,
+   "scores": {
+    "practice": 25,
+    "novelty": 17,
+    "reliability": 24,
+    "relevance": 14
+   },
+   "selected": true,
+   "reason": "手元で動かせる新しいオープンなモデル。動かし方の手順が公式の紹介記事にある。"
+  },
+  {
+   "candidate_id": "c_33ae4e08ea",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "リリースページに変更内容が表示されず、本文を確認できなかったため見送り。"
+  },
+  {
+   "candidate_id": "c_cf4c73d793",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 6,
+    "reliability": 12,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "大企業の導入事例で、個人が真似しにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_ec02305e0a",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 10,
+    "reliability": 15,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "研究的な解説で、今日の実践につながりにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_62820b412c",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 3,
+    "reliability": 12,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "季節のプロンプト紹介で新しさが少ないため見送り。"
+  },
+  {
+   "candidate_id": "c_089844061e",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 5,
+    "reliability": 12,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "医療分野の講演の紹介で、個人の制作とは遠いため見送り。"
+  },
+  {
+   "candidate_id": "c_66a22631f3",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 4,
+    "reliability": 12,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "法律事務所の事例で、個人が真似しにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_89c5d2b005",
+   "fetched": false,
+   "scores": {
+    "practice": 12,
+    "novelty": 12,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "小型モデルの話題はQwen4を優先し、本文未確認のため見送り。"
+  },
+  {
+   "candidate_id": "c_0c039545bb",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "有料ニュースレターの告知で、中身を確認できないため見送り。"
+  },
+  {
+   "candidate_id": "c_5bdc46f36c",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 6,
+    "reliability": 8,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "番付サイトの裏話の対談で、二次情報のため見送り。"
+  },
+  {
+   "candidate_id": "c_e835193ce5",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 4,
+    "reliability": 8,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "事業の対談で、手を動かす話題ではないため見送り。"
+  },
+  {
+   "candidate_id": "c_ad22a68f53",
+   "fetched": false,
+   "scores": {
+    "practice": 1,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "資金調達の話題で実践性がないため見送り。"
+  },
+  {
+   "candidate_id": "c_9804100d25",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 6,
+    "reliability": 6,
+    "relevance": 2
+   },
+   "selected": false,
+   "reason": "OSの設計の話でAIとの関係が薄いため見送り。"
+  },
+  {
+   "candidate_id": "c_96e6a047d0",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 6,
+    "reliability": 8,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "引用だけの短い記事で、一次情報を確認していないため見送り。"
+  },
+  {
+   "candidate_id": "c_977b13d55e",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 5,
+    "reliability": 6,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "二次情報の報道で本文未確認のため見送り。"
+  },
+  {
+   "candidate_id": "c_28b623dd60",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 8,
+    "reliability": 5,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "話題性は高いが個人の実践につながらず、本文未確認のため見送り。"
+  },
+  {
+   "candidate_id": "c_4f5bd0c1e5",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 2,
+    "reliability": 6,
+    "relevance": 2
+   },
+   "selected": false,
+   "reason": "株価・業績の報道で、制作に役立たないため見送り。"
+  },
+  {
+   "candidate_id": "c_f9fe623a4f",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 3,
+    "reliability": 4,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "個人の体験談の投稿で、一次情報で確かめられないため見送り。"
+  },
+  {
+   "candidate_id": "c_dded687d05",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 8,
+    "reliability": 12,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "本文にプロンプトや数値が載っておらず、具体的な手順を示しにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_06f3b0169c",
+   "fetched": false,
+   "scores": {
+    "practice": 15,
+    "novelty": 5,
+    "reliability": 10,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "指示書の一元管理はここ数日の話題と重なり、Zennの枠も埋まったため見送り。"
+  },
+  {
+   "candidate_id": "c_ca42cf64cf",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "感想が中心の記事と見られ、優先度が低いため見送り。"
+  },
+  {
+   "candidate_id": "c_31294d3d13",
+   "fetched": false,
+   "scores": {
+    "practice": 1,
+    "novelty": 5,
+    "reliability": 6,
+    "relevance": 3
+   },
+   "selected": false,
+   "reason": "論考で実践につながりにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_0f95fa92ee",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 2,
+    "reliability": 4,
+    "relevance": 2
+   },
+   "selected": false,
+   "reason": "資金面の報道で、制作に役立たないため見送り。"
+  },
+  {
+   "candidate_id": "c_6adc200fb4",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 5,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "個人の体験エッセイで、本文未確認のため見送り。"
+  }
+ ],
+ "warnings": []
+}

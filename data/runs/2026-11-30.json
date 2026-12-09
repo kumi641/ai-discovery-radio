@@ -1,0 +1,444 @@
+{
+ "date": "2026-11-30",
+ "made_at": "2026-11-30T07:16:14",
+ "seconds": 386.026,
+ "tts": {
+  "provider": "azure",
+  "chars": 4218,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 20,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 6,
+   "sec": 6.8
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.1
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.1
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.1
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 11.3
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 1,
+   "sec": 0.0
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.4
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.8
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 2.5
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.5
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.4
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.1
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.5
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.1
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.7
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.6
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.4
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.0
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.3
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_d7fadcd7ef",
+   "fetched": true,
+   "scores": {
+    "practice": 28,
+    "novelty": 10,
+    "reliability": 15,
+    "relevance": 17
+   },
+   "selected": true,
+   "reason": "WSL2でClaude Codeが繋がらない症状と回避策を具体的に示し、microsoft/WSLのissueとethtoolの公式マニュアルでも裏付けが取れた。"
+  },
+  {
+   "candidate_id": "c_950e1c405c",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 14,
+    "reliability": 15,
+    "relevance": 18
+   },
+   "selected": false,
+   "reason": "MCPの確認要求への対応差という興味深い実測だが、チーム向け基盤の話で、Zennの採用枠（2件）を個人ですぐ試せる記事に回した。"
+  },
+  {
+   "candidate_id": "c_c1554ceee7",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 6,
+    "reliability": 10,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "円グラフのプラグイン公開でAIとの関係が薄く、本文も未確認のため見送り。"
+  },
+  {
+   "candidate_id": "c_68cfb35a00",
+   "fetched": true,
+   "scores": {
+    "practice": 18,
+    "novelty": 10,
+    "reliability": 18,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "Claude Opus 5.5に試作させて設計の使いにくさを見つけた話は面白いが、本文が短く具体的な変更点が分からないため見送り。"
+  },
+  {
+   "candidate_id": "c_319c1a1713",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 10,
+    "reliability": 20,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "独自エージェント利用時に利用枠が約4倍減る件を、開発元の担当者が『意図した変更』と回答しており、エージェント開発者の費用に直結する。"
+  },
+  {
+   "candidate_id": "c_fd1bf6dc54",
+   "fetched": false,
+   "scores": {
+    "practice": 15,
+    "novelty": 8,
+    "reliability": 10,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "振り返りのまとめ記事で新しい情報が少なく、本文は未確認のため見送り。"
+  },
+  {
+   "candidate_id": "c_273bcb9e86",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 12,
+    "reliability": 15,
+    "relevance": 17
+   },
+   "selected": false,
+   "reason": "権限を絞った自動開発の設計記録として良いが、仕組みが大きく今日すぐ真似しにくいので、Zennの枠を他の記事に回した。"
+  },
+  {
+   "candidate_id": "c_39376b9ded",
+   "fetched": true,
+   "scores": {
+    "practice": 27,
+    "novelty": 13,
+    "reliability": 16,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "8回の実験でAIの完了報告と実際の行動記録を突き合わせ、ずれの形と対策を示しており、誰でも明日から使える。"
+  },
+  {
+   "candidate_id": "c_2474f40ac6",
+   "fetched": true,
+   "scores": {
+    "practice": 5,
+    "novelty": 5,
+    "reliability": 5,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "リリースページに変更内容が表示されず、中身を確認できなかったため見送り。"
+  },
+  {
+   "candidate_id": "c_f222dfc6f0",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 5,
+    "reliability": 5,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "SNSの投稿で本文を確認できず、意見が中心のため見送り。"
+  },
+  {
+   "candidate_id": "c_8850a83cf6",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 8,
+    "reliability": 8,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "学習データ市場の業界話で、個人の制作に結びつきにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_42f8ff4184",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 8,
+    "reliability": 8,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "同上の業界インタビューで、個人の制作への応用が薄いため見送り。"
+  },
+  {
+   "candidate_id": "c_77ab3d65a2",
+   "fetched": true,
+   "scores": {
+    "practice": 8,
+    "novelty": 18,
+    "reliability": 23,
+    "relevance": 10
+   },
+   "selected": true,
+   "reason": "Google Researchの一次情報で、AIモデルの層のつなぎ方を変えて学習を速める新しい仕組み。個人ですぐ使える話ではないが技術の新しさで採用。"
+  },
+  {
+   "candidate_id": "c_df7354f989",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 3,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "SNSの投稿で事実関係を一次情報で確認できないため見送り。"
+  },
+  {
+   "candidate_id": "c_3848cbcaf0",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 8,
+    "reliability": 15,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "小さな修正の影響を調べる大切さを示す良い体験談だが、Zennの枠を他の記事に回した。"
+  },
+  {
+   "candidate_id": "c_d546cb6b89",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 12,
+    "reliability": 15,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "実装したAIとは別のAIに、OKが出るまで検証させる手順で、貼るだけで今日から試せる。今日の実験の元にした。"
+  },
+  {
+   "candidate_id": "c_38368c9f1c",
+   "fetched": true,
+   "scores": {
+    "practice": 18,
+    "novelty": 10,
+    "reliability": 15,
+    "relevance": 16
+   },
+   "selected": false,
+   "reason": "テスト回数の考え方は役立つが、数値や事例は説明用の想定で、Zennの枠を他の記事に回した。"
+  },
+  {
+   "candidate_id": "c_7f95a190ed",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 5,
+    "reliability": 10,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "会社向けのTeamプラン設定の話で個人には当てはまりにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_2523733cb6",
+   "fetched": true,
+   "scores": {
+    "practice": 27,
+    "novelty": 12,
+    "reliability": 20,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "Claude Code公式ドキュメントの追記まとめで、bareモードとreloadSkillsを公式ドキュメント本文でも確認できた。"
+  },
+  {
+   "candidate_id": "c_4e825df2be",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 5,
+    "reliability": 5,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "個人ブログの事件紹介で一次情報を確認できず、制作への応用も薄いため見送り。"
+  }
+ ],
+ "warnings": [
+  "news[5].quick_try: paid task without free_alternative"
+ ]
+}

@@ -1,0 +1,256 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIの記憶はどこに置く？ 生の記録・ファイル・Git｜実践ガイド 2026-12-07</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-07/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月7日（月）・放送 約7分</div>
+<h1>AIの記憶はどこに置く？ 生の記録・ファイル・Git</h1>
+<p class="lead">AIエージェントの「記憶」をどう持たせるかの実践報告が並んだ日。まとめて縮めるより生の記録を残して探させる研究、Claude Code のサブエージェント用メモリの注意点、Git に記録を残す運用などが話題になりました。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：記憶を持つ点検係のサブエージェントを作る</a></li>
+<li><a href="#news-1">Hatchery「The bitter lesson for agent memory」：要約せずに残した生の記録を、エージェント自身が SQL と全文検索で探す方法が、専用の記憶の仕組みと同等以上の成績</a></li>
+<li><a href="#news-2">Zenn：Claude Code のサブエージェントの memory フィールドを公式ドキュメントで調査。指定すると Read・Write・Edit が足され、記憶フォルダの外にも書ける点に注意</a></li>
+<li><a href="#news-3">Zenn：AIに覚えてほしいことを会話ではなく Git リポジトリに残す運用。作業記録・変更履歴・引き継ぎファイルを書き、ファイルを1つ直すごとにコミット</a></li>
+<li><a href="#news-4">Simon Willison、Datasette の中の安全な箱で動く HTML+JS アプリ「Datasette Apps」を動画で紹介。AI向けのプロンプトも作れる</a></li>
+<li><a href="#news-5">Qiita：Claude Code の Artifacts で、AWS の主なサービスのサポート終了日を1ページの時間軸に並べ、チームで「使用中」などの印を付けられるカレンダーを作成</a></li>
+<li><a href="#news-6">GitHub Gist「LLM UI Smells and How to Avoid Them」：AIに作らせた画面にありがちな8つの見た目のクセと、その直し方</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>記憶を持つ点検係のサブエージェントを作る</h2>
+<div class="meta">関連ニュース：<a href="#news-2">Zenn：Claude Code のサブエージェントの memory フィールドを公式ドキュメントで調査。指定すると Read・Write・Edit が足され、記憶フォルダの外にも書ける点に注意</a></div>
+<div class="task"><h4>実験：記憶を持つ点検係のサブエージェントを作る</h4><dl class="kv"><dt>目的</dt><dd>サブエージェントに記憶を持たせ、2回目の点検で前回の気づきが生きるか、そして記憶フォルダの外を書きかえないかを確かめる</dd><dt>使用ツール</dt><dd>Claude Code、Git</dd><dt>必要な準備</dt><dd>Claude Code が使える状態にする、README.md などの文書があり、Git で管理しているプロジェクトを1つ用意する、作業前に git status で変更がない状態にしておく</dd><dt>所要時間</dt><dd>約30分</dd><dt>費用</dt><dd>Claude Code の利用料の範囲</dd><dt>無料の代替</dt><dd>サブエージェントを使わず、点検の気づきを自分で notes.md に書き、次回の依頼で読ませる</dd></dl><b>手順</b><ol><li>プロジェクトに .claude/agents/note-checker.md というファイルを作り、下の内容を貼る</li><li>Claude Code で「note-checker サブエージェントを使って README.md の分かりにくい所を点検して」と頼む</li><li>終わったら .claude/agent-memory-local/note-checker/MEMORY.md ができているか開いて、何が書かれたか読む</li><li>git status を実行し、記憶のフォルダ以外のファイルが変わっていないか確かめる</li><li>もう一度同じ依頼をして、前回の気づきをふまえた点検になっているか比べる</li><li>記憶に残った内容のうち、ずっと守りたいものだけを自分で CLAUDE.md やエージェントの本文に移す</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>---
+name: note-checker
+description: Reviews README and other docs for unclear wording. Use when asked to check documents.
+tools: Read, Grep, Glob
+memory: local
+---
+
+You are a document checker. Do not change any files outside your memory directory. As you review, update your agent memory with recurring problems you find and the preferences the user gives you.</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/sub-agents</a></div><dl class="kv"><dt>完成するもの</dt><dd>記憶を持つ点検係のサブエージェントと、その MEMORY.md</dd><dt>確認方法</dt><dd>MEMORY.md に点検で見つけた傾向が書かれ、2回目の点検でその内容にふれている。git status で、記憶フォルダ以外の変更がない</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/sub-agents</a>　<a href="https://code.claude.com/docs/en/memory" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/memory</a>　<a href="https://zenn.dev/aoken/articles/618c6be10941ea" target="_blank" rel="noopener noreferrer">https://zenn.dev/aoken/articles/618c6be10941ea</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-07 記憶を持つ点検係のサブエージェントを作る
+- 参考ニュース: Zenn：Claude Code のサブエージェントの memory フィールドを公式ドキュメントで調査。指定すると Read・Write・Edit が足され、記憶フォルダの外にも書ける点に注意
+- ガイド: guides/2026-12-07.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">75</span>/100</span>
+<h2>1. Hatchery「The bitter lesson for agent memory」：要約せずに残した生の記録を、エージェント自身が SQL と全文検索で探す方法が、専用の記憶の仕組みと同等以上の成績</h2>
+<div class="meta">Hacker News・公開 2026-12-06 00:06</div>
+<div class="meta">出典：<a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" rel="noopener noreferrer">https://hatchery.build/blog/the-bitter-lesson-for-agent-memory</a></div>
+<p class="concl"><b>結論：</b>Hatchery のブログで Arjun Kumar 氏が、エージェント（指示すると自分で手順を考えて作業を進める AI）の記憶の作り方を比べました。最初に要約や整理をせず、書きかえない生の記録を残して、AI 自身に SQL と全文検索で探させる方法が、いくつかの評価で専用の記憶システムと同じかそれ以上の成績でした。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>毎日のメモや作業記録をまとめずに全部ためておき、AIに「先月あの件をどう決めたっけ？」と検索させると、自分専用の思い出し係になって面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>まとめずに生の記録を残す</b>：会話や出来事を書きかえずに、そのまま記録として積み上げる。</li>
+<li><b>AI自身が検索して思い出す</b>：記憶が必要なときに、AIがデータベースの検索で記録を探す。</li>
+<li><b>賢いモデルほど効果が大きい</b>：より賢いモデルを使うほど成績が上がり、記録が長いほど差が開いた。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>記憶を「先にまとめて小さくする」のではなく、「全部残して、必要なときに探す」方式を、複数の評価用テストで専用システムと比べた点。</dd>
+<dt>なぜ重要か</dt><dd>要約は、あとで何を聞かれるか分からないうちに情報を削るので、大事な細部が落ちることがある。生の記録を探す方式なら、モデルが賢くなるほど自然に強くなる。</dd>
+<dt>従来との違い</dt><dd>Mem0 のように会話ごとに事実を抜き出して保存する方式や、要約に置きかえる方式とちがい、記録そのものは一切書きかえない。</dd></dl><ul>
+<li>書きかえない出来事の記録（イベントログ）に、SQL と SQLite の全文検索 FTS5 で問い合わせる</li>
+<li>記事の比較では、他社の数字の一部は各社の自己申告</li>
+<li>今後の案として、よく使う事実の控え・目次・元の記録の3段構えを提案（実装は次回の記事）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自分のエージェントの会話記録を SQLite に全部残し、検索の道具として渡す</li>
+<li>日々のメモを要約せずに残し、AIに全文検索させて思い出させる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分のメモを全文検索できる箱に入れる</h4><dl class="kv"><dt>目的</dt><dd>まとめない記録をAIに探させる感覚をつかむ</dd><dt>使用ツール</dt><dd>Claude Code（または普段のAIチャット）、Python、SQLite</dd><dt>必要な準備</dt><dd>テキストやMarkdownのメモが入ったフォルダを1つ用意する</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（AIの利用分を除く）</dd></dl><b>手順</b><ol><li>下のプロンプトでAIに小さなスクリプトを作らせる</li><li>スクリプトを実行して、メモをSQLiteの全文検索の表に入れる</li><li>覚えている言葉で検索し、元のメモが出てくるか確かめる</li><li>AIに「この検索を使って〇〇について答えて」と頼み、要約より細かく答えられるか見る</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>notes/ フォルダの .md ファイルを、中身を書きかえずにすべて SQLite の FTS5（全文検索の表）に入れる Python スクリプトを作ってください。1ファイル1行で、ファイル名・更新日時・本文を入れます。あわせて、検索語を受け取って一致したファイル名と前後の文を表示する検索用のコマンドも作ってください。標準ライブラリだけを使い、元のメモは変更しないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>メモを全文検索できる SQLite ファイルと検索スクリプト</dd><dt>確認方法</dt><dd>覚えている単語で検索して、目的のメモが前後の文つきで出てくる</dd></dl><div class="meta">参考：<a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory" target="_blank" rel="noopener noreferrer">https://hatchery.build/blog/the-bitter-lesson-for-agent-memory</a>　<a href="https://www.sqlite.org/fts5.html" target="_blank" rel="noopener noreferrer">https://www.sqlite.org/fts5.html</a></div></div>
+<h4>発展：エージェントの「なんでも記録」と検索の道具（2〜3時間）</h4><p>自作エージェントの会話や道具の実行結果をすべて SQLite に残し、それを検索する道具をエージェント自身に渡す。</p><ol>
+<li>会話と道具の実行結果を1件ずつ記録する表を作る</li>
+<li>FTS5 で全文検索できる表を用意する</li>
+<li>検索を道具（関数）としてエージェントに渡す</li>
+<li>要約だけの場合と、検索ありの場合で答えの細かさを比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>記事は無料で読める。Hatchery の製品の料金は未確認（公式サイトで確認）。</p>
+<div class="meta">実践可能性：中：考え方はすぐ真似できるが、記事の仕組みそのものはまだ公開されていない。<br>信頼性：Hatchery のブログ本文で確認。研究の数字は筆者側の測定で、第三者の再現はまだない。</div></section>
+<section class="card" id="news-2"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">84</span>/100</span>
+<h2>2. Zenn：Claude Code のサブエージェントの memory フィールドを公式ドキュメントで調査。指定すると Read・Write・Edit が足され、記憶フォルダの外にも書ける点に注意</h2>
+<div class="meta">Zenn・公開 2026-12-06 15:00</div>
+<div class="meta">出典：<a href="https://zenn.dev/aoken/articles/618c6be10941ea" target="_blank" rel="noopener noreferrer">https://zenn.dev/aoken/articles/618c6be10941ea</a></div>
+<p class="concl"><b>結論：</b>Claude Code のサブエージェント（メインのAIが仕事を任せる、役割を決めた別のAI）に、memory という設定を1行足すと、作業をまたいで覚えておけるようになります。Zenn の筆者は公式ドキュメントで仕様を確かめ、便利さと注意点を整理しました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>文章の点検係のサブエージェントに記憶を持たせて、自分がよくやる言い回しのクセを覚えさせると、使うたびに点検が上手になっていきそうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>memory の1行で記憶を持つ</b>：サブエージェントの設定ファイルに memory を書くと、作業をまたいでメモを残せる。</li>
+<li><b>保存先は3種類から選ぶ</b>：全プロジェクト共通の user、共有する project、手元だけの local がある。</li>
+<li><b>書く道具が自動で足される</b>：読むだけの係にしても、Write と Edit が足され、記憶フォルダ以外にも書ける。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>サブエージェントごとに、専用の記憶フォルダと MEMORY.md を持たせられる。起動時に MEMORY.md の最初の200行か25KBまでが読み込まれる。</dd>
+<dt>なぜ重要か</dt><dd>「読むだけ」の確かめ係にしたつもりでも、memory を付けると書きこみの道具が足され、普通のファイルも書きかえられるようになる。安全の前提が変わる。</dd>
+<dt>従来との違い</dt><dd>メインの会話の自動メモリーとは別の場所に保存され、サブエージェントの起動時にはメインの記憶は読み込まれない。ただし自動メモリーを切ると memory 指定も効かなくなる。</dd></dl><ul>
+<li>保存先：user は ~/.claude/agent-memory/&lt;名前&gt;/、project は .claude/agent-memory/&lt;名前&gt;/、local は .claude/agent-memory-local/&lt;名前&gt;/</li>
+<li>公式ドキュメント：Read・Write・Edit が足され、記憶フォルダの外でも働く</li>
+<li>disallowedTools で Write を外すと、記憶への書きこみもできなくなる</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>レビュー係のサブエージェントに、指摘の傾向を覚えさせる</li>
+<li>記憶はまず local で試し、人が確かめた内容だけ CLAUDE.md に移す</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分のサブエージェントを点検する</h4><dl class="kv"><dt>目的</dt><dd>memory 指定と「読むだけ」の設定がぶつかっていないか確かめる</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code が使える状態にする</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code の利用料の範囲</dd><dt>無料の代替</dt><dd>定義ファイルを自分でエディタで開いて、memory の行があるか探す</dd></dl><b>手順</b><ol><li>Claude Code を開き、下のプロンプトを送る</li><li>一覧の中で memory を指定しているサブエージェントを確認する</li><li>読むだけのつもりの係に memory があれば、書きこみが足されることを覚えておく</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>~/.claude/agents/ と .claude/agents/ にあるサブエージェントの定義を一覧にしてください。それぞれについて、tools・disallowedTools・memory の指定を表にまとめ、「読むだけのつもりなのに memory があるため Write と Edit が足されるもの」があれば教えてください。ファイルは変更しないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>サブエージェントの設定の一覧表</dd><dt>確認方法</dt><dd>各サブエージェントについて memory の有無と道具の設定が一覧で分かる</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/sub-agents</a>　<a href="https://zenn.dev/aoken/articles/618c6be10941ea" target="_blank" rel="noopener noreferrer">https://zenn.dev/aoken/articles/618c6be10941ea</a></div></div>
+<h4>発展：記憶フォルダの外に書かせないフック（1〜2時間）</h4><p>memory 付きのサブエージェントが、記憶フォルダ以外のファイルを書きかえようとしたら止める仕組みを作る。</p><ol>
+<li>サブエージェントに memory: local を付ける</li>
+<li>公式ドキュメントのフックの説明を読み、書きこみ前に動くフックの形を確かめる</li>
+<li>書きこみ先が .claude/agent-memory-local/ の外なら止めるスクリプトを書く</li>
+<li>わざと別のファイルを直すよう頼み、止まることを確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の機能（利用には Claude の有料プランまたは API の利用料が必要。料金は公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：高：設定ファイルに1行足すだけで試せる。<br>信頼性：Zenn の記事本文と、Claude Code 公式ドキュメント（Create custom subagents）で確認。</div></section>
+<section class="card" id="news-3"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">73</span>/100</span>
+<h2>3. Zenn：AIに覚えてほしいことを会話ではなく Git リポジトリに残す運用。作業記録・変更履歴・引き継ぎファイルを書き、ファイルを1つ直すごとにコミット</h2>
+<div class="meta">Zenn・公開 2026-12-06 15:01</div>
+<div class="meta">出典：<a href="https://zenn.dev/genda_jp/articles/c216b2e632f38d" target="_blank" rel="noopener noreferrer">https://zenn.dev/genda_jp/articles/c216b2e632f38d</a></div>
+<p class="concl"><b>結論：</b>筆者は、AIに覚えておいてほしいことを、会話やメモリー機能ではなく Git のリポジトリに残しています。作業の記録、変更履歴、引き継ぎファイルを書き、ファイルを1つ直し終えるごとにコミットすることで、次の会話でも説明し直さずに作業を続けられたそうです。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>作業を終えるときに「終わり」と打つだけで、AIがその日の記録を書いてコミットしてくれるようにすると、次の日に説明し直す手間がなくなって楽になりそうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>記憶は会話でなくファイルに</b>：作業の記録、変更履歴、引き継ぎファイルをリポジトリに書いておく。</li>
+<li><b>見送った案と理由も残す</b>：同じ案をAIがまた出す前に、なぜやめたかを読める。</li>
+<li><b>1ファイル直すごとにコミット</b>：人の編集とAIの編集を分けられ、消えた内容も履歴から戻せた。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>「ありがとう」「終わり」「コミットして」と言うと、AIが記録を書いてコミットまでする手順をスキルにしている。見送った案とその理由まで残すのが特徴。</dd>
+<dt>なぜ重要か</dt><dd>メモリー機能や長い会話の要約は、AIが選んだ要点しか残らず、理由や細かい数字が落ちることがある。ファイルに残せば、量が多くても正確に引き継げる。</dd>
+<dt>従来との違い</dt><dd>AIが自動で何を覚えるか決める方式ではなく、人とAIが決めた形の記録を、変更の歴史ごと残す。</dd></dl><ul>
+<li>docs/work-logs/ に日付と話題ごとの記録（背景・検討した案・見送った理由・結果・次にやること）</li>
+<li>CHANGELOG.md に指示書を変えた理由ときっかけを残す</li>
+<li>テストが通らないとコミットできない仕組みも追加</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>個人開発のリポジトリに作業記録のフォルダを作る</li>
+<li>やめた案とその理由を残し、AIが同じ提案を繰り返すのを防ぐ</li>
+</ul>
+<div class="task"><h4>今日すぐできること：今日の作業記録をAIに書かせてコミットする</h4><dl class="kv"><dt>目的</dt><dd>会話に頼らない記録を1つ作る</dd><dt>使用ツール</dt><dd>Claude Code（または普段のAIコーディングツール）、Git</dd><dt>必要な準備</dt><dd>Git で管理しているプロジェクトを1つ用意する</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料（AIの利用分を除く）</dd></dl><b>手順</b><ol><li>作業の終わりに、下のプロンプトを送る</li><li>できた記録ファイルを読み、事実と違うところを直す</li><li>内容に納得したら、自分でコミットする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>今日のこの会話での作業を、docs/work-logs/ に「日付_話題.md」という名前で記録してください。見出しは「背景」「検討した案」「見送った案とその理由」「結果」「次にやること」にします。「さっきの件」のような会話前提の言い方は使わず、何の件か分かるように書いてください。コミットはまだしないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>その日の作業記録ファイル1つ</dd><dt>確認方法</dt><dd>次の日に新しい会話でそのファイルだけを読ませて、続きの作業を説明なしで始められる</dd></dl><div class="meta">参考：<a href="https://zenn.dev/genda_jp/articles/c216b2e632f38d" target="_blank" rel="noopener noreferrer">https://zenn.dev/genda_jp/articles/c216b2e632f38d</a></div></div>
+<h4>発展：「終わり」で記録とコミットまでするスキル（1〜2時間）</h4><p>作業終わりの合図で、作業記録・変更履歴の追記・テスト・コミットまでを順に行う手順書（スキル）を作る。</p><ol>
+<li>記録ファイルの形を決める</li>
+<li>手順をスキルの説明ファイルに書く</li>
+<li>テストが通らなければ止まるようにする</li>
+<li>1週間使って、次の日の立ち上がりが速くなったか確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Git は無料。AIツールの利用料は使うサービスによる。</p>
+<div class="meta">実践可能性：高：フォルダとファイルを作り、頼み方を決めるだけで始められる。<br>信頼性：Zenn の記事本文で確認（筆者の運用報告）。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">76</span>/100</span>
+<h2>4. Simon Willison、Datasette の中の安全な箱で動く HTML+JS アプリ「Datasette Apps」を動画で紹介。AI向けのプロンプトも作れる</h2>
+<div class="meta">Simon Willison・公開 2026-12-06 21:40</div>
+<div class="meta">出典：<a href="https://simonwillison.net/2026/Dec/6/datasette-apps/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/6/datasette-apps/</a></div>
+<p class="concl"><b>結論：</b>Datasette（SQLite のデータを Web 画面で見たり調べたりできる道具）の中で動く、HTML と JavaScript の小さなアプリを作れるプラグイン「datasette-apps」が紹介されました。作者の Simon Willison 氏は、ペリカンの目撃データで専用のダッシュボードを作る様子を動画で見せています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>家計簿や読書記録を SQLite に入れておき、AIに「月ごとのグラフ画面を作って」と頼んで、その画面を Datasette の中に置いておくと、自分専用のダッシュボードが手軽に作れて面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>データの横で動く小さなアプリ</b>：SQLite のデータを使った画面を、HTML と JavaScript で作れる。</li>
+<li><b>安全な箱の中で動く</b>：外への通信は止められ、許可されたデータベースだけを読める。</li>
+<li><b>AIに渡すプロンプトを自動作成</b>：作成画面に、アプリ作りをAIに頼むためのプロンプトが用意される。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>アプリは安全な箱（サンドボックス）の中で動き、許可されたデータベースや保存済みの問い合わせだけを、見る人の権限で読める。作成画面には、データの形などを書きこんだ AI 向けのプロンプトが用意される。</dd>
+<dt>なぜ重要か</dt><dd>AIに作らせた画面のコードを、データのすぐ横で、外にデータを漏らしにくい形で動かせる。手元のデータに合わせた専用の画面を、気軽に増やせる。</dd>
+<dt>従来との違い</dt><dd>自分でサーバーを用意して画面を作るのではなく、Datasette の中に保存して動かす。Datasette Agent が入っていれば、チャットからアプリを作らせることもできる。</dd></dl><ul>
+<li>サンドボックスの iframe と、CSP（読みこめる先を決めるルール）で外部通信を制限</li>
+<li>datasette.query() と datasette.storedQuery() でデータを読む</li>
+<li>編集のたびに履歴が残り、アプリの作成には create-app の権限が必要</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>家計簿や読書記録の SQLite から、自分専用のグラフ画面を作る</li>
+<li>AIに作らせた画面を、外に通信しない箱の中で試す</li>
+</ul>
+<div class="task"><h4>今日すぐできること：datasette-apps を入れて作成画面をのぞく</h4><dl class="kv"><dt>目的</dt><dd>AI向けのプロンプトが自動で作られる様子を見る</dd><dt>使用ツール</dt><dd>Datasette、datasette-apps、手元の SQLite ファイル</dd><dt>必要な準備</dt><dd>Datasette をインストールしておく（公式のインストール手順を参照）、試しに使う SQLite ファイルを1つ用意する</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料</dd></dl><b>手順</b><ol><li>下のコマンドで datasette-apps を入れる</li><li>datasette でデータベースを開き、http://localhost:8001/ を表示する</li><li>README の説明に沿って、アプリ作成の権限を設定する</li><li>/-/apps/create を開き、用意された AI 向けプロンプトの中身を読む</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>datasette install datasette-apps</pre></div><div class="meta">出典：<a href="https://github.com/datasette/datasette-apps" target="_blank" rel="noopener noreferrer">https://github.com/datasette/datasette-apps</a></div><dl class="kv"><dt>完成するもの</dt><dd>datasette-apps が入った Datasette と、AI向けプロンプトの確認</dd><dt>確認方法</dt><dd>アプリの作成画面が開き、データの形が書かれたプロンプトがコピーできる</dd></dl><div class="meta">参考：<a href="https://github.com/datasette/datasette-apps" target="_blank" rel="noopener noreferrer">https://github.com/datasette/datasette-apps</a>　<a href="https://docs.datasette.io/en/stable/getting_started.html" target="_blank" rel="noopener noreferrer">https://docs.datasette.io/en/stable/getting_started.html</a></div></div>
+<h4>発展：自分の記録の専用ダッシュボード（2〜3時間）</h4><p>日々の記録を SQLite にため、AIに作らせた HTML の画面を datasette-apps に置いて、毎日見る画面にする。</p><ol>
+<li>記録を SQLite の表にまとめる</li>
+<li>作成画面の AI 向けプロンプトをコピーし、AIに画面のコードを作らせる</li>
+<li>アプリとして保存して表示を確かめる</li>
+<li>直したい点をAIに伝え、版を重ねて仕上げる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Datasette とプラグインはオープンソース。AI に作らせる場合は使う AI の利用料がかかる。</p>
+<div class="meta">実践可能性：中：Datasette を入れて権限を設定する手間がある。README を読みながらなら個人でも試せる。<br>信頼性：Simon Willison 本人の投稿と、datasette-apps の README で確認。</div></section>
+<section class="card" id="news-5"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">73</span>/100</span>
+<h2>5. Qiita：Claude Code の Artifacts で、AWS の主なサービスのサポート終了日を1ページの時間軸に並べ、チームで「使用中」などの印を付けられるカレンダーを作成</h2>
+<div class="meta">Qiita・公開 2026-12-06 22:05</div>
+<div class="meta">出典：<a href="https://qiita.com/Kintaro_Candy/items/76c7b18659a314308f73" target="_blank" rel="noopener noreferrer">https://qiita.com/Kintaro_Candy/items/76c7b18659a314308f73</a></div>
+<p class="concl"><b>結論：</b>Claude Code の Artifacts（作業の結果を、claude.ai 上の見られるページにする機能）で、AWS の EKS・RDS・Lambda のサポート終了日を時間軸に並べたページを作った記録です。筆者によると、ページに印を付けてチームで共有することもできました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分が使っているライブラリや道具の「サポート終了日」をAIに公式資料から集めさせ、1枚のカレンダーのページにすると、更新し忘れを防げて便利そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>作業の結果を1枚のページに</b>：Claude Code が作った HTML を claude.ai 上に公開し、URLで開ける。</li>
+<li><b>日付は公式資料から取得</b>：AWS の公式ドキュメントの表から日付を取り、出典と取得日も載せた。</li>
+<li><b>AIに見直させて3つ修正</b>：サポート終了日の当日の判定ちがいなどを、見直しで見つけて直した。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>ターミナルの文字ではなく、色分けや絞り込みのある1枚のページとして作業結果を残し、同じURLのまま更新できる。</dd>
+<dt>なぜ重要か</dt><dd>調べた結果を、人に見せやすい形にすぐできる。日付の出典と取得日をページに書き、AIに見直させて誤りを直す流れも参考になる。</dd>
+<dt>従来との違い</dt><dd>ローカルのHTMLファイルを作って配るのではなく、claude.ai 上で公開・共有・更新する。公式ドキュメントでは、バックエンドのない1枚のページと説明されている。</dd></dl><ul>
+<li>サービスごとに「節目」の意味がちがうので、1つの「終了日」の列にまとめない設計</li>
+<li>ページを開いた日の日付から「あと何日」を計算</li>
+<li>見直しで、Lambda の表示や境界の日の判定の誤りを修正</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>調べものの結果を、表やグラフのページにして残す</li>
+<li>作業の進み具合をチェックリストのページにして更新する</li>
+</ul>
+<div class="task"><h4>今日すぐできること：今日の作業を1枚のページにする</h4><dl class="kv"><dt>目的</dt><dd>Artifacts でターミナルの文字をページに変える体験をする</dd><dt>使用ツール</dt><dd>Claude Code（claude.ai アカウントでログイン）</dd><dt>必要な準備</dt><dd>Pro 以上のプランで /login 済みにする</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>課金が必要（Claude の Pro 以上のプラン）</dd><dt>無料の代替</dt><dd>同じ内容をローカルの HTML ファイルとして作らせ、ブラウザで開く</dd></dl><b>手順</b><ol><li>プロジェクトを開いた Claude Code で、下のプロンプトを送る</li><li>開いたページを見て、直したい点を伝えて作り直してもらう</li><li>/artifacts で一覧に出てくるか確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>このプロジェクトのやり残し（TODO コメントや未完了の課題）を集めて、優先度ごとに色分けしたチェックリストの artifact を作ってください。各項目には、見つけたファイル名を添えてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>claude.ai 上のチェックリストのページ</dd><dt>確認方法</dt><dd>ブラウザでページが開き、/artifacts の一覧に表示される</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/artifacts" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/artifacts</a>　<a href="https://qiita.com/Kintaro_Candy/items/76c7b18659a314308f73" target="_blank" rel="noopener noreferrer">https://qiita.com/Kintaro_Candy/items/76c7b18659a314308f73</a></div></div>
+<h4>発展：自分の道具のサポート終了カレンダー（2〜3時間）</h4><p>使っている言語やライブラリのサポート期間を公式資料から集め、時間軸のページにして定期的に更新する。</p><ol>
+<li>使っている言語・ライブラリ・サービスを一覧にする</li>
+<li>AIに公式資料のURLから日付を集めさせ、出典と取得日を残す</li>
+<li>時間軸のページを Artifacts で作る</li>
+<li>AIにページを見直させて、日付の判定の誤りを探させる</li>
+</ol>
+<h3>利用条件・料金</h3><p>公式ドキュメントでは、Artifacts は Pro・Max・Ultra・Team・Enterprise プランで、claude.ai のアカウントでログインしたセッションが必要。共有の範囲はプランによる。</p>
+<div class="meta">実践可能性：中：有料プランとログインが必要。条件を満たしていればプロンプト1つで試せる。<br>信頼性：Qiita の記事本文と、Claude Code 公式ドキュメント（Share session output as artifacts）で確認。印を共有する機能の詳細は記事の記述による。</div></section>
+<section class="card" id="news-6"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">67</span>/100</span>
+<h2>6. GitHub Gist「LLM UI Smells and How to Avoid Them」：AIに作らせた画面にありがちな8つの見た目のクセと、その直し方</h2>
+<div class="meta">Hacker News・公開 2026-12-06 13:36</div>
+<div class="meta">出典：<a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" rel="noopener noreferrer">https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb</a></div>
+<p class="concl"><b>結論：</b>AI に Web の画面を作らせると出やすい「見た目のクセ」を8つにまとめ、直し方を添えた文書です。紫のグラデーション、見出しの前の絵文字、いつも光っている「LIVE」の印、カードの中にカードを重ねる作りなどが挙げられています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>AIに作ってもらった自分のサイトに、この8つのクセを点検表として渡して「当てはまる所を直して」と頼むと、AIっぽさの抜けた落ち着いた画面に近づけそうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>AIの画面に出る8つのクセ</b>：紫のグラデーション、絵文字の見出し、意味のない光る印などが典型。</li>
+<li><b>飾りのための飾りを消す</b>：作れることを見せるためだけの工夫は、消すのが基本ルール。</li>
+<li><b>見る人の言葉で書き直す</b>：裏側の仕組みの説明や宣伝文句をやめ、使う人の作業を書く。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>AI が作る画面の「ありがちさ」を具体的な名前で整理し、さらに「上品にしようとして、別のありがちさに陥る」という二段目のわなまで指摘している。</dd>
+<dt>なぜ重要か</dt><dd>AI に画面を作らせる人が増え、どの画面も似て見えやすい。チェックリストとして AI に渡せば、作り直しの指示がはっきりする。</dd>
+<dt>従来との違い</dt><dd>デザインの一般論ではなく、AI が出しがちな具体的なクセに絞っている。</dd></dl><ul>
+<li>8項目：小さな等幅の飾りラベル、裏側の説明の漏れ、偽の状態表示、紫とオーロラの背景、カードの入れ子、絵文字の多用、宣伝口調、「上品なAI風」のわな</li>
+<li>まとめのルール：作れることを示すためだけの工夫は消す</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>AIが作ったランディングページの見直し</li>
+<li>画面作りを頼むときの指示に、避けたいクセを最初から書いておく</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分の画面の「AIっぽさ」点検</h4><dl class="kv"><dt>目的</dt><dd>AIが作った画面のありがちなクセを見つけて直す</dd><dt>使用ツール</dt><dd>Claude などのAIチャットまたはコーディングツール</dd><dt>必要な準備</dt><dd>AIに作らせた Web ページのファイルを1つ用意する</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料枠で可能</dd></dl><b>手順</b><ol><li>元の文書を開いて8つのクセにざっと目を通す</li><li>下のプロンプトとページのコードをAIに渡す</li><li>指摘された所を見て、直してほしいものだけを選んで直させる</li><li>直す前と後の画面を並べて見比べる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>このページのコードを、次の8つの観点で点検してください。(1)見出しの上の小さな等幅の飾りラベル (2)裏側の仕組みや作り方を利用者に説明している文 (3)いつも変わらない状態に付いた光る印や「LIVE」などの表示 (4)紫系の配色・グラデーション・ぼやけた背景 (5)カードの中のカード (6)見出しやボタンの絵文字 (7)宣伝口調の文や、ボタン名を繰り返すだけの説明 (8)クリーム色の背景と飾りのスラッシュなど「上品なAI風」の型。当てはまる箇所を表にして、直し方を1行ずつ提案してください。まだ直さないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>ページの点検表と、直した画面</dd><dt>確認方法</dt><dd>当てはまる箇所が一覧になり、直した後の画面でそれらが消えている</dd></dl><div class="meta">参考：<a href="https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb" target="_blank" rel="noopener noreferrer">https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb</a></div></div>
+<h4>発展：画面作りの「やらないことリスト」をスキル化（1時間）</h4><p>AIに画面を作らせるたびに、避けたいクセの一覧と点検の手順を読み込ませる。</p><ol>
+<li>8つのクセから自分が特に避けたいものを選ぶ</li>
+<li>自分の色やフォントの決まりも書き足す</li>
+<li>画面作りの依頼のたびに読ませる手順書にまとめる</li>
+<li>同じ依頼で、手順書あり・なしの画面を見比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>無料で読める公開の文書。</p>
+<div class="meta">実践可能性：高：自分の画面と見比べるだけで、今日から使える。<br>信頼性：GitHub Gist の本文で確認。筆者は birep というアカウントで、詳しい経歴は書かれていない。個人の意見としての指針。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>

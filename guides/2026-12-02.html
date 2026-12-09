@@ -1,0 +1,284 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIへの決まりごとはファイルに書こう｜実践ガイド 2026-12-02</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-02/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月2日（水）・放送 約8分</div>
+<h1>AIへの決まりごとはファイルに書こう</h1>
+<p class="lead">Claude Code の手元のコードレビューが REVIEW.md を読むようになり、Ai2 は小さな調べもの用エージェント DR Tulu 2 を公開しました。モデルを変えずに、設定や指示の書き方でエージェントを良くする実践の話題が続いています。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：REVIEW.md で、手元のAIレビューに自分の決まりごとを教える</a></li>
+<li><a href="#news-1">Claude Code v2.1.333：ローカルの /code-review が既定ブランチのルートにある REVIEW.md に従うように。ワークフローの一部のエージェントだけを止める機能も</a></li>
+<li><a href="#news-2">Ai2、オープンな調べもの用エージェント DR Tulu 2 を公開。本物のウェブの代わりに、資料から作った練習用の検索環境（DR-Anything）で強化学習</a></li>
+<li><a href="#news-3">IBM Research：エージェント CUGA を、モデルを変えず設定だけで改善。道具の候補しぼり込み・1回1道具の実行・最終回答の整形で、ベンチマーク VAKRA の成績が大きく向上</a></li>
+<li><a href="#news-4">Zenn：Claude で立てた計画を Codex に渡すとき、会話を貼らずに引き継ぎ文書を書かせる。確認済み事項・懸念事項・提案を見出しで分け、確認した範囲と日付を書く</a></li>
+<li><a href="#news-5">Qiita：Claude Code のスキル一覧が上限を超えて description が削られると、名前から用途が分からないスキルは自然な依頼で呼ばれなくなった。日本語の説明は上限を最大約2倍使う（筆者の実測）</a></li>
+<li><a href="#news-6">Remotion v4.0.548：Studio のエフェクト選択にカスタムエフェクト用のエージェント向けプロンプトを追加、スキルに Whisper CLI で手元のファイルを文字起こしする方法を追加</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>REVIEW.md で、手元のAIレビューに自分の決まりごとを教える</h2>
+<div class="meta">関連ニュース：<a href="#news-1">Claude Code v2.1.333：ローカルの /code-review が既定ブランチのルートにある REVIEW.md に従うように。ワークフローの一部のエージェントだけを止める機能も</a></div>
+<div class="task"><h4>実験：REVIEW.md で、手元のAIレビューに自分の決まりごとを教える</h4><dl class="kv"><dt>目的</dt><dd>REVIEW.md を置く前と後で /code-review の結果を比べ、手元のレビューが本当に REVIEW.md に従うかを確かめる</dd><dt>使用ツール</dt><dd>Claude Code（v2.1.333 以降）、git</dd><dt>必要な準備</dt><dd>Claude Code を v2.1.333 以降に更新する、壊れても困らない練習用のリポジトリ（既定ブランチは main など）、リポジトリの中身を少し変更できる状態</dd><dt>所要時間</dt><dd>約30分</dd><dt>費用</dt><dd>Claude Code の利用プランの使用量または API 料金を消費（/code-review はどのプランでも使える）</dd><dt>無料の代替</dt><dd>REVIEW.md の内容をチェックリストとして使い、自分の目で差分を見直す</dd></dl><b>手順</b><ol><li>練習用リポジトリで新しいブランチを作り、わざとルールに反する小さな変更を入れる（例：ログにメールアドレスを出す1行）</li><li>Claude Code で /code-review を実行し、結果をメモに残す（比べる基準）</li><li>既定ブランチに戻り、一番上の階層に下の REVIEW.md を置いてコミットする</li><li>作業ブランチに戻り、もう一度 /code-review を実行する</li><li>1回目と2回目の結果を比べる。「Always check」の項目の指摘が出たか、Nit が5件以内か、「Do not report」の項目を報告していないかを見る</li><li>結果をメモし、自分のプロジェクト用に REVIEW.md の項目を1つ書き換える</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre># Review instructions
+
+## What Important means here
+
+Reserve Important for findings that would break behavior, leak data,
+or block a rollback: incorrect logic, unscoped database queries, PII
+in logs or error messages, and migrations that aren&#x27;t backward
+compatible. Style, naming, and refactoring suggestions are Nit at
+most.
+
+## Cap the nits
+
+Report at most five Nits per review.
+
+## Do not report
+
+- Anything CI already enforces: lint, formatting, type errors
+- Generated files under `src/gen/` and any `*.lock` file
+- Test-only code that intentionally violates production rules
+
+## Always check
+
+- New API routes have an integration test
+- Log lines don&#x27;t include email addresses, user IDs, or request bodies
+- Database queries are scoped to the caller&#x27;s tenant</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/code-review-customize" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/code-review-customize</a></div><dl class="kv"><dt>完成するもの</dt><dd>自分のリポジトリ用の REVIEW.md と、置く前・置いた後のレビュー結果の比較メモ</dd><dt>確認方法</dt><dd>2回目のレビューで、ログにメールアドレスを出す行が REVIEW.md のルールにもとづいて指摘され、Nit が5件以内になっている。変化がなければ、Claude Code のバージョンと、REVIEW.md が既定ブランチのルートにあるかを確かめる</dd></dl><div class="meta">参考：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.333</a>　<a href="https://code.claude.com/docs/en/code-review-local" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/code-review-local</a>　<a href="https://code.claude.com/docs/en/code-review-customize" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/code-review-customize</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-02 REVIEW.md で、手元のAIレビューに自分の決まりごとを教える
+- 参考ニュース: Claude Code v2.1.333：ローカルの /code-review が既定ブランチのルートにある REVIEW.md に従うように。ワークフローの一部のエージェントだけを止める機能も
+- ガイド: guides/2026-12-02.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">89</span>/100</span>
+<h2>1. Claude Code v2.1.333：ローカルの /code-review が既定ブランチのルートにある REVIEW.md に従うように。ワークフローの一部のエージェントだけを止める機能も</h2>
+<div class="meta">Anthropic・公開 2026-11-30 22:30</div>
+<div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.333</a></div>
+<p class="concl"><b>結論：</b>Claude Code v2.1.333 で、手元で動かすコードレビュー /code-review が、リポジトリの既定ブランチのルートにある REVIEW.md に従うようになりました。ワークフローで動いているエージェントの1つだけを止める機能なども加わっています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分のルールを REVIEW.md に1枚まとめておけば、一人で作っていても、毎回同じ目線でAIにチェックしてもらえます。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>手元のレビューがREVIEW.mdに従う</b>：/code-review が、レビュー用の決まりごとを書いた REVIEW.md を読むようになりました（リリースノート）。</li>
+<li><b>既定ブランチの一番上のファイル</b>：読むのはリポジトリの既定のブランチにある、一番上の階層の REVIEW.md です。</li>
+<li><b>動くエージェントを1つだけ停止</b>：複数のエージェントが同時に動く作業で、1つだけを止めてほかは続けられるようになりました。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>REVIEW.md は、これまで公式ドキュメント上は GitHub のプルリクエストを見る Code Review サービス（Team・Enterprise プラン向け）用のファイルでした。今回のリリースノートで、手元の /code-review も読むと書かれました。</dd>
+<dt>なぜ重要か</dt><dd>個人のプランでも使える /code-review に、自分のプロジェクト専用の「何を重く見るか・何は報告しなくていいか」を伝えられます。毎回同じ基準でAIにチェックしてもらえます。</dd>
+<dt>従来との違い</dt><dd>これまで手元のレビューに伝えられたのは CLAUDE.md の内容だけでした。レビュー専用のルールを CLAUDE.md と分けて書けるようになります。</dd></dl><ul>
+<li>読むのは既定ブランチのルートの REVIEW.md（リリースノート）。作業中のブランチで書き換えても効かない形</li>
+<li>REVIEW.md は自由な Markdown で、重要度の決め方・細かい指摘の上限・見なくていい場所・必ず見ることを書ける（Code Review の公式ドキュメント）</li>
+<li>公式ドキュメントの /code-review のページは、執筆時点ではまだ「REVIEW.md を読まない」と書かれている</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>一人の開発でも、自分の決まりごと（例：ログに個人情報を出さない）を毎回チェックさせる</li>
+<li>自動で作られるファイルやロックファイルをレビュー対象から外し、細かい指摘を減らす</li>
+<li>定期実行の作業に /code-review を組み込み、同じ基準で見直させる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分用 REVIEW.md の下書きを作らせる</h4><dl class="kv"><dt>目的</dt><dd>自分のプロジェクトでレビューに見てほしいこと・見なくていいことを書き出す</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code が使えること、練習に使えるリポジトリ</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code の利用プランの使用量を少し消費</dd><dt>無料の代替</dt><dd>公式ドキュメントの見本を自分で書き換えて作る</dd></dl><b>手順</b><ol><li>リポジトリのフォルダで Claude Code を起動する</li><li>下のプロンプトを貼り付けて、REVIEW.md の下書きを画面に出してもらう</li><li>公式ドキュメントの見本と見比べ、自分に合わない項目を消す</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>このリポジトリの CLAUDE.md と最近のコミットを読んで、コードレビューで必ず確認してほしいことを3つ、報告しなくていいこと（自動生成されるファイルなど）を3つ挙げてください。それをもとに REVIEW.md の下書きを作ってください。まだファイルには保存せず、画面に表示するだけにしてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>自分のプロジェクト用の REVIEW.md の下書き</dd><dt>確認方法</dt><dd>「必ず確認すること」と「報告しなくていいこと」がそれぞれ具体的に書かれている</dd></dl><div class="meta">参考：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.333" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.333</a>　<a href="https://code.claude.com/docs/en/code-review-customize" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/code-review-customize</a></div></div>
+<h4>発展：REVIEW.md つきの定期セルフレビュー（1〜2時間）</h4><p>REVIEW.md で基準を決め、作業の区切りごとに /code-review を回して、指摘の傾向を記録する。</p><ol>
+<li>REVIEW.md を既定ブランチに置く</li>
+<li>作業の区切りで /code-review を実行し、指摘をメモに残す</li>
+<li>2回以上出た指摘だけを REVIEW.md のルールに加える</li>
+<li>公式ドキュメントにある、セッション内の定期タスクで /code-review を動かす方法を試す</li>
+</ol>
+<h3>利用条件・料金</h3><p>/code-review はどのプランでも使え、ほかの作業と同じようにプランの使用量または API 料金を消費します（公式ドキュメント）。</p>
+<div class="meta">実践可能性：高：Claude Code を更新して、ファイルを1つ置くだけで試せる。<br>信頼性：GitHub の公式リリースノートと、Claude Code の公式ドキュメント（code-review-local、code-review-customize）で確認。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">77</span>/100</span>
+<h2>2. Ai2、オープンな調べもの用エージェント DR Tulu 2 を公開。本物のウェブの代わりに、資料から作った練習用の検索環境（DR-Anything）で強化学習</h2>
+<div class="meta">Hugging Face・公開 2026-12-01 15:56</div>
+<div class="meta">出典：<a href="https://huggingface.co/blog/allenai/dr-tulu2" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/allenai/dr-tulu2</a></div>
+<p class="concl"><b>結論：</b>Ai2 が、ウェブを調べて答えをまとめる「ディープリサーチ」用のエージェント DR Tulu 2 を公開しました。資料から練習用の検索環境を作る DR-Anything で強化学習を行い、10個の評価のうち9個でオープンなエージェントの中の最高成績だったと発表しています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分が集めた資料だけを検索の対象にすれば、自分専用の調べもの係が作れるかもしれません。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>調べもの用AIを無料公開</b>：Ai2 が、何度も検索して答えをまとめるエージェント DR-Tulu2-4B を公開しました。コードは Apache 2.0。</li>
+<li><b>練習用の検索環境で育てた</b>：資料の集まりから問題と採点基準を作り、手元の検索で練習させる DR-Anything という仕組みを使いました。</li>
+<li><b>費用は本物のウェブの約260分の1</b>：検索の費用は 17.52 ドル対 4,548 ドルで、成績は本物のウェブで練習したときと同じかそれ以上でした。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>本物のウェブ検索ではなく、資料の集まりと手元の検索（BM25）で作った「まねっこの検索環境」で練習させた点。教師役の大きなモデルの答えをまねる学習（蒸留）を使わず、強化学習だけで育てています。</dd>
+<dt>なぜ重要か</dt><dd>本物のウェブで練習させると費用も待ち時間も大きくなります。練習用の環境なら安く速く、分野ごとの練習もしやすくなります。</dd>
+<dt>従来との違い</dt><dd>記事によると、練習用の環境での学習は本物のウェブでの学習と同等以上の成績で、検索の費用は 17.52 ドル対 4,548 ドル、平均の待ち時間は 0.8 秒対 186 秒でした。</dd></dl><ul>
+<li>土台は Qwen3.5-4B。一般のウェブ → 科学 → 金融の3段階で強化学習</li>
+<li>道具は2つ：上位10件の抜粋を返す search と、ページ全体をコマンドで読める webterminal</li>
+<li>DR-Anything は資料と話題の種から、練習問題と採点基準を作り、まぎらわしいページも混ぜる</li>
+<li>モデルの大きさは記事では 4B、Hugging Face の表示では 5B と食い違いがある</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自分の資料だけを検索させる、専用の調べもの係のエージェント</li>
+<li>エージェントの練習用に、検索環境をまねて作る考え方を自作の評価に応用</li>
+<li>小さなモデルで調べもの作業を動かす実験</li>
+</ul>
+<div class="task"><h4>今日すぐできること：DR Tulu 2 の練習用検索サービスを手元で動かす</h4><dl class="kv"><dt>目的</dt><dd>エージェントが使う「まねっこの検索」がどんなものかを体験する</dd><dt>使用ツール</dt><dd>Docker、git、curl</dd><dt>必要な準備</dt><dd>Docker のインストール、GitHub から allenai/dr-tulu2 リポジトリを手元にコピー</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（手元で動かす）</dd></dl><b>手順</b><ol><li>dr-tulu2 リポジトリを手元にコピーし、そのフォルダを開く</li><li>下のコマンドの1行目で、同梱の資料を使った検索サービスを起動する</li><li>別のターミナルで2行目以降の curl を実行し、検索結果が返るか見る</li><li>query の言葉を変えて、どんな抜粋が返るか比べる</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>./drtulu2-client/quickstart_docker.sh
+
+curl -fsS http://127.0.0.1:1214/search \
+  -H &#x27;Content-Type: application/json&#x27; \
+  -d &#x27;{&quot;mode&quot;:&quot;query&quot;,&quot;query&quot;:&quot;astronomy&quot;,&quot;num_results&quot;:1}&#x27;</pre></div><div class="meta">出典：<a href="https://github.com/allenai/dr-tulu2" target="_blank" rel="noopener noreferrer">https://github.com/allenai/dr-tulu2</a></div><dl class="kv"><dt>完成するもの</dt><dd>手元で動く練習用の検索サービス</dd><dt>確認方法</dt><dd>curl の結果として、検索の結果が JSON で返ってくる</dd></dl><div class="meta">参考：<a href="https://github.com/allenai/dr-tulu2" target="_blank" rel="noopener noreferrer">https://github.com/allenai/dr-tulu2</a>　<a href="https://huggingface.co/blog/allenai/dr-tulu2" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/allenai/dr-tulu2</a></div></div>
+<h4>発展：自分の資料用の調べもの係（3〜4時間）</h4><p>DR-Anything の考え方を参考に、自分のメモや資料を検索の対象にして、調べもの用エージェントを動かしてみる。</p><ol>
+<li>README とクライアントガイドを読み、検索の対象となる資料の形を確かめる</li>
+<li>自分のメモや資料を少しだけ用意する</li>
+<li>README の手順でモデルを動かし、自分の資料について質問する</li>
+<li>答えの根拠が資料のどこにあるか、自分で確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>GitHub のリポジトリは Apache-2.0。モデルの重みのライセンスは記事に記載がなく未確認（モデルカードで確認）。</p>
+<div class="meta">実践可能性：中：重みとコードは公開されているが、本格的に動かすには GPU と準備が必要。<br>信頼性：Hugging Face 上の Ai2 公式ブログと GitHub の README で確認。成績は発表元の数値。</div></section>
+<section class="card" id="news-3"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">82</span>/100</span>
+<h2>3. IBM Research：エージェント CUGA を、モデルを変えず設定だけで改善。道具の候補しぼり込み・1回1道具の実行・最終回答の整形で、ベンチマーク VAKRA の成績が大きく向上</h2>
+<div class="meta">Hugging Face・公開 2026-12-01 15:50</div>
+<div class="meta">出典：<a href="https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</a></div>
+<p class="concl"><b>結論：</b>IBM Research が、オープンソースのエージェント CUGA を企業向けの評価 VAKRA で試した教訓を公開しました。モデルを変えず、道具の候補のしぼり込み、1回1道具の実行、最終回答の整形という3つの設定で、複数の段階を踏む問題の成績が約19%から52.8%に上がりました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分のエージェントに道具をたくさん持たせているなら、まず一覧をしぼるだけで間違いが減るか試すと面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>モデルは同じ、設定だけで改善</b>：同じモデル（GPT-OSS-120B）のまま、AIの周りの仕組みの設定を変えて成績を上げました。</li>
+<li><b>道具の候補を先にしぼる</b>：似た道具が何百もあると選び間違えるので、選ぶ前に候補を数個にしぼる段階を入れました。</li>
+<li><b>1回ずつ結果を見て次を決める</b>：まとめて計画するのをやめ、道具を1回使うたびに結果を見て次を決める形にしました。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>改善を評価専用のコードではなく、使い回せる設定項目として CUGA に組み込んだ点。設定ファイル src/cuga/settings.toml で切り替えられます。</dd>
+<dt>なぜ重要か</dt><dd>高いモデルに変えなくても、AIに見せる道具の数や、動かし方の順番を工夫するだけで、エージェントの間違いを大きく減らせることを示しています。</dd>
+<dt>従来との違い</dt><dd>最初はスクリプトを書いて複数の道具をまとめて呼ぶ方式（codeact）でしたが、前の結果に次がよる問題で失敗していました。1回ずつ呼んで結果を見る方式に変えたことが、改善のおよそ45%を占めたと推定しています。</dd></dl><ul>
+<li>execution mode を function_calling、step discipline を one_tool_per_step にする</li>
+<li>shortlister で道具の候補をしぼる。llm・embedding・hybrid の3方式</li>
+<li>最終回答は形を決め、決まった処理で整え、やり直しの関門を通す</li>
+<li>1つの評価・1つのモデル・1回ずつの実行による結果で、内訳は推定</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自作エージェントの道具の一覧を見直し、似た道具をまとめる</li>
+<li>道具を1回ずつ呼ばせる指示に変えて、失敗が減るか比べる</li>
+<li>最終回答の形を決め、整える処理をはさむ</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分のエージェントの道具一覧を健康診断する</h4><dl class="kv"><dt>目的</dt><dd>似た道具が多すぎて選び間違えていないかを確かめる</dd><dt>使用ツール</dt><dd>Claude Code などのAIアシスタント</dd><dt>必要な準備</dt><dd>自作エージェントのコード、または MCP サーバーの設定</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>使っているAIアシスタントの使用量を少し消費</dd><dt>無料の代替</dt><dd>道具の一覧を自分で表にして、説明文が似ているものに印をつける</dd></dl><b>手順</b><ol><li>自作エージェントの道具の定義があるフォルダで AI アシスタントを起動する</li><li>下のプロンプトを貼り付ける</li><li>似ている道具のまとめ方の案と、1回1道具にする場所の案を読む</li><li>1つだけ直して、同じ依頼で動きを比べる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>このエージェントが使える道具（ツール）の一覧を作ってください。名前や説明が似ていて、AIが選び間違えそうな道具の組を挙げてください。また、ある道具の結果を見てから次の道具を決めるべきなのに、まとめて呼んでいる箇所があれば教えてください。コードはまだ変更しないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>道具一覧と、まぎらわしい組・直す場所のメモ</dd><dt>確認方法</dt><dd>まぎらわしい道具の組が具体的な名前で挙がっている</dd></dl><div class="meta">参考：<a href="https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra</a></div></div>
+<h4>発展：CUGA を動かして設定を切り替える（2〜3時間）</h4><p>CUGA を手元に入れ、ブログで紹介された設定（実行方式・候補しぼり込み）を切り替えて、動きの違いを見る。</p><ol>
+<li>README の手順で CUGA を入れ、.env にモデル提供元と認証情報を書く</li>
+<li>src/cuga/settings.toml の実行方式と shortlister の設定を確認する</li>
+<li>同じ質問で、設定を変える前と後の答えを比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>CUGA は Apache 2.0 のオープンソース。動かすにはモデル提供元の認証情報が必要で、その費用は提供元しだい（未確認）。</p>
+<div class="meta">実践可能性：高：考え方は自分のエージェントにすぐ応用できる。CUGA 自体を動かすのは中。<br>信頼性：Hugging Face 上の IBM Research の公式ブログと、GitHub の CUGA リポジトリで確認。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">72</span>/100</span>
+<h2>4. Zenn：Claude で立てた計画を Codex に渡すとき、会話を貼らずに引き継ぎ文書を書かせる。確認済み事項・懸念事項・提案を見出しで分け、確認した範囲と日付を書く</h2>
+<div class="meta">Zenn・公開 2026-12-01 15:01</div>
+<div class="meta">出典：<a href="https://zenn.dev/genda_jp/articles/070f2a56262518" target="_blank" rel="noopener noreferrer">https://zenn.dev/genda_jp/articles/070f2a56262518</a></div>
+<p class="concl"><b>結論：</b>複数のAIツールで計画と実装を分担するとき、会話をそのまま渡すと、渡された側が予想を事実として扱うことがあります。記事は、計画したAIに見出しの決まった引き継ぎ文書を書かせ、事実と予想を分ける方法を紹介しています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>作業を翌日に持ちこすとき、自分あての引き継ぎ文書をAIに書かせておけば、次の日すぐに再開できて便利です。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>会話でなく引き継ぎ文書を渡す</b>：計画を立てたAIに、ステータス・経緯・確認済み事項などの見出しで文書を書かせて渡します。</li>
+<li><b>事実と予想を見出しで分ける</b>：確かめたことは「確認済み事項」、予想は「懸念事項」「提案」に分け、混ぜないようにします。</li>
+<li><b>確認した範囲と日付を書く</b>：「重複なし」だけでは確定扱いされるので、いつ・どこまで調べたかを添えます。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>引き継ぎ文書の項目（ステータス・経緯・前提と環境・確認済み事項・懸念事項・提案・参考）と、渡す先のツールの性格に合わせた書き分けを具体的に示した点。</dd>
+<dt>なぜ重要か</dt><dd>AIを使い分けるほど、受け渡しで情報がゆがみやすくなります。事実と予想を分けて渡せば、受け取った側が確かめ直すべき点に気づけます。</dd>
+<dt>従来との違い</dt><dd>会話のログを貼る方法と違い、確かめた範囲・日付・根拠の場所が書かれているので、受け取った側が自分で検証できます。</dd></dl><ul>
+<li>ステータスを最初に置き、任せたい判断の範囲をはっきり書く</li>
+<li>確認済み事項にはコードの引用やログの場所を添える</li>
+<li>まとめて任せる相手には任せる範囲を広めに、対話する相手には止まってほしい場所を書く</li>
+<li>別のツールに渡すとき、日をまたぐとき、取り消しにくい成果物のときに文書にする</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>計画は Claude、実装は別のエージェントという分担での受け渡し</li>
+<li>日をまたぐ作業の、自分あての引き継ぎメモ</li>
+<li>他人のリポジトリに報告を出す前の、事実確認の整理</li>
+</ul>
+<div class="task"><h4>今日すぐできること：今日の作業の引き継ぎ文書を書かせる</h4><dl class="kv"><dt>目的</dt><dd>事実と予想を分けた引き継ぎ文書を1つ作る</dd><dt>使用ツール</dt><dd>Claude Code または普段使っているAIアシスタント</dd><dt>必要な準備</dt><dd>少し進めた作業の会話（セッション）</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>使っているAIの使用量を少し消費</dd><dt>無料の代替</dt><dd>同じ見出しで自分の手で書く</dd></dl><b>手順</b><ol><li>作業を終える前に、同じ会話の中で下のプロンプトを貼る</li><li>できた文書の「確認済み事項」に、根拠の場所が書かれているか見る</li><li>予想が「確認済み事項」に混ざっていたら直してもらう</li><li>文書を保存し、次の作業の最初に読ませる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>今までの調査と判断を、別のAIに引き継ぐための文書にしてください。見出しは次の順にしてください：ステータス、経緯、前提・環境、確認済み事項、懸念事項、提案、参考。ステータスには今の進み具合と、引き継ぎ先に任せたい判断を最初に書いてください。確認済み事項には実際に確かめたことだけを書き、根拠（コードの引用やログの場所）を添えてください。予想は懸念事項か提案に分けてください。「重複なし」のような確認結果には、確認した範囲と日付を必ず付けてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>見出しで事実と予想が分かれた引き継ぎ文書</dd><dt>確認方法</dt><dd>確認済み事項のすべてに根拠の場所があり、予想が混ざっていない</dd></dl><div class="meta">参考：<a href="https://zenn.dev/genda_jp/articles/070f2a56262518" target="_blank" rel="noopener noreferrer">https://zenn.dev/genda_jp/articles/070f2a56262518</a></div></div>
+<h4>発展：引き継ぎ文書を書くスキル（1〜2時間）</h4><p>引き継ぎ文書の見出しと書き方のルールを Claude Code のスキルにして、/引き継ぎ のように呼べるようにする。</p><ol>
+<li>公式ドキュメントでスキルの作り方を読む</li>
+<li>記事の見出しと五つの観点を SKILL.md に書く</li>
+<li>実際の作業で呼び、受け取った側が迷わず再開できるか確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>特別な費用なし（使うAIツールの利用料のみ）。</p>
+<div class="meta">実践可能性：高：プロンプトを1つ用意するだけで今日から使える。<br>信頼性：Zenn の著者による実践記事（コミュニティ）。本文で確認。</div></section>
+<section class="card" id="news-5"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">74</span>/100</span>
+<h2>5. Qiita：Claude Code のスキル一覧が上限を超えて description が削られると、名前から用途が分からないスキルは自然な依頼で呼ばれなくなった。日本語の説明は上限を最大約2倍使う（筆者の実測）</h2>
+<div class="meta">Qiita・公開 2026-12-01 22:05</div>
+<div class="meta">出典：<a href="https://qiita.com/katsuya_tanaka/items/121e090e4125ce50e286" target="_blank" rel="noopener noreferrer">https://qiita.com/katsuya_tanaka/items/121e090e4125ce50e286</a></div>
+<p class="concl"><b>結論：</b>Claude Code のスキル一覧が上限を超えると、使用回数の少ないスキルから説明文（description）が外れます。筆者はスキル名を出さない自然な依頼70件で実験し、名前から用途が分からないスキルは説明がないと呼ばれなくなることを確かめました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分のスキルの名前を、見ただけで何をするか分かる名前に変えておくと、説明が外れても呼ばれやすくなります。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>スキル一覧には量の上限がある</b>：一覧の上限はAIが一度に覚えておける量の1%で、超えると使用回数の少ない順に説明が外れます（公式）。</li>
+<li><b>名前で分かるスキルは呼ばれた</b>：説明が消えても名前から用途が分かれば呼ばれ、「資料の修正」は 4回中0回になりました。</li>
+<li><b>日本語は上限を多く使う</b>：筆者の実測では文字数を表示幅で数えていて、日本語は最大で約2倍の量を使います。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>公式仕様の「説明が外れる」状況を、実際の環境を複製して数で確かめ、配布する側の対策の順番まで示した点。</dd>
+<dt>なぜ重要か</dt><dd>スキルを人に配ると、受け取った人の環境では使用回数がゼロから始まるため、説明が外れやすくなります。自分の環境で動いても、配布先で呼ばれるとは限りません。</dd>
+<dt>従来との違い</dt><dd>ふつうのスキルの書き方の解説と違い、説明が消えた状態でどう動くかを実験で比べています。</dd></dl><ul>
+<li>上限はコンテキストの1%。skillListingBudgetFraction 設定で変更でき、/doctor で一覧の量を確認できる（公式）</li>
+<li>description と when_to_use は合わせて 1,536 字で切られる（公式）</li>
+<li>似たスキルの説明に依頼で使う言葉を含む一文を足すと 8回中8回で呼ばれた（筆者の実験）</li>
+<li>1つの環境・各条件1〜2回の試行による結果</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自分のスキルの名前を、用途が分かる名前に直す</li>
+<li>配布するプラグインのスキル数と説明の長さをしぼる</li>
+<li>説明の先頭に一番大事な使い道を書く</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分のスキル一覧の量を確かめる</h4><dl class="kv"><dt>目的</dt><dd>スキルの説明が上限で外れていないか、名前が分かりやすいかを確かめる</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>スキルをいくつか入れた Claude Code</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code の利用プランの使用量を少し消費</dd><dt>無料の代替</dt><dd>スキルのフォルダ名を自分で見直す</dd></dl><b>手順</b><ol><li>Claude Code で /doctor を実行し、スキル一覧の量と大きいものを見る</li><li>/context でスキルの行の大きさを見る</li><li>下のプロンプトで、名前の分かりにくいスキルを挙げてもらう</li><li>1つだけ名前か説明の先頭を直す</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>私が使えるスキルの一覧を見て、名前だけでは何をするのか分かりにくいスキルを挙げてください。それぞれ、見ただけで用途が分かる名前の案と、説明文の先頭に置くべき一番大事な使い道を1文で提案してください。ファイルはまだ変更しないでください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>分かりにくいスキルの一覧と、名前・説明の改善案</dd><dt>確認方法</dt><dd>/doctor でスキル一覧の量を確認でき、改善するスキルを1つ決められた</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/skills</a>　<a href="https://qiita.com/katsuya_tanaka/items/121e090e4125ce50e286" target="_blank" rel="noopener noreferrer">https://qiita.com/katsuya_tanaka/items/121e090e4125ce50e286</a></div></div>
+<h4>発展：スキルの呼ばれやすさテスト（1〜2時間）</h4><p>公式の skill-creator プラグインで、呼ばれるべき依頼・呼ばれるべきでない依頼を作り、説明を直す前後で当たる割合を比べる。</p><ol>
+<li>公式ドキュメントの手順で skill-creator プラグインを入れる</li>
+<li>直したいスキルについて、説明文の調整（Description tuning）を頼む</li>
+<li>直す前と後で、呼ばれた割合を比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code の機能の話で追加費用なし。</p>
+<div class="meta">実践可能性：高：/doctor と /context で自分の環境をすぐ確認できる。<br>信頼性：Qiita の筆者の実験（コミュニティ）。上限の仕様は Claude Code の公式ドキュメント（skills）で確認。</div></section>
+<section class="card" id="news-6"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">64</span>/100</span>
+<h2>6. Remotion v4.0.548：Studio のエフェクト選択にカスタムエフェクト用のエージェント向けプロンプトを追加、スキルに Whisper CLI で手元のファイルを文字起こしする方法を追加</h2>
+<div class="meta">Remotion・公開 2026-11-30 15:05</div>
+<div class="meta">出典：<a href="https://github.com/remotion-dev/remotion/releases/tag/v4.0.548" target="_blank" rel="noopener noreferrer">https://github.com/remotion-dev/remotion/releases/tag/v4.0.548</a></div>
+<p class="concl"><b>結論：</b>プログラムで動画を作るツール Remotion の v4.0.548 で、Studio のエフェクト選択にエージェント向けのプロンプトが加わり、スキルには Whisper CLI で手元のファイルを文字起こしする方法が加わりました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>話した声を文字にして、字幕つきの短い動画をエージェントに組み立ててもらうと面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>エフェクト用のAI向け指示文</b>：Studio のエフェクトを選ぶ画面に、自分用のエフェクトをエージェントに作らせる指示文が加わりました。</li>
+<li><b>Whisperで手元の音声を文字に</b>：スキルに、Whisper CLI で手元のファイルを文字起こしする方法が加わりました。</li>
+<li><b>静止画の書き出しが無料に</b>：会社向けライセンスで、静止画の書き出しが1回0.01ドルから込みの扱いになりました。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>動画のエフェクトを自分で作るとき、AIエージェントに渡す指示文が Studio の中から使えるようになった点。</dd>
+<dt>なぜ重要か</dt><dd>エフェクトのコードを一から書かなくても、エージェントに頼んで自分だけの効果を作る流れが、ツールの中に用意されつつあります。</dd>
+<dt>従来との違い</dt><dd>前の版（v4.0.547）でエージェント用のスキルが加わったのに続き、編集画面の中にもエージェントへの入口が増えました。</dd></dl><ul>
+<li>@remotion/studio：エフェクト選択にカスタムエフェクト用のエージェント向けプロンプト（#13612）</li>
+<li>Skills：Whisper CLI で手元のファイルを文字起こし（#13654）</li>
+<li>Studio に接続できないとき、エージェントと CLI の入れ方を表示（#13588）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>エージェントに自分だけの動画エフェクトを作らせる</li>
+<li>話した音声を文字にして、字幕つきの短い動画を作る</li>
+</ul>
+<div class="task"><h4>今日すぐできること：エージェントに自分のエフェクトを作らせる</h4><dl class="kv"><dt>目的</dt><dd>Studio の新しい指示文を使って、エフェクトを1つ作る</dd><dt>使用ツール</dt><dd>Remotion、Claude Code などのコーディングエージェント</dd><dt>必要な準備</dt><dd>Remotion のプロジェクトを v4.0.548 以降にする</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>Remotion の利用条件・費用は未確認（公式サイトのライセンスのページで確認）。エージェントの利用料は別</dd><dt>無料の代替</dt><dd>Remotion の公式ドキュメントを見ながら、自分でエフェクトを書く</dd></dl><b>手順</b><ol><li>Studio を開き、エフェクトを選ぶ画面でエージェント向けの指示文を探す</li><li>指示文をコピーし、作りたい効果（例：文字がゆっくり浮かび上がる）を書き足す</li><li>コーディングエージェントに渡して作ってもらう</li><li>Studio でエフェクトをかけて見た目を確かめる</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>（Studio の指示文のあとに書き足す例）文字が下から少しずつ浮かび上がり、1秒かけてはっきり見えるようになるエフェクトを作ってください。完成したら、どのファイルに何を書いたかを短く説明してください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>自分用のエフェクト1つ</dd><dt>確認方法</dt><dd>Studio でエフェクトをかけると、頼んだとおりの動きになる</dd></dl><div class="meta">参考：<a href="https://github.com/remotion-dev/remotion/releases/tag/v4.0.548" target="_blank" rel="noopener noreferrer">https://github.com/remotion-dev/remotion/releases/tag/v4.0.548</a></div></div>
+<h4>発展：声から字幕つきショート動画（2〜3時間）</h4><p>自分の声を録音し、Whisper で文字にして、その文字を字幕にした短い動画をエージェントに Remotion で組み立ててもらう。</p><ol>
+<li>30秒ほどの声を録音する</li>
+<li>Remotion のスキルにある方法で文字起こしをする</li>
+<li>エージェントに、文字を字幕として出す動画を作ってもらう</li>
+<li>Studio で字幕と声のずれを確かめて直す</li>
+</ol>
+<h3>利用条件・料金</h3><p>リリースノートに会社向けライセンス（Company License）の記載あり。個人の利用条件は未確認（公式サイトのライセンスのページで確認）。</p>
+<div class="meta">実践可能性：中：Remotion の環境があればすぐ試せるが、プロンプトの中身はリリースノートに書かれていない。<br>信頼性：GitHub の公式リリースノートで確認。プロンプトの具体的な中身は未確認。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>

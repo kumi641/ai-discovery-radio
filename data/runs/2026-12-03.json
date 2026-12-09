@@ -1,0 +1,466 @@
+{
+ "date": "2026-12-03",
+ "made_at": "2026-12-03T07:17:31",
+ "seconds": 450.983,
+ "tts": {
+  "provider": "azure",
+  "chars": 4961,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 53,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 6,
+   "sec": 7.1
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.3
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.2
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 10.0
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 5,
+   "sec": 0.1
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 8,
+   "sec": 0.2
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.7
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 5.0
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 2.4
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.7
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.6
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.3
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.6
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.8
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.0
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 1.0
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.5
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.6
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.0
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.2
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_33cf1593c0",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 10,
+    "reliability": 25,
+    "relevance": 20
+   },
+   "selected": true,
+   "reason": "公式リリースノートで確認。自動要約の目安を /config で見て変えられるなど、毎日の使い方にすぐ効く。"
+  },
+  {
+   "candidate_id": "c_761d7910b1",
+   "fetched": true,
+   "scores": {
+    "practice": 24,
+    "novelty": 10,
+    "reliability": 25,
+    "relevance": 16
+   },
+   "selected": true,
+   "reason": "公式の変更履歴とREST APIドキュメントで確認。個人のCopilot利用者も使用量をモデル別に見られる。"
+  },
+  {
+   "candidate_id": "c_622a06fa28",
+   "fetched": true,
+   "scores": {
+    "practice": 14,
+    "novelty": 16,
+    "reliability": 23,
+    "relevance": 18
+   },
+   "selected": true,
+   "reason": "公開されたブラウザ操作エージェント。個人で動かすのは難しいが、エージェント開発の参考として価値が高い。"
+  },
+  {
+   "candidate_id": "c_f7a5ff6714",
+   "fetched": true,
+   "scores": {
+    "practice": 31,
+    "novelty": 12,
+    "reliability": 18,
+    "relevance": 20
+   },
+   "selected": true,
+   "reason": "claude -p 自動化の具体的なつまずき。要点の一部（許可していない道具が動く、SIGTERMで143）は公式ドキュメントでも確認できた。"
+  },
+  {
+   "candidate_id": "c_891051fd86",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 8,
+    "reliability": 17,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "使用量の大半が入力という実測と対策。設定キー autoCompactWindow は公式ドキュメントで確認。"
+  },
+  {
+   "candidate_id": "c_4d5fa69e80",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 10,
+    "reliability": 24,
+    "relevance": 14
+   },
+   "selected": true,
+   "reason": "画像・効果音・3Dの生成AIを呼ぶ部品が多数追加。クリエイティブAIのコーナーに合う。"
+  },
+  {
+   "candidate_id": "c_fd9b21be8b",
+   "fetched": true,
+   "scores": {
+    "practice": 25,
+    "novelty": 8,
+    "reliability": 16,
+    "relevance": 17
+   },
+   "selected": false,
+   "reason": "内容は良いが、今日は実践コーナーが埋まり、ラベルの効果も差が小さいとの結論のため見送り。"
+  },
+  {
+   "candidate_id": "c_982c31265a",
+   "fetched": true,
+   "scores": {
+    "practice": 12,
+    "novelty": 15,
+    "reliability": 15,
+    "relevance": 14
+   },
+   "selected": false,
+   "reason": "Amazon の公式ページは読めたが、配布先・ライセンス・料金が確認できず、個人が試す手順を書けないため見送り。"
+  },
+  {
+   "candidate_id": "c_d477ee79a8",
+   "fetched": true,
+   "scores": {
+    "practice": 15,
+    "novelty": 12,
+    "reliability": 23,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "音声認識の評価の話で興味深いが、制作への直接の応用は弱いため見送り。"
+  },
+  {
+   "candidate_id": "c_22383b6ebf",
+   "fetched": true,
+   "scores": {
+    "practice": 10,
+    "novelty": 10,
+    "reliability": 22,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "専用ハードウェア前提の発表が中心で、個人がすぐ試せる部分が少ない。"
+  },
+  {
+   "candidate_id": "c_0bc637d93d",
+   "fetched": true,
+   "scores": {
+    "practice": 15,
+    "novelty": 8,
+    "reliability": 20,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "機能紹介が中心で、個人や公開リポジトリでの利用条件が本文から確認できないため見送り。"
+  },
+  {
+   "candidate_id": "c_71405e64ef",
+   "fetched": true,
+   "scores": {
+    "practice": 5,
+    "novelty": 10,
+    "reliability": 22,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "ファッションブランド向けの製品で、個人が使える形ではない。"
+  },
+  {
+   "candidate_id": "c_8b5c671d2f",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 10,
+    "reliability": 10,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "大企業向けのクラウド計算資源の話で、個人の制作には遠い。"
+  },
+  {
+   "candidate_id": "c_f8eab44f34",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 10,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "専用ハードウェア向けの技術解説で、個人の実践に結びつきにくい。"
+  },
+  {
+   "candidate_id": "c_0e28fd2de1",
+   "fetched": false,
+   "scores": {
+    "practice": 3,
+    "novelty": 3,
+    "reliability": 10,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "企業向けプランのプレビュー終了のお知らせで、個人には影響が小さい。"
+  },
+  {
+   "candidate_id": "c_692a4e7c5f",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 5,
+    "reliability": 10,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "GitHub Actions の安全設定の話で、AI との直接の関係が薄い。"
+  },
+  {
+   "candidate_id": "c_43877257e4",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 12,
+    "reliability": 8,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "Amazon Ergo の二次情報。一次情報で確認できない点が多い。"
+  },
+  {
+   "candidate_id": "c_bb5e700275",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 12,
+    "reliability": 8,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "Amazon Ergo の報道で、一次情報と重複。"
+  },
+  {
+   "candidate_id": "c_14b1702c99",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "試験版の番号だけで、変更内容の説明がない。"
+  },
+  {
+   "candidate_id": "c_f2f8642c3d",
+   "fetched": false,
+   "scores": {
+    "practice": 5,
+    "novelty": 3,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "試験版の番号だけで、変更内容の説明がない。"
+  },
+  {
+   "candidate_id": "c_10f701649d",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 5,
+    "reliability": 10,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "大きなCSVの取り込み機能で、AI との関係が薄い。"
+  },
+  {
+   "candidate_id": "c_448a56e6f1",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 8,
+    "reliability": 10,
+    "relevance": 5
+   },
+   "selected": false,
+   "reason": "Python の型チェッカーの話で、AI との関係が薄い。"
+  }
+ ],
+ "warnings": []
+}
