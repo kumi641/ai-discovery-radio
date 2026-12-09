@@ -1,0 +1,538 @@
+{
+ "date": "2026-12-10",
+ "made_at": "2026-12-10T07:18:16",
+ "seconds": 482.254,
+ "tts": {
+  "provider": "azure",
+  "chars": 5389,
+  "voice": "ja-JP-NanamiNeural"
+ },
+ "candidates": 48,
+ "sources": [
+  {
+   "source": "openai-news",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "anthropic-news",
+   "ok": true,
+   "items": 5,
+   "sec": 5.9
+  },
+  {
+   "source": "anthropic-engineering",
+   "ok": true,
+   "items": 0,
+   "sec": 0.1
+  },
+  {
+   "source": "deepmind-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 1.3
+  },
+  {
+   "source": "google-ai-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "google-developers",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "meta-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 10.9
+  },
+  {
+   "source": "github-changelog",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "github-blog-ai",
+   "ok": true,
+   "items": 5,
+   "sec": 0.1
+  },
+  {
+   "source": "nvidia-blog",
+   "ok": true,
+   "items": 7,
+   "sec": 0.2
+  },
+  {
+   "source": "nvidia-developer",
+   "ok": true,
+   "items": 10,
+   "sec": 0.4
+  },
+  {
+   "source": "huggingface-blog",
+   "ok": true,
+   "items": 10,
+   "sec": 0.3
+  },
+  {
+   "source": "stability-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.7
+  },
+  {
+   "source": "bfl-blog",
+   "ok": true,
+   "items": 3,
+   "sec": 5.7
+  },
+  {
+   "source": "runway-news",
+   "ok": true,
+   "items": 2,
+   "sec": 3.4
+  },
+  {
+   "source": "elevenlabs-blog",
+   "ok": true,
+   "items": 4,
+   "sec": 4.8
+  },
+  {
+   "source": "rel-claude-code",
+   "ok": true,
+   "items": 2,
+   "sec": 0.1
+  },
+  {
+   "source": "rel-codex",
+   "ok": true,
+   "items": 2,
+   "sec": 0.6
+  },
+  {
+   "source": "rel-mcp-spec",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-claude-agent-sdk",
+   "ok": true,
+   "items": 2,
+   "sec": 0.2
+  },
+  {
+   "source": "rel-comfyui",
+   "ok": true,
+   "items": 1,
+   "sec": 0.6
+  },
+  {
+   "source": "rel-diffusers",
+   "ok": true,
+   "items": 1,
+   "sec": 1.8
+  },
+  {
+   "source": "rel-remotion",
+   "ok": true,
+   "items": 1,
+   "sec": 1.1
+  },
+  {
+   "source": "blender-news",
+   "ok": true,
+   "items": 0,
+   "sec": 0.5
+  },
+  {
+   "source": "hf-daily-papers",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "simonwillison",
+   "ok": true,
+   "items": 6,
+   "sec": 0.1
+  },
+  {
+   "source": "latent-space",
+   "ok": true,
+   "items": 3,
+   "sec": 0.5
+  },
+  {
+   "source": "hn-ai",
+   "ok": true,
+   "items": 8,
+   "sec": 0.7
+  },
+  {
+   "source": "zenn-claudecode",
+   "ok": true,
+   "items": 4,
+   "sec": 0.1
+  },
+  {
+   "source": "zenn-aiagent",
+   "ok": true,
+   "items": 3,
+   "sec": 0.5
+  },
+  {
+   "source": "qiita-claudecode",
+   "ok": true,
+   "items": 3,
+   "sec": 0.3
+  }
+ ],
+ "evaluated": [
+  {
+   "candidate_id": "c_e2ecec11e3",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 13,
+    "reliability": 25,
+    "relevance": 20
+   },
+   "selected": true,
+   "reason": "公式リリースノートと公式ドキュメントで確認でき、保存済みの鍵を既定で隠す変更は自動化する個人にすぐ関係する。"
+  },
+  {
+   "candidate_id": "c_26005cd2c6",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 16,
+    "reliability": 24,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "エージェントの記憶を測る公開ベンチマークで、データセットページも確認でき、記憶の道具作りに直接役立つ。"
+  },
+  {
+   "candidate_id": "c_a724f9c1b2",
+   "fetched": true,
+   "scores": {
+    "practice": 30,
+    "novelty": 12,
+    "reliability": 19,
+    "relevance": 20
+   },
+   "selected": true,
+   "reason": "Claude Code の守りの設定を実測で置き換えた具体的な記録で、公式ドキュメントの記述とも一致する。"
+  },
+  {
+   "candidate_id": "c_1ab108885d",
+   "fetched": true,
+   "scores": {
+    "practice": 32,
+    "novelty": 13,
+    "reliability": 18,
+    "relevance": 19
+   },
+   "selected": true,
+   "reason": "手元のAIで先に解き、確かめてからクラウドに回す構成を数字で検証しており、今日の実験の元にできる。"
+  },
+  {
+   "candidate_id": "c_ea42761fd1",
+   "fetched": true,
+   "scores": {
+    "practice": 26,
+    "novelty": 15,
+    "reliability": 21,
+    "relevance": 15
+   },
+   "selected": true,
+   "reason": "作者の記事と GitHub で確認でき、AIの助けで作ったブラウザ内の文字起こしは声や動画の制作にすぐ使える。"
+  },
+  {
+   "candidate_id": "c_f90443991f",
+   "fetched": true,
+   "scores": {
+    "practice": 22,
+    "novelty": 12,
+    "reliability": 23,
+    "relevance": 14
+   },
+   "selected": true,
+   "reason": "画像・3D・音楽の生成AIを動かす ComfyUI の公式リリースで、新しいノードを手元で試せる。"
+  },
+  {
+   "candidate_id": "c_ea9365aaf4",
+   "fetched": true,
+   "scores": {
+    "practice": 20,
+    "novelty": 13,
+    "reliability": 22,
+    "relevance": 18
+   },
+   "selected": false,
+   "reason": "予定や外部の変化でエージェントを起こす仕組みは面白いが、今日は本数と分野の偏りを考えて見送り。"
+  },
+  {
+   "candidate_id": "c_0352ac10f9",
+   "fetched": true,
+   "scores": {
+    "practice": 24,
+    "novelty": 9,
+    "reliability": 17,
+    "relevance": 18
+   },
+   "selected": false,
+   "reason": "「変えないこと」を先に決める話は前日の放送の内容と近いため見送り。"
+  },
+  {
+   "candidate_id": "c_6b051d2834",
+   "fetched": true,
+   "scores": {
+    "practice": 16,
+    "novelty": 9,
+    "reliability": 24,
+    "relevance": 14
+   },
+   "selected": false,
+   "reason": "Visual Studio 2026 が前提で、リスナーの環境では試しにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_da7d744c18",
+   "fetched": true,
+   "scores": {
+    "practice": 10,
+    "novelty": 11,
+    "reliability": 22,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "チーム向けの早期アクセスで料金も未公表のため、個人がすぐ試しにくい。"
+  },
+  {
+   "candidate_id": "c_5356b7cf09",
+   "fetched": true,
+   "scores": {
+    "practice": 18,
+    "novelty": 8,
+    "reliability": 23,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "Nano Banana 3 は前日に DeepMind の発表として扱ったため、重複として見送り。"
+  },
+  {
+   "candidate_id": "c_e1b34cb7b1",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 6,
+    "reliability": 8,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "Nano Banana 3 の二次情報で、前日に一次情報を扱ったため重複。"
+  },
+  {
+   "candidate_id": "c_c04126a697",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 8,
+    "reliability": 10,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "大企業内での活用事例が中心で、個人の実践につながりにくいため本文確認を見送り。"
+  },
+  {
+   "candidate_id": "c_1a7155e628",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 6,
+    "reliability": 10,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "Datasette の更新はAIとの関係が薄いため見送り。"
+  },
+  {
+   "candidate_id": "c_4054b79624",
+   "fetched": false,
+   "scores": {
+    "practice": 10,
+    "novelty": 5,
+    "reliability": 10,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "Datasette の JSON API の紹介で、AIとの関係が薄いため見送り。"
+  },
+  {
+   "candidate_id": "c_0c6ca7b8a8",
+   "fetched": false,
+   "scores": {
+    "practice": 14,
+    "novelty": 6,
+    "reliability": 12,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "秘密情報の検出機能でAIの話題ではないため見送り。"
+  },
+  {
+   "candidate_id": "c_e76431827b",
+   "fetched": false,
+   "scores": {
+    "practice": 4,
+    "novelty": 8,
+    "reliability": 10,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "AIの電力・水の推計で、制作への応用が乏しいため見送り。"
+  },
+  {
+   "candidate_id": "c_32a73805d6",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 8,
+    "reliability": 10,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "社内の脆弱性対応の事例で、個人が真似しにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_cc87b25e86",
+   "fetched": false,
+   "scores": {
+    "practice": 4,
+    "novelty": 6,
+    "reliability": 10,
+    "relevance": 8
+   },
+   "selected": false,
+   "reason": "顧客事例の紹介で、実践性が低いため見送り。"
+  },
+  {
+   "candidate_id": "c_9d8294588b",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 3,
+    "reliability": 10,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "企業との契約の話で、制作に関係しないため見送り。"
+  },
+  {
+   "candidate_id": "c_addc02e5c2",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "Codex のアルファ版で変更内容の記載がないため見送り。"
+  },
+  {
+   "candidate_id": "c_479d953be8",
+   "fetched": false,
+   "scores": {
+    "practice": 6,
+    "novelty": 3,
+    "reliability": 8,
+    "relevance": 10
+   },
+   "selected": false,
+   "reason": "Codex のアルファ版で変更内容の記載がないため見送り。"
+  },
+  {
+   "candidate_id": "c_5dcac643cc",
+   "fetched": false,
+   "scores": {
+    "practice": 18,
+    "novelty": 8,
+    "reliability": 8,
+    "relevance": 15
+   },
+   "selected": false,
+   "reason": "並列運用の設計は有用そうだが、Zenn の記事を既に2本選んだため見送り。"
+  },
+  {
+   "candidate_id": "c_250573c39c",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 10,
+    "reliability": 8,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "インタビュー中心で、今日すぐ手を動かせる内容が少ないため見送り。"
+  },
+  {
+   "candidate_id": "c_ca703b2957",
+   "fetched": false,
+   "scores": {
+    "practice": 4,
+    "novelty": 16,
+    "reliability": 6,
+    "relevance": 6
+   },
+   "selected": false,
+   "reason": "研究色が強く、話題性に比べて個人の実践につながりにくいため見送り。"
+  },
+  {
+   "candidate_id": "c_7f8934d3c9",
+   "fetched": false,
+   "scores": {
+    "practice": 2,
+    "novelty": 4,
+    "reliability": 6,
+    "relevance": 4
+   },
+   "selected": false,
+   "reason": "報道記事で一次情報の本文を確認しておらず、制作への応用も乏しいため見送り。"
+  },
+  {
+   "candidate_id": "c_5f40916838",
+   "fetched": false,
+   "scores": {
+    "practice": 0,
+    "novelty": 2,
+    "reliability": 3,
+    "relevance": 2
+   },
+   "selected": false,
+   "reason": "SNSのトレンドで一次情報がなく、制作にも関係しないため見送り。"
+  },
+  {
+   "candidate_id": "c_11a1a3a4ea",
+   "fetched": false,
+   "scores": {
+    "practice": 8,
+    "novelty": 10,
+    "reliability": 8,
+    "relevance": 12
+   },
+   "selected": false,
+   "reason": "クラウドのプレビュー版のワークショップ報告で、個人が試しにくいため見送り。"
+  }
+ ],
+ "warnings": []
+}
