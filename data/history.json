@@ -1006,5 +1006,45 @@
   "publisher": "Qiita",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340",
+  "title": "Claude Code v2.1.340：accept edits モードで mv を毎回確認、Windows のバックスラッシュの扱いを Git Bash に合わせる、多数の不具合修正",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://developer.nvidia.com/blog/scale-coding-agents-with-amazon-ergo-on-nvidia-vera-rubin-and-nvidia-blackwell/",
+  "title": "NVIDIA、Amazon のコーディング向け公開モデル Ergo を Vera Rubin と Blackwell で速く動かす最適化を紹介",
+  "publisher": "NVIDIA",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://zenn.dev/tyler_ai/articles/7ee77f42a5f92c",
+  "title": "Zenn：人の作業は約12時間。キー設定と仕様の決定だけで Claude にアプリを作らせ、App Store 審査に出して公開した記録と、効いた4つの仕組み",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "決めていないことを、AIに推測させず質問させる"
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://qiita.com/spumoni/items/3507d7484e97f8b5405e",
+  "title": "Qiita：MCPサーバーの接続とSkills。接続先の権限は設定で、手順はスキルで。Claude Code と Codex での設定と確認の手順",
+  "publisher": "Qiita",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-09",
+  "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+  "title": "Google、画像の一部だけの編集・層への分割・透明な背景に対応した画像モデル Nano Banana 3 を発表",
+  "publisher": "Google DeepMind",
+  "corner": "creative",
+  "experiment": null
  }
 ]
