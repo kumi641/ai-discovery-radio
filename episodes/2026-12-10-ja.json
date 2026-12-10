@@ -1,0 +1,870 @@
+{
+ "format": "monoradio/news-1",
+ "lang": "ja",
+ "date": "2026-12-10",
+ "title": "AIへの頼み方を、軽く・安全に",
+ "opening": [
+  {
+   "say": "おはようございます。エーアイ ディスカバリー アンド ビルド ラジオです。十二月十日、木曜日の放送です。",
+   "show": "AI Discovery & Build Radio 12月10日(木)"
+  },
+  {
+   "say": "今日いちばん大事なのは、AIに頼む作業を、軽く、そして安全にする工夫です。",
+   "show": "AIへの頼み方を、軽く・安全に"
+  },
+  {
+   "say": "クロードコードの新しい版では、AIが動かすコマンドから、パスワードのような大事な鍵が、最初から見えなくなりました。",
+   "show": "Claude Code が保存済みの鍵を既定で隠す"
+  },
+  {
+   "say": "今日の実験では、AIを呼ぶたびに運んでいる余分な荷物を減らして、費用がどれだけ変わるかを測ります。",
+   "show": "実験：claude -p の荷物を減らして費用を比べる"
+  }
+ ],
+ "news": [
+  {
+   "label": "Claude Code v2.1.341",
+   "points": [
+    "保存済みの鍵を既定で隠す",
+    "必要な場所だけ戻せる",
+    "開始モードの不具合を修正",
+    "要約の高速化と多数の修正"
+   ],
+   "details": [
+    "サンドボックス（コマンドを閉じ込めて動かす安全な箱）の中のコマンドは、~/.ssh や ~/.aws、~/.config/gcloud などの保存済みログインを、既定で読めなくなった（macOS・Linux・WSL2）。",
+    "必要な場所は sandbox.filesystem.allowRead に1つずつ足して戻せる。一覧ごとやめるなら sandbox.credentials.preset を \"none\" にする。npm・GitHub CLI・Git の HTTPS などは読めるまま。",
+    "設定の一番上に \"defaultMode\": \"default\" と書いたのに自動モードで始まってしまう不具合を直し、手動モードで始まるようにした。",
+    "/compact や自動要約が下書きなしで要約を直接書くようになり速くなった。定期タスクが複数のセッションで重なって動く不具合なども修正。"
+   ],
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+   "lines": [
+    {
+     "say": "まずは、クロードコードの新しい版、ツー ポイント ワン ポイント サンビャクヨンジュウイチです。",
+     "show": "Claude Code v2.1.341"
+    },
+    {
+     "say": "ひとことで言うと、AIが動かすコマンドから、保存してあるログイン情報が、最初から見えなくなりました。",
+     "show": "保存済みのログイン情報を既定で隠す"
+    },
+    {
+     "say": "クロードコードには、コマンドを安全な箱に閉じ込めて動かす、サンドボックスという仕組みがあります。",
+     "show": "サンドボックス＝コマンドを閉じ込める箱"
+    },
+    {
+     "say": "この箱の中からは、エスエスエイチの鍵や、アマゾンやグーグルのクラウドのログイン情報が、読めなくなりました。",
+     "show": "SSH・AWS・Google Cloud などを隠す"
+    },
+    {
+     "say": "必要な場所だけは、設定で一つずつ見えるように戻せます。",
+     "show": "必要な場所だけ allowRead で許可"
+    },
+    {
+     "say": "ほかに、手動で始めたい設定なのに自動モードで始まる不具合が直り、会話の要約も速くなりました。",
+     "show": "開始モードの修正、要約も高速化"
+    },
+    {
+     "say": "たとえば、AIに任せているパソコンで、箱の中から鍵が見えないか一度確かめておくと、安心して任せられますね。",
+     "show": "箱の中から鍵が見えないか確かめよう"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+    "title": "Release v2.1.341 · anthropics/claude-code",
+    "site": "GitHub",
+    "description": "What's changed\n\nAdded customHeadersHelper, a setting for a command that adds HTTP headers to model requests, for gateways that need a short-lived token\nFixed sessions starting in auto mode when \"de...",
+    "image": "https://opengraph.githubassets.com/8f6717cbf4b22026866eaf8137e78499536915000cd2fee73acb7136dce87b4c/anthropics/claude-code/releases/tag/v2.1.341",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "news",
+   "idea": "AIに作業を任せているパソコンで、サンドボックスの中から ~/.ssh に何が見えるかを一度確かめておくと、安心して任せられます。",
+   "guide": "guides/2026-12-10.html#news-1"
+  },
+  {
+   "label": "AIの記憶を測るテスト",
+   "points": [
+    "過去の作業を探せるか測る",
+    "676問・英中葡の3言語",
+    "前後のやりとりも見せると強い",
+    "採点は標準Pythonだけ"
+   ],
+   "details": [
+    "AIの記憶の道具（メモリ）が、コーディングエージェントの過去の作業記録から、答えのメッセージを見つけられるかを測る。",
+    "6つの問題セットで合計676問。英語・中国語・ポルトガル語。道具を使わない普通のチャットの問題も、比べるために入っている。",
+    "答えの前後のやりとりも一緒に見せると、作業記録では見つかる割合が15〜30ポイント上がった。普通のチャットではほぼ変わらない。",
+    "採点の score.py は Python の標準ライブラリだけで動く。返事の長さも記録し、記録を丸ごと返してごまかすことを防ぐ。"
+   ],
+   "url": "https://huggingface.co/blog/recall-eval",
+   "lines": [
+    {
+     "say": "次は、ハギングフェイスが公開した、リコール イーバルです。",
+     "show": "Hugging Face「recall-eval」"
+    },
+    {
+     "say": "ひとことで言うと、AIの記憶の道具が、過去の作業から答えを探せるかを測るテストです。",
+     "show": "AIの記憶が過去の作業を探せるか測る"
+    },
+    {
+     "say": "材料は、AIがプログラムを書いたときの作業記録です。普通のおしゃべりと違い、道具を使った記録がほとんどです。",
+     "show": "コーディングAIの作業記録が材料"
+    },
+    {
+     "say": "問題は六百七十六問。英語、中国語、ポルトガル語で作られています。",
+     "show": "676問・英語/中国語/ポルトガル語"
+    },
+    {
+     "say": "言葉が一致するかだけで探すやり方では、上位三十件に答えが入らない問題が、二割から三割ありました。",
+     "show": "言葉の一致だけでは19〜33%が圏外"
+    },
+    {
+     "say": "答えの前後のやりとりも一緒に見せると、見つかる割合が大きく上がりました。",
+     "show": "前後のやりとりも見せると大きく改善"
+    },
+    {
+     "say": "たとえば、自分の過去の作業について、なぜこう決めたかを聞く質問を五つ作り、AIが答えを見つけられるか試すと面白そうです。",
+     "show": "自分専用の記憶テストを作ってみよう"
+    }
+   ],
+   "link": {
+    "url": "https://huggingface.co/blog/recall-eval",
+    "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+    "site": "huggingface.co",
+    "description": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+    "image": "https://huggingface.co/blog/assets/recall-eval/thumbnail.jpg",
+    "icon": null
+   },
+   "corner": "news",
+   "idea": "自分の過去の作業について「あのとき、なぜこう決めたっけ？」という質問を5つ作り、AIが記録から答えを見つけられるか試すと、自分専用の記憶テストになって面白そうです。",
+   "guide": "guides/2026-12-10.html#news-2"
+  },
+  {
+   "label": "鍵を守りつつ自動で開始",
+   "points": [
+    "原因は守りの環境変数",
+    "外すと何が見えるか実測",
+    "隠す名前を1つずつ設定",
+    "MCPやフックは別に対策"
+   ],
+   "details": [
+    "設定で自動モードにしても毎回「手動」で始まった原因は、認証情報を守るために入れていた CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 だった。起動時に緩いモードを止めるのは意図した動きと説明されている。",
+    "外した状態で、値は見ずに環境変数の名前と有無だけを記録したところ、ANTHROPIC_API_KEY や SSH_AUTH_SOCK などがサンドボックス内の Bash から見えた。",
+    "代わりに sandbox.credentials の envVars に、隠したい名前を deny で1つずつ並べた。名前は完全一致で、まとめて指定する書き方はできない。",
+    "stdio の MCP サーバー・フック・ステータスラインには credentials が効かないので、MCP は env -i で包んで渡す変数をしぼるなど、別の対策をした。"
+   ],
+   "url": "https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode",
+   "lines": [
+    {
+     "say": "ここからは、エンジニアの実践ノウハウです。",
+     "show": "エンジニアの実践ノウハウ"
+    },
+    {
+     "say": "まずはゼンの記事。ウィンドウズの中でリナックスを動かす環境で、クロードコードが毎回手動モードで始まる原因を調べた話です。",
+     "show": "Zenn：WSL で毎回「手動」で始まる原因"
+    },
+    {
+     "say": "ひとことで言うと、原因は、大事な鍵を守るために入れていた、一つの環境変数でした。",
+     "show": "原因は CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1"
+    },
+    {
+     "say": "環境変数とは、パソコンの中でプログラムに渡す、設定のメモのようなものです。",
+     "show": "環境変数＝プログラムに渡す設定のメモ"
+    },
+    {
+     "say": "筆者はこれを外したとき、AIのコマンドから何が見えるかを、中身は見ずに名前だけで調べました。",
+     "show": "値は見ずに名前と有無だけで実測"
+    },
+    {
+     "say": "すると、クロードコード自身のエーピーアイキーなどが見えたので、隠したい名前を一つずつ並べる設定に置き換えました。",
+     "show": "sandbox.credentials で名前ごとに隠す"
+    },
+    {
+     "say": "ただし、AIに道具をつなぐエムシーピーの仕組みやフックには、この設定が効かないので、別に守る必要があるそうです。",
+     "show": "MCP・フックには別の対策が必要"
+    },
+    {
+     "say": "たとえば、設定を変える前と後で、見える名前の一覧を比べると、安全になったかが目で見えて面白いです。",
+     "show": "前後で「見える名前」を比べよう"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode",
+    "title": "WSLのClaude CodeでENV_SCRUBを有効にすると「手動」で始まるのでsandbox.credentialsへ置き換えた",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--x-DAz_Id--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:WSL%25E3%2581%25AEClaude%2520Code%25E3%2581%25A7ENV_SCRUB%25E3%2582%2592%25E6%259C%2589%25E5%258A%25B9%25E3%2581%25AB%25E3%2581%2599%25E3%2582%258B%25E3%2581%25A8%25E3%2580%258C%25E6%2589%258B%25E5%258B%2595%25E3%2580%258D%25E3%2581%25A7%25E5%25A7%258B%25E3%2581%25BE%25E3%2582%258B%25E3%2581%25AE%25E3%2581%25A7sandbox.credent...%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:yakborg%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jS1ZIeVBZb3pydlp1MldBQXJDdy0zTmZCbHNTckwxUVBMaFBoTG0wOUdoVnlrdGMzZ1I9czI1MC1j%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "設定を変える前と後で、AIのコマンドから見える環境変数の「名前の一覧」を比べると、安全になったかが目で見えて面白いです。",
+   "guide": "guides/2026-12-10.html#news-3"
+  },
+  {
+   "label": "雑務は手元のAI、だめならクラウド",
+   "points": [
+    "先に手元のAIで解く",
+    "確かめて落ちたらクラウドへ",
+    "クラウド利用は約半分に",
+    "書式はプログラムで作る"
+   ],
+   "details": [
+    "提出メモ・Slack の報告・ログのエラー判定・バグ修正の4種類、合計103問で、手元の Qwen 系モデルと Claude Haiku・Sonnet を比べた。",
+    "手元のAIの答えを、入力だけを使って機械的に確かめ、通ればそのまま使い、落ちたときだけ Haiku に回した。正解は Haiku だけの97問から98〜101問に増え、クラウドに回す量は約半分になった。",
+    "claude -p で「1+1は？」と聞くだけで入力が18万トークンを超えた。道具を外す・システムプロンプトを差しかえる・MCP やスラッシュコマンドを読まないなどのオプションで千トークン未満にした。",
+    "区切り記号などの書式はプログラムで組み立て、AIには変更点の短い説明だけを書かせると、小さなモデルでもほぼ全問通った。"
+   ],
+   "url": "https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code",
+   "lines": [
+    {
+     "say": "次もゼンの記事です。クロードコードに頼む決まった雑務を、手元の小さなAIに先にやらせる工夫です。",
+     "show": "Zenn：雑務を手元のAIとクラウドで分担"
+    },
+    {
+     "say": "ひとことで言うと、手元のAIの答えを機械で確かめ、だめなときだけクラウドに回すと、クラウドの利用がおよそ半分になりました。",
+     "show": "確かめて落ちた分だけクラウドへ→約半分"
+    },
+    {
+     "say": "試したのは、記録のメモ、通知の文、エラーの判定、バグの修正です。",
+     "show": "メモ・通知・エラー判定・バグ修正で検証"
+    },
+    {
+     "say": "しかも、クロード ハイクだけに頼んだときより、正解が増えました。",
+     "show": "Haiku だけより正解が増加"
+    },
+    {
+     "say": "もう一つの発見は、クロードコードを呼ぶだけで、毎回十八万トークンもの荷物を読み込んでいたことです。",
+     "show": "claude -p の入力が18万トークン超"
+    },
+    {
+     "say": "トークンは、AIが読む文字のかたまりの単位です。読み込む物をしぼる設定で、これを千トークン未満にできました。",
+     "show": "オプションで千トークン未満に"
+    },
+    {
+     "say": "書式はプログラムで組み立て、AIには中身だけ書かせると、小さなAIでもほぼ全問できたそうです。",
+     "show": "書式はプログラム、中身だけAIに"
+    },
+    {
+     "say": "たとえば、毎晩のログから、エラーで止まったかだけを手元のAIに見させて、迷ったときだけクロードに聞くと、安くて速い見張り番になりそうです。",
+     "show": "手元のAIを見張り番にしてみよう"
+    }
+   ],
+   "link": {
+    "url": "https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code",
+    "title": "GPUはできるだけ使わない。Claude Codeの雑務をローカルLLMとクラウドで分けて任せる",
+    "site": "Zenn",
+    "description": null,
+    "image": "https://res.cloudinary.com/zenn/image/upload/s--ToEuy00s--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:GPU%25E3%2581%25AF%25E3%2581%25A7%25E3%2581%258D%25E3%2582%258B%25E3%2581%25A0%25E3%2581%2591%25E4%25BD%25BF%25E3%2582%258F%25E3%2581%25AA%25E3%2581%2584%25E3%2580%2582Claude%2520Code%25E3%2581%25AE%25E9%259B%2591%25E5%258B%2599%25E3%2582%2592%25E3%2583%25AD%25E3%2583%25BC%25E3%2582%25AB%25E3%2583%25ABLLM%25E3%2581%25A8%25E3%2582%25AF%25E3%2583%25A9%25E3%2582%25A6%25E3%2583%2589%25E3%2581%25A7%25E5%2588%2586%25E3%2581%2591%25E3%2581%25A6%25E4%25BB%25BB%25E3%2581%259B%25E3%2582%258B%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_37:hikari30%2Cx_203%2Cy_121/g_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9saDMuZ29vZ2xldXNlcmNvbnRlbnQuY29tL2EvQUNnOG9jSzdMUjBfamFtMWY4ZTcxaDZwQmpMZmk0dWJxcHg0Q0RfOWxXMjBPMWdYSk9uVnJwWlI9czk2LWM=%2Cr_max%2Cw_90%2Cx_87%2Cy_95/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE",
+    "icon": "https://static.zenn.studio/images/logo-transparent.png"
+   },
+   "corner": "practice",
+   "idea": "毎晩のログから「エラーで止まったか」だけを手元のAIに見させて、迷ったときだけクロードに聞くようにすると、安くて速い見張り番になりそうです。",
+   "guide": "guides/2026-12-10.html#news-4"
+  },
+  {
+   "label": "ブラウザだけで文字起こし",
+   "points": [
+    "声を外に出さない文字起こし",
+    "AIの助けでモデルを小さく",
+    "WebGPUで速く動く",
+    "話し手の区別も付く"
+   ],
+   "details": [
+    "マイク・ほかのタブ・ファイルの音声を、ブラウザの中だけで文字にする。作者は、音声は自分のパソコンやスマホから出ないと説明している。",
+    "作者は Claude Opus 5.5 を使ってモデルを ONNX 形式に変換し、4ビットに縮めた。ダウンロードは約1.75GBから約290MBになった。",
+    "ブラウザの WebGPU で動かすと、M4 の Mac では WASM より約14倍速い。文章を作る部分を自作の WebGPU の処理に置きかえ、1語あたり18ミリ秒から1.5ミリ秒にした。",
+    "WeSpeaker で話し手を見分け、単語ごとの時刻も付く。ソースは Apache 2.0（モデルはそれぞれのライセンス）。"
+   ],
+   "url": "https://simonwillison.net/2026/Dec/8/earshot/",
+   "lines": [
+    {
+     "say": "ここからは、クリエイティブAIのコーナーです。",
+     "show": "クリエイティブAI"
+    },
+    {
+     "say": "まずは、ロバート ウィッタムズさんが作った、イヤーショットという文字起こしの道具です。",
+     "show": "Earshot（Robert Wittams）"
+    },
+    {
+     "say": "ひとことで言うと、声を外に送らずに、ブラウザの中だけで文字にできます。",
+     "show": "声を外に出さずブラウザ内で文字起こし"
+    },
+    {
+     "say": "使っているのは、コーヒアという会社の音声認識AIの、小さい版です。",
+     "show": "Cohere Transcribe 2 Nano を使用"
+    },
+    {
+     "say": "作者は、クロード オーパス ファイブ ポイント ファイブの助けを借りて、このAIを約二百九十メガバイトまで小さくしました。",
+     "show": "Claude Opus 5.5 の助けで約290MBに"
+    },
+    {
+     "say": "アイフォーンのサファリでも、話しながら文字にできたそうです。話し手の区別も付きます。",
+     "show": "iPhone でも動作、話し手も区別"
+    },
+    {
+     "say": "ただし、聞き間違いはまだあります。大事な文章は、人の目で確かめましょう。",
+     "show": "誤りはあるので人の目で確認"
+    },
+    {
+     "say": "たとえば、自分の動画や配信の声を、外に出さずに文字にして、字幕の下書きにすると便利そうです。",
+     "show": "動画の字幕の下書きに使ってみよう"
+    }
+   ],
+   "link": {
+    "url": "https://simonwillison.net/2026/Dec/8/earshot/",
+    "title": "Earshot: speech to text that stays on your device",
+    "site": "Simon Willison’s Weblog",
+    "description": "I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, …",
+    "image": null,
+    "icon": null
+   },
+   "corner": "creative",
+   "idea": "自分の動画や配信の声を、外に出さずに文字にして、AIに字幕の形に整えてもらうと、字幕作りがぐっと楽になりそうです。",
+   "guide": "guides/2026-12-10.html#news-5"
+  },
+  {
+   "label": "ComfyUI v0.48.0",
+   "points": [
+    "新ノード Model Sparse Attention",
+    "Ideogram 4.6 に対応",
+    "3D生成 Direct3D-V3",
+    "複数ワークフロー同時実行の準備"
+   ],
+   "details": [
+    "NVIDIA と AMD の両方の GPU で Spark attention が使えるようになった。使うには「Model Sparse Attention」ノードを入れる。",
+    "画像生成の Ideogram 4.6 への対応が入った。外部サービスを使うノードの料金は未確認。",
+    "画像から立体を作る Direct3D-V3、音楽生成の YuE2（層の数をモデルから読む修正を含む）、背景を消す BiRefNet-v2 などに対応・改良。",
+    "複数のワークフローを同時に動かすための最初の部分や、メモリの使い方の改善、ノード画面の使いやすさの改善も入った。"
+   ],
+   "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+   "lines": [
+    {
+     "say": "続いて、画像や動画の生成AIを、部品をつなぐように動かすアプリ、コンフィーユーアイの新しい版、ゼロ ポイント ヨンジュウハチです。",
+     "show": "ComfyUI v0.48.0"
+    },
+    {
+     "say": "ひとことで言うと、生成のための新しい部品と、新しいモデルへの対応が増えました。",
+     "show": "新しいノードと新モデル対応"
+    },
+    {
+     "say": "エヌビディアとエーエムディーのグラフィックボードで、モデル スパース アテンションという部品が使えるようになりました。",
+     "show": "NVIDIA・AMD で Model Sparse Attention"
+    },
+    {
+     "say": "ほかに、画像生成のアイディオグラム フォー ポイント シックス、立体を作るダイレクト スリーディー ブイスリー、音楽生成のユーイー ツーへの対応などが入りました。",
+     "show": "Ideogram 4.6／Direct3D-V3／YuE2"
+    },
+    {
+     "say": "たとえば、いつもの画像のワークフローにこの部品を一つ足して、生成時間と絵の違いを並べて比べると面白そうです。",
+     "show": "あり・なしで生成時間を比べよう"
+    }
+   ],
+   "link": {
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+    "title": "Release v0.48.0 · Comfy-Org/ComfyUI",
+    "site": "GitHub",
+    "description": "Highlights\n\nIdeogram 4.6\nSpark attention on both Nvidia and AMD: use the \"Model Sparse Attention\" node.\nFast PAN2\n38 layers yue 2 finetune\nDirect3D-V3\nMany frontend node graph UX improvements.\n\nWha...",
+    "image": "https://opengraph.githubassets.com/f16d6c3f262e64b3ffc82c8bb1fcab850ab07095f488bed740d0c2fdbd7edec7/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+    "icon": "https://github.com/fluidicon.png"
+   },
+   "corner": "creative",
+   "idea": "いつもの画像のワークフローに Model Sparse Attention ノードを1つ足して、生成時間と絵の違いを並べて比べると、自分の環境での得を確かめられて面白そうです。",
+   "guide": "guides/2026-12-10.html#news-6"
+  },
+  {
+   "label": "今日の実験",
+   "points": [
+    "空のフォルダで2回呼ぶ",
+    "道具・指示・MCPをしぼる",
+    "費用とトークン数を比べる"
+   ],
+   "details": [
+    null,
+    null,
+    null
+   ],
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "lines": [
+    {
+     "say": "では、今日の実験です。テーマは、クロードコードの荷物を減らして、一回の費用を比べる、です。",
+     "show": "今日の実験：claude -p の荷物を減らす"
+    },
+    {
+     "say": "さきほどの記事のとおり、クロードコードは呼ぶたびに、設定やスキルの一覧など、たくさんの物を読み込みます。",
+     "show": "呼ぶたびに設定やスキル一覧を読み込む"
+    },
+    {
+     "say": "まず空のフォルダを作り、普通の呼び方で、一足す一は、と聞いて、結果を保存します。",
+     "show": "①普通に呼んで heavy.json に保存"
+    },
+    {
+     "say": "次に、道具を外し、指示の文を短く差しかえ、エムシーピーやスキルを読まない設定で、同じ質問をします。",
+     "show": "②道具・指示・MCPをしぼって light.json"
+    },
+    {
+     "say": "最後に、二つの結果の、費用の目安と、使ったトークンの数を見比べます。",
+     "show": "③費用とトークン数を比べる"
+    },
+    {
+     "say": "答えが二のままで、費用がはっきり下がっていれば成功です。",
+     "show": "答えが同じで費用が下がれば成功"
+    },
+    {
+     "say": "自動で何度も呼ぶ仕組みを作っている人ほど、効果が大きいはずです。コマンドは番組のページに載せておきます。",
+     "show": "コマンドは番組ページに掲載"
+    }
+   ],
+   "link": {
+    "url": "https://code.claude.com/docs/en/cli-reference",
+    "title": "CLI reference - Claude Code Docs",
+    "site": "Claude Code Docs",
+    "description": "Reference for the Claude Code command-line interface, including commands and flags.",
+    "image": "https://claude-code.mintlify.site/docs/_mintlify/api/og/v2?division=Reference&title=CLI+reference&description=Reference+for+the+Claude+Code+command-line+interface%2C+including+commands+and+flags.&theme=e2d30309a4005a9870b526a1&signature=e48b95a6e58c71258d8029be83c736aaf11d9acae0f2df39a589684bd75d71c9",
+    "icon": "https://code.claude.com/docs/mintlify-assets/_mintlify/favicons/claude-code/pLsy-mRpNksna2sx/_generated/favicon/android-chrome-192x192.png"
+   },
+   "corner": "experiment",
+   "name": "claude -p の荷物を減らして、1回の費用を比べる",
+   "guide": "guides/2026-12-10.html#experiment"
+  }
+ ],
+ "closing": [
+  {
+   "say": "今日の要点です。クロードコードは、箱の中のコマンドから、保存済みの鍵を最初から隠すようになりました。",
+   "show": "Claude Code が保存済みの鍵を既定で隠す"
+  },
+  {
+   "say": "AIの記憶を測るテストでは、答えの前後のやりとりも見せると、見つけやすくなることが分かりました。",
+   "show": "記憶は前後のやりとりも見せると強い"
+  },
+  {
+   "say": "そして、手元のAIで先に解き、確かめてからクラウドに回すと、クラウドの利用を約半分にできた例もありました。",
+   "show": "手元→確認→クラウドで利用を約半分に"
+  },
+  {
+   "say": "今日やってみることは、クロードコードを軽く呼んで、費用を比べる実験です。十五分ほどでできます。",
+   "show": "今日の実験：15分で費用を比べる"
+  },
+  {
+   "say": "エーアイ ディスカバリー アンド ビルド ラジオ、また明日お会いしましょう。",
+   "show": "AI Discovery & Build Radio"
+  }
+ ],
+ "highlight": 6,
+ "guide": "guides/2026-12-10.html",
+ "seconds": 482.254,
+ "lines_timed": [
+  {
+   "start": 0.6,
+   "end": 9.602,
+   "show": "AI Discovery & Build Radio 12月10日(木)",
+   "part": 0
+  },
+  {
+   "start": 9.852,
+   "end": 16.854,
+   "show": "AIへの頼み方を、軽く・安全に",
+   "part": 0
+  },
+  {
+   "start": 17.104,
+   "end": 26.274,
+   "show": "Claude Code が保存済みの鍵を既定で隠す",
+   "part": 0
+  },
+  {
+   "start": 26.524,
+   "end": 34.583,
+   "show": "実験：claude -p の荷物を減らして費用を比べる",
+   "part": 0
+  },
+  {
+   "start": 35.483,
+   "end": 42.195,
+   "show": "Claude Code v2.1.341",
+   "part": 1
+  },
+  {
+   "start": 42.445,
+   "end": 50.459,
+   "show": "保存済みのログイン情報を既定で隠す",
+   "part": 1
+  },
+  {
+   "start": 50.709,
+   "end": 58.08,
+   "show": "サンドボックス＝コマンドを閉じ込める箱",
+   "part": 1
+  },
+  {
+   "start": 58.33,
+   "end": 66.835,
+   "show": "SSH・AWS・Google Cloud などを隠す",
+   "part": 1
+  },
+  {
+   "start": 67.085,
+   "end": 72.235,
+   "show": "必要な場所だけ allowRead で許可",
+   "part": 1
+  },
+  {
+   "start": 72.485,
+   "end": 80.654,
+   "show": "開始モードの修正、要約も高速化",
+   "part": 1
+  },
+  {
+   "start": 80.904,
+   "end": 89.969,
+   "show": "箱の中から鍵が見えないか確かめよう",
+   "part": 1
+  },
+  {
+   "start": 90.869,
+   "end": 95.73,
+   "show": "Hugging Face「recall-eval」",
+   "part": 2
+  },
+  {
+   "start": 95.98,
+   "end": 103.35,
+   "show": "AIの記憶が過去の作業を探せるか測る",
+   "part": 2
+  },
+  {
+   "start": 103.6,
+   "end": 113.333,
+   "show": "コーディングAIの作業記録が材料",
+   "part": 2
+  },
+  {
+   "start": 113.583,
+   "end": 120.736,
+   "show": "676問・英語/中国語/ポルトガル語",
+   "part": 2
+  },
+  {
+   "start": 120.986,
+   "end": 129.596,
+   "show": "言葉の一致だけでは19〜33%が圏外",
+   "part": 2
+  },
+  {
+   "start": 129.846,
+   "end": 135.83,
+   "show": "前後のやりとりも見せると大きく改善",
+   "part": 2
+  },
+  {
+   "start": 136.08,
+   "end": 146.438,
+   "show": "自分専用の記憶テストを作ってみよう",
+   "part": 2
+  },
+  {
+   "start": 147.338,
+   "end": 151.1,
+   "show": "エンジニアの実践ノウハウ",
+   "part": 3
+  },
+  {
+   "start": 151.35,
+   "end": 161.603,
+   "show": "Zenn：WSL で毎回「手動」で始まる原因",
+   "part": 3
+  },
+  {
+   "start": 161.853,
+   "end": 169.433,
+   "show": "原因は CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1",
+   "part": 3
+  },
+  {
+   "start": 169.683,
+   "end": 176.28,
+   "show": "環境変数＝プログラムに渡す設定のメモ",
+   "part": 3
+  },
+  {
+   "start": 176.53,
+   "end": 184.309,
+   "show": "値は見ずに名前と有無だけで実測",
+   "part": 3
+  },
+  {
+   "start": 184.559,
+   "end": 193.199,
+   "show": "sandbox.credentials で名前ごとに隠す",
+   "part": 3
+  },
+  {
+   "start": 193.449,
+   "end": 202.528,
+   "show": "MCP・フックには別の対策が必要",
+   "part": 3
+  },
+  {
+   "start": 202.778,
+   "end": 211.288,
+   "show": "前後で「見える名前」を比べよう",
+   "part": 3
+  },
+  {
+   "start": 212.188,
+   "end": 221.065,
+   "show": "Zenn：雑務を手元のAIとクラウドで分担",
+   "part": 4
+  },
+  {
+   "start": 221.315,
+   "end": 231.257,
+   "show": "確かめて落ちた分だけクラウドへ→約半分",
+   "part": 4
+  },
+  {
+   "start": 231.507,
+   "end": 237.976,
+   "show": "メモ・通知・エラー判定・バグ修正で検証",
+   "part": 4
+  },
+  {
+   "start": 238.226,
+   "end": 243.434,
+   "show": "Haiku だけより正解が増加",
+   "part": 4
+  },
+  {
+   "start": 243.684,
+   "end": 251.74,
+   "show": "claude -p の入力が18万トークン超",
+   "part": 4
+  },
+  {
+   "start": 251.99,
+   "end": 261.341,
+   "show": "オプションで千トークン未満に",
+   "part": 4
+  },
+  {
+   "start": 261.591,
+   "end": 269.481,
+   "show": "書式はプログラム、中身だけAIに",
+   "part": 4
+  },
+  {
+   "start": 269.731,
+   "end": 280.795,
+   "show": "手元のAIを見張り番にしてみよう",
+   "part": 4
+  },
+  {
+   "start": 281.695,
+   "end": 285.549,
+   "show": "クリエイティブAI",
+   "part": 5
+  },
+  {
+   "start": 285.799,
+   "end": 291.943,
+   "show": "Earshot（Robert Wittams）",
+   "part": 5
+  },
+  {
+   "start": 292.193,
+   "end": 298.396,
+   "show": "声を外に出さずブラウザ内で文字起こし",
+   "part": 5
+  },
+  {
+   "start": 298.646,
+   "end": 304.977,
+   "show": "Cohere Transcribe 2 Nano を使用",
+   "part": 5
+  },
+  {
+   "start": 305.227,
+   "end": 314.329,
+   "show": "Claude Opus 5.5 の助けで約290MBに",
+   "part": 5
+  },
+  {
+   "start": 314.579,
+   "end": 321.709,
+   "show": "iPhone でも動作、話し手も区別",
+   "part": 5
+  },
+  {
+   "start": 321.959,
+   "end": 328.949,
+   "show": "誤りはあるので人の目で確認",
+   "part": 5
+  },
+  {
+   "start": 329.199,
+   "end": 337.609,
+   "show": "動画の字幕の下書きに使ってみよう",
+   "part": 5
+  },
+  {
+   "start": 338.509,
+   "end": 349.052,
+   "show": "ComfyUI v0.48.0",
+   "part": 6
+  },
+  {
+   "start": 349.302,
+   "end": 356.373,
+   "show": "新しいノードと新モデル対応",
+   "part": 6
+  },
+  {
+   "start": 356.623,
+   "end": 363.98,
+   "show": "NVIDIA・AMD で Model Sparse Attention",
+   "part": 6
+  },
+  {
+   "start": 364.23,
+   "end": 375.359,
+   "show": "Ideogram 4.6／Direct3D-V3／YuE2",
+   "part": 6
+  },
+  {
+   "start": 375.609,
+   "end": 384.741,
+   "show": "あり・なしで生成時間を比べよう",
+   "part": 6
+  },
+  {
+   "start": 385.641,
+   "end": 394.101,
+   "show": "今日の実験：claude -p の荷物を減らす",
+   "part": 7
+  },
+  {
+   "start": 394.351,
+   "end": 402.511,
+   "show": "呼ぶたびに設定やスキル一覧を読み込む",
+   "part": 7
+  },
+  {
+   "start": 402.761,
+   "end": 410.501,
+   "show": "①普通に呼んで heavy.json に保存",
+   "part": 7
+  },
+  {
+   "start": 410.751,
+   "end": 419.68,
+   "show": "②道具・指示・MCPをしぼって light.json",
+   "part": 7
+  },
+  {
+   "start": 419.93,
+   "end": 426.49,
+   "show": "③費用とトークン数を比べる",
+   "part": 7
+  },
+  {
+   "start": 426.74,
+   "end": 431.564,
+   "show": "答えが同じで費用が下がれば成功",
+   "part": 7
+  },
+  {
+   "start": 431.814,
+   "end": 440.841,
+   "show": "コマンドは番組ページに掲載",
+   "part": 7
+  },
+  {
+   "start": 441.741,
+   "end": 450.757,
+   "show": "Claude Code が保存済みの鍵を既定で隠す",
+   "part": 8
+  },
+  {
+   "start": 451.007,
+   "end": 458.468,
+   "show": "記憶は前後のやりとりも見せると強い",
+   "part": 8
+  },
+  {
+   "start": 458.718,
+   "end": 467.647,
+   "show": "手元→確認→クラウドで利用を約半分に",
+   "part": 8
+  },
+  {
+   "start": 467.897,
+   "end": 476.369,
+   "show": "今日の実験：15分で費用を比べる",
+   "part": 8
+  },
+  {
+   "start": 476.619,
+   "end": 481.654,
+   "show": "AI Discovery & Build Radio",
+   "part": 8
+  }
+ ],
+ "segments": [
+  {
+   "kind": "opening",
+   "index": null,
+   "start": 0.6,
+   "end": 35.483
+  },
+  {
+   "kind": "news",
+   "index": 0,
+   "start": 35.483,
+   "end": 90.869
+  },
+  {
+   "kind": "news",
+   "index": 1,
+   "start": 90.869,
+   "end": 147.338
+  },
+  {
+   "kind": "news",
+   "index": 2,
+   "start": 147.338,
+   "end": 212.188
+  },
+  {
+   "kind": "news",
+   "index": 3,
+   "start": 212.188,
+   "end": 281.695
+  },
+  {
+   "kind": "news",
+   "index": 4,
+   "start": 281.695,
+   "end": 338.509
+  },
+  {
+   "kind": "news",
+   "index": 5,
+   "start": 338.509,
+   "end": 385.641
+  },
+  {
+   "kind": "news",
+   "index": 6,
+   "start": 385.641,
+   "end": 441.741
+  },
+  {
+   "kind": "closing",
+   "index": null,
+   "start": 441.741,
+   "end": 482.254
+  }
+ ],
+ "made_at": "2026-12-10T07:18:16",
+ "tts": {
+  "provider": "azure",
+  "chars": 5389,
+  "voice": "ja-JP-NanamiNeural"
+ }
+}

@@ -1046,5 +1046,53 @@
   "publisher": "Google DeepMind",
   "corner": "creative",
   "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+  "title": "Claude Code v2.1.341：サンドボックス内のコマンドが SSH やクラウドの保存済みログインを既定で読めなくなる。設定によって自動モードで始まってしまう不具合や、要約の速さなども改善",
+  "publisher": "Anthropic",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://huggingface.co/blog/recall-eval",
+  "title": "Hugging Face、コーディングエージェントの作業記録から過去の情報を探せるかを測るベンチマーク recall-eval を公開。676問・3言語、採点スクリプトと基準の検索ツール付き",
+  "publisher": "Hugging Face",
+  "corner": "news",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode",
+  "title": "Zenn：WSL の Claude Code が毎回「手動」で始まる原因は CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1。sandbox.credentials で個別に隠す設定へ置き換えた記録",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code",
+  "title": "Zenn：Claude Code の決まった雑務を手元の小さなAI（Ollama）で解き、機械的に確かめて落ちたものだけ Claude Haiku に回す構成。クラウドに回す量は約半分、正解数も Haiku だけより増加（筆者の実測）",
+  "publisher": "Zenn",
+  "corner": "practice",
+  "experiment": "claude -p の荷物を減らして、1回の費用を比べる"
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://simonwillison.net/2026/Dec/8/earshot/",
+  "title": "Earshot：Claude Opus 5.5 の助けで Cohere Transcribe 2 Nano を4ビット化（約290MB）し、ブラウザだけで話し声を文字にするアプリ。iPhone の Safari でも動作",
+  "publisher": "Simon Willison",
+  "corner": "creative",
+  "experiment": null
+ },
+ {
+  "date": "2026-12-10",
+  "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0",
+  "title": "ComfyUI v0.48.0：NVIDIA と AMD の GPU で使える Spark attention、Ideogram 4.6、3D 生成の Direct3D-V3、音楽生成 YuE2 の対応などを追加",
+  "publisher": "ComfyUI",
+  "corner": "creative",
+  "experiment": null
  }
 ]

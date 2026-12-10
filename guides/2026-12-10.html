@@ -1,0 +1,277 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIへの頼み方を、軽く・安全に｜実践ガイド 2026-12-10</title><style>
+:root{--bg:#f7f7f4;--fg:#1d1f24;--muted:#5d6370;--card:#fff;--line:#e3e3dd;--accent:#e2365b;--accent2:#0f8f8a;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--fg:#e9eaee;--muted:#a2a7b4;--card:#1b1e28;--line:#2c303d;--accent:#ff6b8a;--accent2:#3fe0dc;--code:#0d0f15}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.8 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px 16px 64px}
+a{color:var(--accent2);word-break:break-all}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px 16px;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);text-decoration:none;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+h1{font-size:1.6rem;line-height:1.4;margin:.4em 0}h2{font-size:1.3rem;margin:0 0 .4em;line-height:1.45}h3{font-size:1.05rem;margin:1.2em 0 .3em}h4{margin:1em 0 .3em}
+.date{color:var(--muted);font-size:14px}.lead{font-size:1.05rem;border-left:4px solid var(--accent);padding:.2em .8em;margin:1em 0}
+nav.toc ol{padding-left:1.4em;margin:.4em 0}nav.toc li{margin:.2em 0}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+section.exp{border:2px solid var(--accent)}
+.meta{color:var(--muted);font-size:13px}.badge{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;background:var(--accent2);color:#fff;margin-right:6px}
+.exp .badge{background:var(--accent)}
+.task{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+dl.kv{display:grid;grid-template-columns:7.5em 1fr;gap:4px 10px;margin:.4em 0}dl.kv dt{color:var(--muted);font-size:14px}dl.kv dd{margin:0}
+@media (max-width:520px){dl.kv{grid-template-columns:1fr}dl.kv dt{margin-top:6px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:14px;margin:0}
+.snip{position:relative;margin:10px 0}.copy{position:absolute;top:6px;right:6px;font-size:12px;padding:4px 10px}
+ul.pts li{margin:.3em 0}.score{font-weight:700;color:var(--accent)}
+.concl{font-size:1.05rem;margin:.8em 0}.idea{background:var(--bg);border-left:4px solid var(--accent2);border-radius:8px;padding:10px 14px;margin:10px 0}
+details{margin:.6em 0}summary{cursor:pointer;color:var(--accent2)}
+footer{color:var(--muted);font-size:13px;margin-top:32px}
+</style></head><body><main>
+<header class="top"><a class="btn primary" href="../#2026-12-10/ja">▶ 放送を聴く</a>
+<a class="btn" href="#experiment">今日の実験</a><a class="btn" href="index.html">ガイド一覧</a></header>
+<div class="date">2026年12月10日（木）・放送 約8分</div>
+<h1>AIへの頼み方を、軽く・安全に</h1>
+<p class="lead">Claude Code がサンドボックス内のコマンドから保存済みのログイン情報を既定で隠すようになり、現場からは「鍵を守りつつ自動で動かす設定」や「手元のAIとクラウドを分けて費用を半分にする工夫」が届きました。創作の分野では、声を外に出さないブラウザ内の文字起こしや ComfyUI の新版が登場しています。</p>
+<nav class="toc"><b>目次</b><ol><li><a href="#experiment">今日の実験：claude -p の荷物を減らして、1回の費用を比べる</a></li>
+<li><a href="#news-1">Claude Code v2.1.341：サンドボックス内のコマンドが SSH やクラウドの保存済みログインを既定で読めなくなる。設定によって自動モードで始まってしまう不具合や、要約の速さなども改善</a></li>
+<li><a href="#news-2">Hugging Face、コーディングエージェントの作業記録から過去の情報を探せるかを測るベンチマーク recall-eval を公開。676問・3言語、採点スクリプトと基準の検索ツール付き</a></li>
+<li><a href="#news-3">Zenn：WSL の Claude Code が毎回「手動」で始まる原因は CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1。sandbox.credentials で個別に隠す設定へ置き換えた記録</a></li>
+<li><a href="#news-4">Zenn：Claude Code の決まった雑務を手元の小さなAI（Ollama）で解き、機械的に確かめて落ちたものだけ Claude Haiku に回す構成。クラウドに回す量は約半分、正解数も Haiku だけより増加（筆者の実測）</a></li>
+<li><a href="#news-5">Earshot：Claude Opus 5.5 の助けで Cohere Transcribe 2 Nano を4ビット化（約290MB）し、ブラウザだけで話し声を文字にするアプリ。iPhone の Safari でも動作</a></li>
+<li><a href="#news-6">ComfyUI v0.48.0：NVIDIA と AMD の GPU で使える Spark attention、Ideogram 4.6、3D 生成の Direct3D-V3、音楽生成 YuE2 の対応などを追加</a></li>
+</ol></nav>
+<section class="card exp" id="experiment"><span class="badge">今日の実験</span>
+<h2>claude -p の荷物を減らして、1回の費用を比べる</h2>
+<div class="meta">関連ニュース：<a href="#news-4">Zenn：Claude Code の決まった雑務を手元の小さなAI（Ollama）で解き、機械的に確かめて落ちたものだけ Claude Haiku に回す構成。クラウドに回す量は約半分、正解数も Haiku だけより増加（筆者の実測）</a></div>
+<div class="task"><h4>実験：claude -p の荷物を減らして、1回の費用を比べる</h4><dl class="kv"><dt>目的</dt><dd>claude -p を普通に呼んだときと、読み込む物をしぼって呼んだときで、答え・費用の目安・トークン数がどう変わるかを自分の環境で測る</dd><dt>使用ツール</dt><dd>Claude Code（claude -p）、jq（JSON から値を取り出す道具）</dd><dt>必要な準備</dt><dd>Claude Code にログインしておく（有料プランまたは API キー）、jq を入れておく（無ければ JSON ファイルを開いて目で見てもよい）、中身の無い作業用フォルダを1つ作る（プロジェクトのフックや .mcp.json を読ませないため）</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>課金が必要（Claude の有料プランまたは API。Haiku を2回呼ぶだけなのでごく少額。total_cost_usd は手元での見積もりで、実際の請求とは違うことがある）</dd><dt>無料の代替</dt><dd>Ollama などで手元のモデルを動かして雑務を任せる方法（記事で紹介。手順は記事を参照）</dd></dl><b>手順</b><ol><li>空の作業用フォルダに移動する</li><li>スニペットの1行目で、普通に claude -p を呼び、結果を heavy.json に保存する</li><li>2行目で、道具なし（--tools &quot;&quot;）・短いシステムプロンプト・MCP の設定を読まない・スキルとコマンドを使わない・会話を保存しない、の設定で同じ質問をし、light.json に保存する</li><li>3行目で、両方の result（答え）・total_cost_usd（費用の目安）・usage（トークン数）を並べて表示する</li><li>答えが同じか、費用と入力トークンがどれだけ減ったかをメモする</li><li>自分が自動で回している claude -p のうち、道具が要らない作業を1つ選び、同じオプションを足せるか考える</li></ol><b>コピーして使うコマンド</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>claude -p &quot;1+1は？&quot; --model haiku --output-format json &gt; heavy.json
+claude -p &quot;1+1は？&quot; --model haiku --output-format json --no-session-persistence --tools &quot;&quot; --system-prompt &quot;質問に一言で答えてください。&quot; --strict-mcp-config --disable-slash-commands &gt; light.json
+jq &#x27;{result, total_cost_usd, usage}&#x27; heavy.json light.json</pre></div><div class="meta">出典：<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/cli-reference</a></div><dl class="kv"><dt>完成するもの</dt><dd>heavy.json と light.json、そして費用とトークン数の比較メモ</dd><dt>確認方法</dt><dd>light.json の result も「2」で、total_cost_usd と usage の入力トークン数が heavy.json よりはっきり小さい（記事の筆者の環境では約18万トークンが千トークン未満になった）</dd></dl><div class="meta">参考：<a href="https://code.claude.com/docs/en/cli-reference" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/cli-reference</a>　<a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/headless</a>　<a href="https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code" target="_blank" rel="noopener noreferrer">https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code</a></div></div>
+<details><summary>実践ログに記録する（非公開の private/practice-log.md に貼り付け）</summary>
+<div class="snip"><button class="btn copy" type="button">コピー</button><pre>## 2026-12-10 claude -p の荷物を減らして、1回の費用を比べる
+- 参考ニュース: Zenn：Claude Code の決まった雑務を手元の小さなAI（Ollama）で解き、機械的に確かめて落ちたものだけ Claude Haiku に回す構成。クラウドに回す量は約半分、正解数も Haiku だけより増加（筆者の実測）
+- ガイド: guides/2026-12-10.html#experiment
+- 実施日: 
+- 状況: 未着手
+- 制作物: 
+- 学んだこと: 
+- 次に試したいこと: 
+</pre></div>
+</details></section>
+<section class="card" id="news-1"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">88</span>/100</span>
+<h2>1. Claude Code v2.1.341：サンドボックス内のコマンドが SSH やクラウドの保存済みログインを既定で読めなくなる。設定によって自動モードで始まってしまう不具合や、要約の速さなども改善</h2>
+<div class="meta">Anthropic・公開 2026-12-09 20:25</div>
+<div class="meta">出典：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.341</a></div>
+<p class="concl"><b>結論：</b>Claude Code v2.1.341 では、サンドボックスの中で動くコマンドが、SSH の秘密鍵やクラウドのログイン情報などを既定で読めなくなりました。必要な場所だけを設定で戻せます。ほかに、開始時の許可モードの不具合や、要約の速さなど多くの点が改善されています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>AIに作業を任せているパソコンで、サンドボックスの中から ~/.ssh に何が見えるかを一度確かめておくと、安心して任せられます。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>保存済みの鍵を既定で隠す</b>：サンドボックス（コマンドを閉じ込めて動かす安全な箱）の中のコマンドは、~/.ssh や ~/.aws、~/.config/gcloud などの保存済みログインを、既定で読めなくなった（macOS・Linux・WSL2）。</li>
+<li><b>必要な場所だけ戻せる</b>：必要な場所は sandbox.filesystem.allowRead に1つずつ足して戻せる。一覧ごとやめるなら sandbox.credentials.preset を &quot;none&quot; にする。npm・GitHub CLI・Git の HTTPS などは読めるまま。</li>
+<li><b>開始モードの不具合を修正</b>：設定の一番上に &quot;defaultMode&quot;: &quot;default&quot; と書いたのに自動モードで始まってしまう不具合を直し、手動モードで始まるようにした。</li>
+<li><b>要約の高速化と多数の修正</b>：/compact や自動要約が下書きなしで要約を直接書くようになり速くなった。定期タスクが複数のセッションで重なって動く不具合なども修正。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>これまではサンドボックスの中でも読めた、よく使われる保存済みログインの場所（SSH・AWS・Google Cloud・Azure・GnuPG など）が、何も設定しなくても隠されるようになった。</dd>
+<dt>なぜ重要か</dt><dd>AIにコマンドを任せると、うっかり、または悪い指示に引っぱられて、鍵のファイルを読んでしまう心配がある。最初から隠すことで、設定を忘れていても守りが効く。</dd>
+<dt>従来との違い</dt><dd>従来は守りたい場所を自分で denyRead などに書く必要があった。今回からは主な場所が既定の一覧で隠され、必要な場所だけを allowRead で戻す、という逆の考え方になった。</dd></dl><ul>
+<li>隠すのはサンドボックスの中のコマンドだけ。Claude の Read ツールやサンドボックス外での再実行は読めるので、Read(~/.aws/**) のような deny ルールも合わせて使う（公式ドキュメント）</li>
+<li>~/.ssh のうち known_hosts・allowed_signers・*.pub は読めるまま</li>
+<li>allowRead で隠した場所を戻す設定は、ユーザー設定・管理設定・--settings からだけ有効</li>
+<li>Linux と WSL2 では CLAUDE_CODE_SUBPROCESS_ENV_SCRUB を設定すると、この既定の一覧は使われない（公式ドキュメント）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自動実行で使うパソコンで、AIから見える鍵を減らしてから任せる</li>
+<li>aws や ssh を使う作業だけ allowRead で許可して、ほかは隠したままにする</li>
+<li>定期タスクや claude -p の自動実行を、安全な既定値の上で組み立てる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：箱の中から鍵が見えないか確かめる</h4><dl class="kv"><dt>目的</dt><dd>サンドボックスの中のコマンドから、保存済みの鍵が隠れていることを自分の目で確かめる</dd><dt>使用ツール</dt><dd>Claude Code v2.1.341 以降</dd><dt>必要な準備</dt><dd>Claude Code を最新版にする、サンドボックスを有効にしておく（macOS・Linux・WSL2）</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code の利用料の範囲（追加料金なし）</dd></dl><b>手順</b><ol><li>Claude Code を v2.1.341 以降にして、サンドボックスが有効な状態で起動する</li><li>下のプロンプトを送り、サンドボックスの中で ~/.ssh のファイル名だけを一覧にしてもらう</li><li>表示されたファイル名が known_hosts や *.pub だけかを確かめる</li><li>aws などを使う作業があれば、公式ドキュメントの allowRead の例を見て、必要な場所だけ戻すか考える</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>サンドボックスの中で ~/.ssh にあるファイルの名前だけを一覧にしてください。ファイルの中身は絶対に表示しないでください。読めなかった場合は、読めなかったことだけを教えてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>サンドボックスの中から見える ~/.ssh のファイル名の一覧</dd><dt>確認方法</dt><dd>秘密鍵のファイル名が出ず、known_hosts や .pub のファイルだけが見える（または読めないと表示される）</dd></dl><div class="meta">参考：<a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341" target="_blank" rel="noopener noreferrer">https://github.com/anthropics/claude-code/releases/tag/v2.1.341</a>　<a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/sandboxing</a></div></div>
+<h4>発展：自分の「鍵の地図」と守りの設定を作る（1〜2時間）</h4><p>自分のパソコンにある保存済みログインの場所を書き出し、AIに見せてよいもの・見せないものを決めて、サンドボックスの設定にまとめる。</p><ol>
+<li>公式ドキュメントの「既定で隠す場所」の表と、自分が使っているサービス（npm、GitHub CLI、Docker など）を見比べる</li>
+<li>既定では読めるままの場所のうち、AIに見せたくないものを sandbox.credentials の files や envVars に deny で書く</li>
+<li>Read ツール用に Read(~/.aws/**) のような deny ルールも足す</li>
+<li>設定後、quick_try のプロンプトで見え方が変わったかを確かめる</li>
+</ol>
+<h3>利用条件・料金</h3><p>Claude Code のアップデート自体に追加料金はない。Claude Code の利用料金・条件は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：高：アップデートするだけで有効になり、確認も数分でできる（サンドボックスは macOS・Linux・WSL2）。<br>信頼性：GitHub の公式リリースノートと、Claude Code 公式ドキュメント（sandboxing、headless）で確認。</div></section>
+<section class="card" id="news-2"><span class="badge">最新AIニュース</span>
+<span class="meta">評価 <span class="score">81</span>/100</span>
+<h2>2. Hugging Face、コーディングエージェントの作業記録から過去の情報を探せるかを測るベンチマーク recall-eval を公開。676問・3言語、採点スクリプトと基準の検索ツール付き</h2>
+<div class="meta">Hugging Face・公開 2026-12-09 00:00</div>
+<div class="meta">出典：<a href="https://huggingface.co/blog/recall-eval" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/recall-eval</a></div>
+<p class="concl"><b>結論：</b>Hugging Face が、AIエージェントの記憶の道具を測る recall-eval を公開しました。プログラムを書くAIの作業記録をもとに、何週間か後に人が聞きそうな質問を676問用意し、答えのメッセージを見つけられるかを採点します。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分の過去の作業について「あのとき、なぜこう決めたっけ？」という質問を5つ作り、AIが記録から答えを見つけられるか試すと、自分専用の記憶テストになって面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>過去の作業を探せるか測る</b>：AIの記憶の道具（メモリ）が、コーディングエージェントの過去の作業記録から、答えのメッセージを見つけられるかを測る。</li>
+<li><b>676問・英中葡の3言語</b>：6つの問題セットで合計676問。英語・中国語・ポルトガル語。道具を使わない普通のチャットの問題も、比べるために入っている。</li>
+<li><b>前後のやりとりも見せると強い</b>：答えの前後のやりとりも一緒に見せると、作業記録では見つかる割合が15〜30ポイント上がった。普通のチャットではほぼ変わらない。</li>
+<li><b>採点は標準Pythonだけ</b>：採点の score.py は Python の標準ライブラリだけで動く。返事の長さも記録し、記録を丸ごと返してごまかすことを防ぐ。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>これまでの記憶のテストは普通のおしゃべりの記録が中心だった。recall-eval は、道具の呼び出しと結果がほとんどを占める、コーディングエージェントの作業記録で測る。</dd>
+<dt>なぜ重要か</dt><dd>作業記録では、言葉が一致するかだけで探す方法（BM25）だと、上位30件に答えが入らない問題が19〜33%あった。普通のチャットとは性質が違うので、作業記録で測らないと記憶の道具の本当の力が分からない。</dd>
+<dt>従来との違い</dt><dd>普通のチャットでは BM25 の上位30件にほぼ必ず答えが入るが、作業記録では入らないことが多い。前後のやりとりを付ける工夫の効果も、作業記録でだけ大きく出る。</dd></dl><ul>
+<li>質問は「決めたこと」「調べたこと」「判定」の3種類で、答えと4語以上続けて同じ言葉を使わないように作られている</li>
+<li>評価の手順：作業記録を取り込む→質問をそのまま1回ずつ聞く→見つけたメッセージを1行ずつ書く→score.py で採点</li>
+<li>指標は hit@1・hit@5・found@8・MRR と、返事の長さの中央値</li>
+<li>基準として、BM25 と、その上位30件を並べ直す bge-reranker-v2-m3 の2つが付いている</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自作のエージェントの記憶の仕組みを、同じ物差しで測って改善する</li>
+<li>自分の Claude Code の作業記録で、同じ形の質問を作って自分専用のテストにする</li>
+<li>検索の前後のやりとりを一緒に返す工夫を、自分のメモ検索に取り入れる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：記憶テストの問題を見て、自分用の質問を作る</h4><dl class="kv"><dt>目的</dt><dd>recall-eval の質問の作り方をまねて、自分の作業記録用の質問を3つ作る</dd><dt>使用ツール</dt><dd>ブラウザ、Claude Code</dd><dt>必要な準備</dt><dd>Hugging Face のデータセットページを開けるようにする</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（Claude Code の利用料の範囲）</dd></dl><b>手順</b><ol><li>データセットのページで questions.jsonl の質問をいくつか読む</li><li>自分が最近 Claude Code で決めたこと・調べたことを3つ思い出す</li><li>答えの言葉をそのまま使わずに、何週間か後に聞きそうな質問を3つ書く</li><li>下のプロンプトで、Claude Code に会話の記録から答えを探してもらい、見つかったかをメモする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の3つの質問に、このプロジェクトの過去の作業記録や会話の記録から答えてください。答えの根拠になった記録の場所と日時も示し、見つからない場合は推測せずに「見つからない」と書いてください。
+1. （質問1）
+2. （質問2）
+3. （質問3）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>自分の作業記録用の質問3つと、見つかったかどうかのメモ</dd><dt>確認方法</dt><dd>3つの質問それぞれについて、根拠の場所が示されたか、「見つからない」と正直に答えたかを記録できている</dd></dl><div class="meta">参考：<a href="https://huggingface.co/blog/recall-eval" target="_blank" rel="noopener noreferrer">https://huggingface.co/blog/recall-eval</a>　<a href="https://huggingface.co/datasets/huggingface/recall-eval" target="_blank" rel="noopener noreferrer">https://huggingface.co/datasets/huggingface/recall-eval</a></div></div>
+<h4>発展：基準の検索ツールを動かして、成績表を自分で見る（2〜3時間）</h4><p>データセットに付いている baseline.py を動かし、BM25 と並べ直しの成績を見たうえで、自分の作業記録用の小さな記憶テストを作る。</p><ol>
+<li>データセットのファイル一式を手元に用意し、そのフォルダで uv run baseline.py を実行する（データセットページに記載）</li>
+<li>出てきた表で、作業記録と普通のチャットの成績の差を確かめる</li>
+<li>自分の作業記録から10問を同じ形式で作り、score.py の形式に合わせた hits ファイルで採点してみる</li>
+<li>前後のやりとりを一緒に返すと成績が変わるか比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>無料。問題・コードなどは Apache-2.0、swe-chat の記録は ODC-BY 1.0 など、データごとにライセンスが違う（データセットのページで確認）。</p>
+<div class="meta">実践可能性：中：問題の形を見るのはすぐできる。基準ツールを動かすには Python と uv、自分の道具を測るには取り込みの仕組みが必要。<br>信頼性：Hugging Face 公式ブログと、データセットのページ（ライセンス・ファイル・コマンド）で確認。作者たちの記憶ツール funes はこのデータで調整されていると、作者自身が注意している。</div></section>
+<section class="card" id="news-3"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">81</span>/100</span>
+<h2>3. Zenn：WSL の Claude Code が毎回「手動」で始まる原因は CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1。sandbox.credentials で個別に隠す設定へ置き換えた記録</h2>
+<div class="meta">Zenn・公開 2026-12-09 16:12</div>
+<div class="meta">出典：<a href="https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode" target="_blank" rel="noopener noreferrer">https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode</a></div>
+<p class="concl"><b>結論：</b>WSL2 で Claude Code が毎回手動モードで始まる原因を調べ、守りの環境変数を外したときに何が見えるかを実測した記録です。筆者は sandbox.credentials で隠す名前を並べる設定に置き換え、残る穴とその対策もまとめています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>設定を変える前と後で、AIのコマンドから見える環境変数の「名前の一覧」を比べると、安全になったかが目で見えて面白いです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>原因は守りの環境変数</b>：設定で自動モードにしても毎回「手動」で始まった原因は、認証情報を守るために入れていた CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1 だった。起動時に緩いモードを止めるのは意図した動きと説明されている。</li>
+<li><b>外すと何が見えるか実測</b>：外した状態で、値は見ずに環境変数の名前と有無だけを記録したところ、ANTHROPIC_API_KEY や SSH_AUTH_SOCK などがサンドボックス内の Bash から見えた。</li>
+<li><b>隠す名前を1つずつ設定</b>：代わりに sandbox.credentials の envVars に、隠したい名前を deny で1つずつ並べた。名前は完全一致で、まとめて指定する書き方はできない。</li>
+<li><b>MCPやフックは別に対策</b>：stdio の MCP サーバー・フック・ステータスラインには credentials が効かないので、MCP は env -i で包んで渡す変数をしぼるなど、別の対策をした。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>「何が漏れるか」を、値を見ずに名前と有無だけで測るやり方で確かめ、守りの方法を置き換えた点。管理者設定でサンドボックスを必須にし、リポジトリ側の設定で緩められないようにする工夫も示している。</dd>
+<dt>なぜ重要か</dt><dd>安全のための設定が、知らないうちに使い勝手を下げていることがある。何を守り、何が守れていないかを測ってから設定を選ぶ手順は、ほかの設定にも使える。</dd>
+<dt>従来との違い</dt><dd>ENV_SCRUB はすべての子プロセスから認証情報を消すが、自動モードで始められない。sandbox.credentials はサンドボックス内の Bash だけに効き、名前を書いたものだけを隠す。公式ドキュメントでも、Linux と WSL2 で ENV_SCRUB を設定すると既定の「隠す場所の一覧」が使われないと書かれている。</dd></dl><ul>
+<li>sandbox.credentials の deny は、ファイルは読めなくし、環境変数はコマンドの前に消す（公式ドキュメント）</li>
+<li>deny はどの設定の場所からも足せるが、ほかの場所で足されたものは消せない（公式ドキュメント）</li>
+<li>リポジトリの excludedCommands でサンドボックスの外で動くコマンドを防ぐため、管理者設定で allowUnsandboxedCommands: false を置いた（記事）</li>
+<li>検証に使った Claude Code は WSL 側 2.1.340（記事）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>自動モードで使いたいパソコンの、守りの設定を見直す</li>
+<li>設定を変える前後で、AIから見える環境変数の名前を比べる点検スクリプトを作る</li>
+<li>MCP サーバーに渡す環境変数をしぼって、余計な鍵を渡さない</li>
+</ul>
+<div class="task"><h4>今日すぐできること：見える環境変数の名前だけを点検する</h4><dl class="kv"><dt>目的</dt><dd>AIが動かすコマンドから、どんな名前の環境変数が見えるかを、値を出さずに確かめる</dd><dt>使用ツール</dt><dd>Claude Code</dd><dt>必要な準備</dt><dd>Claude Code を使える状態にする</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>Claude Code の利用料の範囲（追加料金なし）</dd></dl><b>手順</b><ol><li>Claude Code を起動し、下のプロンプトを送る</li><li>TOKEN・KEY・SECRET・AUTH を含む名前に印が付いた一覧を受け取る</li><li>印が付いた名前のうち、AIのコマンドに見せる必要がないものを書き出す</li><li>公式ドキュメントの sandbox.credentials の例を見て、隠す候補として控えておく</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>あなたが動かすコマンドから見える環境変数の「名前」だけを一覧にしてください。値は絶対に表示せず、env などの出力をそのまま見せないでください。名前に TOKEN・KEY・SECRET・AUTH・PASSWORD を含むものには印を付けてください。</pre></div><dl class="kv"><dt>完成するもの</dt><dd>見える環境変数の名前の一覧と、隠したい名前の候補</dd><dt>確認方法</dt><dd>値が一度も表示されずに、名前の一覧と印が得られた</dd></dl><div class="meta">参考：<a href="https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode" target="_blank" rel="noopener noreferrer">https://zenn.dev/yakborg/articles/claude-code-env-scrub-auto-mode</a>　<a href="https://code.claude.com/docs/en/sandboxing" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/sandboxing</a></div></div>
+<h4>発展：自分用の sandbox.credentials を作って、前後で比べる（1〜2時間）</h4><p>quick_try で見つけた名前を sandbox.credentials の envVars に deny で書き、サンドボックスの中から本当に消えたかを確かめる。</p><ol>
+<li>公式ドキュメントの sandbox.credentials の例をもとに、隠したい名前を envVars に deny で並べる</li>
+<li>サンドボックスを有効にして Claude Code を起動し直す</li>
+<li>quick_try と同じプロンプトで、名前が消えたかを確かめる</li>
+<li>MCP サーバーやフックには効かないことを踏まえ、そこに渡している変数も見直す</li>
+</ol>
+<h3>利用条件・料金</h3><p>設定の変更だけなので追加費用なし。Claude Code の利用料金は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：中：設定を書き換えるだけだが、自分の環境で見える名前を確かめる手間がかかる。信頼できない入力を日常的に扱うなら ENV_SCRUB を残す方がよい場合もあると筆者は書いている。<br>信頼性：コミュニティの記事（Zenn）の実測。sandbox.credentials の働きと ENV_SCRUB との関係は Claude Code 公式ドキュメントで確認。</div></section>
+<section class="card" id="news-4"><span class="badge">エンジニアの実践ノウハウ</span>
+<span class="meta">評価 <span class="score">82</span>/100</span>
+<h2>4. Zenn：Claude Code の決まった雑務を手元の小さなAI（Ollama）で解き、機械的に確かめて落ちたものだけ Claude Haiku に回す構成。クラウドに回す量は約半分、正解数も Haiku だけより増加（筆者の実測）</h2>
+<div class="meta">Zenn・公開 2026-12-09 14:02</div>
+<div class="meta">出典：<a href="https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code" target="_blank" rel="noopener noreferrer">https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code</a></div>
+<p class="concl"><b>結論：</b>コンテストの作業を Claude Code に任せている筆者が、決まった雑務を手元の小さなAIに先に解かせ、機械的な確認で落ちたものだけクラウドに回す構成を試した記録です。クラウドの利用は約半分になり、正解数はクラウドだけのときより増えました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>毎晩のログから「エラーで止まったか」だけを手元のAIに見させて、迷ったときだけクロードに聞くようにすると、安くて速い見張り番になりそうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>先に手元のAIで解く</b>：提出メモ・Slack の報告・ログのエラー判定・バグ修正の4種類、合計103問で、手元の Qwen 系モデルと Claude Haiku・Sonnet を比べた。</li>
+<li><b>確かめて落ちたらクラウドへ</b>：手元のAIの答えを、入力だけを使って機械的に確かめ、通ればそのまま使い、落ちたときだけ Haiku に回した。正解は Haiku だけの97問から98〜101問に増え、クラウドに回す量は約半分になった。</li>
+<li><b>クラウド利用は約半分に</b>：claude -p で「1+1は？」と聞くだけで入力が18万トークンを超えた。道具を外す・システムプロンプトを差しかえる・MCP やスラッシュコマンドを読まないなどのオプションで千トークン未満にした。</li>
+<li><b>書式はプログラムで作る</b>：区切り記号などの書式はプログラムで組み立て、AIには変更点の短い説明だけを書かせると、小さなモデルでもほぼ全問通った。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>「手元かクラウドか」を作業ごとに決めるのでなく、手元で解いて確かめ、落ちた分だけクラウドへ回す、という振り分けを数字で検証した点。claude -p が毎回読み込む量の多さと、その減らし方も示している。</dd>
+<dt>なぜ重要か</dt><dd>利用上限や費用に悩む個人開発者にとって、品質を落とさずにクラウドの利用を減らす具体的な方法になる。高いモデルがいつも良いとは限らない（字数制限のある作業では Sonnet が Haiku より正解が少なかった）ことも分かる。</dd>
+<dt>従来との違い</dt><dd>すべてをクラウドの大きなAIに頼む方法に比べ、答えを機械で確かめる段を挟むことで、安い手元のAIを安全に使える。書式をAIに守らせるより、プログラムで作る方が確実だと示した。</dd></dl><ul>
+<li>GPU は RTX 4070（12GB）のうち約2GBだけを使い、Ollama の num_gpu で載せる層を絞って残りを CPU で動かした（記事）</li>
+<li>確認は正解データを使わず、入力との数値の一致・字数・行数・テストの実行などで行う</li>
+<li>検証に通ったのに誤答だった例が1件あり、確認の中身が甘いとすり抜ける</li>
+<li>claude -p の --output-format json で使ったトークン数と total_cost_usd が取れる（公式ドキュメントでも確認）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>毎晩のログからエラーで止まったかを手元のAIに判定させる</li>
+<li>通知文の書式はプログラムで作り、AIには中身の一言だけ書かせる</li>
+<li>自動で何度も呼ぶ claude -p のオプションを見直して、1回の費用を下げる</li>
+</ul>
+<div class="task"><h4>今日すぐできること：自分の雑務を3つに振り分ける</h4><dl class="kv"><dt>目的</dt><dd>自分がAIに頼んでいる雑務を、プログラムだけ・小さなAI・大きなAIに分け、確かめ方も決める</dd><dt>使用ツール</dt><dd>Claude などのチャットAI</dd><dt>必要な準備</dt><dd>最近AIに頼んだ決まった作業を3〜5個書き出しておく</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料（チャットAIの無料枠で可能）</dd></dl><b>手順</b><ol><li>最近AIに頼んだ決まった作業を3〜5個書き出す</li><li>下のプロンプトに作業を貼って送る</li><li>「プログラムだけでできる」と言われた作業を1つ選び、本当にAIが要らないか考える</li><li>「小さなAIで足りそう」な作業について、答えを機械で確かめる方法をメモする</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の作業を「プログラムだけでできる」「小さなAIで足りそう」「大きなAIが必要」の3つに分けてください。それぞれ理由と、AIの答えが正しいかを正解データなしで機械的に確かめる方法を1つずつ書いてください。
+・（作業1）
+・（作業2）
+・（作業3）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>雑務の振り分け表と、確かめ方のメモ</dd><dt>確認方法</dt><dd>各作業に振り分け先と、機械的な確かめ方が1つずつ書けている</dd></dl><div class="meta">参考：<a href="https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code" target="_blank" rel="noopener noreferrer">https://zenn.dev/hikari30/articles/local-llm-hybrid-claude-code</a></div></div>
+<h4>発展：手元→確認→クラウドの振り分け係を作る（2〜4時間）</h4><p>記事の route 関数の考え方で、手元のAIの答えを確かめ、落ちたときだけ claude -p に回す小さなスクリプトを作る。</p><ol>
+<li>ログのエラー判定など、答えを機械で確かめやすい作業を1つ選ぶ</li>
+<li>手元のAI（Ollama など）で答えを出し、入力と照らして確かめる関数を書く</li>
+<li>落ちたときだけ、今日の実験で確かめた軽いオプション付きの claude -p で聞き直す</li>
+<li>--output-format json の total_cost_usd を記録し、クラウドだけの場合と費用を比べる</li>
+</ol>
+<h3>利用条件・料金</h3><p>手元のモデルは無料。Claude Haiku・Sonnet の呼び出しは有料（筆者の103問で Haiku 約0.045ドル、Sonnet 約0.53ドル）。最新の料金は未確認（公式の料金ページで確認）。</p>
+<div class="meta">実践可能性：中：考え方はすぐ真似できる。手元でモデルを動かすには Ollama と、ある程度のメモリや GPU が必要。<br>信頼性：コミュニティの記事（Zenn）での筆者の実測。claude -p のオプションと JSON 出力の内容は Claude Code 公式ドキュメント（CLI リファレンス、headless）で確認。</div></section>
+<section class="card" id="news-5"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">77</span>/100</span>
+<h2>5. Earshot：Claude Opus 5.5 の助けで Cohere Transcribe 2 Nano を4ビット化（約290MB）し、ブラウザだけで話し声を文字にするアプリ。iPhone の Safari でも動作</h2>
+<div class="meta">Simon Willison・公開 2026-12-08 22:38</div>
+<div class="meta">出典：<a href="https://simonwillison.net/2026/Dec/8/earshot/" target="_blank" rel="noopener noreferrer">https://simonwillison.net/2026/Dec/8/earshot/</a></div>
+<p class="concl"><b>結論：</b>Robert Wittams さんが、音声認識AI Cohere Transcribe 2 の小型版を、ブラウザの中だけで動かす Earshot を公開しました。Claude Opus 5.5 の助けでモデルを約290MBまで小さくし、iPhone の Safari でも話しながら文字にできました。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>自分の動画や配信の声を、外に出さずに文字にして、AIに字幕の形に整えてもらうと、字幕作りがぐっと楽になりそうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>声を外に出さない文字起こし</b>：マイク・ほかのタブ・ファイルの音声を、ブラウザの中だけで文字にする。作者は、音声は自分のパソコンやスマホから出ないと説明している。</li>
+<li><b>AIの助けでモデルを小さく</b>：作者は Claude Opus 5.5 を使ってモデルを ONNX 形式に変換し、4ビットに縮めた。ダウンロードは約1.75GBから約290MBになった。</li>
+<li><b>WebGPUで速く動く</b>：ブラウザの WebGPU で動かすと、M4 の Mac では WASM より約14倍速い。文章を作る部分を自作の WebGPU の処理に置きかえ、1語あたり18ミリ秒から1.5ミリ秒にした。</li>
+<li><b>話し手の区別も付く</b>：WeSpeaker で話し手を見分け、単語ごとの時刻も付く。ソースは Apache 2.0（モデルはそれぞれのライセンス）。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>大きすぎてブラウザでは無理だと思われていた音声認識モデルを、AIの助けで変換・縮小し、スマホのブラウザでも動くようにした点。</dd>
+<dt>なぜ重要か</dt><dd>声を外部のサーバーに送らずに文字にできるので、人に聞かれたくない録音や、未発表の作品の声でも安心して文字起こしできる。インストール不要でブラウザから使える。</dd>
+<dt>従来との違い</dt><dd>多くの文字起こしサービスは音声をクラウドに送るが、Earshot は端末の中だけで処理する。4ビットにしても、モデルカードの音声での誤りの割合は 17.76% から 17.60% とほぼ変わらなかった（作者の測定）。</dd></dl><ul>
+<li>ONNX Runtime をブラウザで使い、WebGPU が無いときは WASM で動く（遅い）</li>
+<li>iPhone 15 Pro でタブが落ちる問題を、モデルの読み込み方を変えて解決</li>
+<li>誤りの割合は約17.6%（モデルカードの音声での作者の測定）で、まだ間違いはある</li>
+<li>手元で動かすときは npm install・npm run dev・python3 scripts/serve.py 8790 app（README）</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>動画や配信の声を外に出さずに文字にして、字幕の下書きにする</li>
+<li>曲作りのアイデアを口で話して、歌詞やメモに残す</li>
+<li>自分のアプリに、端末内で完結する音声入力を組み込む参考にする</li>
+</ul>
+<div class="task"><h4>今日すぐできること：ブラウザで30秒話して、字幕の下書きにする</h4><dl class="kv"><dt>目的</dt><dd>Earshot のデモで自分の声を文字にし、字幕の形に整える</dd><dt>使用ツール</dt><dd>Earshot のデモ（Hugging Face Spaces）、Claude などのチャットAI</dd><dt>必要な準備</dt><dd>マイク付きのパソコンかスマホ、できれば WebGPU に対応したブラウザ</dd><dt>所要時間</dt><dd>約10分</dd><dt>費用</dt><dd>無料</dd></dl><b>手順</b><ol><li>Hugging Face Spaces の Earshot のデモを開き、モデルの読み込みを待つ</li><li>マイクの使用を許可して、30秒ほど話す</li><li>出てきた文字をコピーし、間違いがあれば目で確かめる</li><li>下のプロンプトで、字幕の形に整えてもらう</li></ol><b>コピーして使うプロンプト</b><div class="snip"><button class="btn copy" type="button">コピー</button><pre>次の文字起こしを、1行20字以内の字幕に分けてください。言いよどみ（えー、あの）は消し、意味は変えないでください。聞き取りの誤りと思われる語には【？】を付けてください。
+（ここに文字起こしを貼る）</pre></div><dl class="kv"><dt>完成するもの</dt><dd>自分の声から作った字幕の下書き</dd><dt>確認方法</dt><dd>話した内容が文字になり、1行20字以内の字幕に分かれている</dd></dl><div class="meta">参考：<a href="https://huggingface.co/spaces/rjwittams/earshot" target="_blank" rel="noopener noreferrer">https://huggingface.co/spaces/rjwittams/earshot</a>　<a href="https://robert.wittams.com/posts/earshot/" target="_blank" rel="noopener noreferrer">https://robert.wittams.com/posts/earshot/</a></div></div>
+<h4>発展：手元で Earshot を動かして、字幕ファイル作りにつなげる（2〜3時間）</h4><p>README の手順で Earshot を手元で動かし、単語ごとの時刻を使って字幕ファイルを作る流れを試す。</p><ol>
+<li>GitHub の README にしたがって npm install と npm run dev を実行する</li>
+<li>別のターミナルで python3 scripts/serve.py 8790 app を実行し、http://127.0.0.1:8790/ を開く</li>
+<li>動画ファイルを読み込ませ、時刻付きの文字起こしを取り出す</li>
+<li>Claude Code に、その結果を字幕ファイルの形に変換するスクリプトを書いてもらう</li>
+</ol>
+<h3>利用条件・料金</h3><p>無料。Earshot は Apache 2.0。モデルは Cohere Transcribe 2 が Apache 2.0、WeSpeaker の ResNet34 が CC BY 4.0 など、それぞれのライセンス（README）。</p>
+<div class="meta">実践可能性：高：デモはブラウザで開くだけ。WebGPU に対応したブラウザだと快適。<br>信頼性：紹介元は Simon Willison のブログ（二次情報）。作者の記事と GitHub の README、Hugging Face のデモページで確認。</div></section>
+<section class="card" id="news-6"><span class="badge">クリエイティブAI</span>
+<span class="meta">評価 <span class="score">71</span>/100</span>
+<h2>6. ComfyUI v0.48.0：NVIDIA と AMD の GPU で使える Spark attention、Ideogram 4.6、3D 生成の Direct3D-V3、音楽生成 YuE2 の対応などを追加</h2>
+<div class="meta">ComfyUI・公開 2026-12-09 20:37</div>
+<div class="meta">出典：<a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0" target="_blank" rel="noopener noreferrer">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0</a></div>
+<p class="concl"><b>結論：</b>画像・動画・3D・音楽の生成AIをノードでつないで動かす ComfyUI の v0.48.0 が出ました。GPU で使える新しい Model Sparse Attention ノードや、Ideogram 4.6・Direct3D-V3・YuE2 などへの対応が入っています。</p>
+<div class="idea">💡 <b>こう使うと面白い：</b>いつもの画像のワークフローに Model Sparse Attention ノードを1つ足して、生成時間と絵の違いを並べて比べると、自分の環境での得を確かめられて面白そうです。</div>
+<h3>重要ポイント</h3><ul class="pts">
+<li><b>新ノード Model Sparse Attention</b>：NVIDIA と AMD の両方の GPU で Spark attention が使えるようになった。使うには「Model Sparse Attention」ノードを入れる。</li>
+<li><b>Ideogram 4.6 に対応</b>：画像生成の Ideogram 4.6 への対応が入った。外部サービスを使うノードの料金は未確認。</li>
+<li><b>3D生成 Direct3D-V3</b>：画像から立体を作る Direct3D-V3、音楽生成の YuE2（層の数をモデルから読む修正を含む）、背景を消す BiRefNet-v2 などに対応・改良。</li>
+<li><b>複数ワークフロー同時実行の準備</b>：複数のワークフローを同時に動かすための最初の部分や、メモリの使い方の改善、ノード画面の使いやすさの改善も入った。</li>
+</ul><h3>技術解説</h3><dl class="kv">
+<dt>何が新しいか</dt><dd>Spark attention を NVIDIA と AMD の両方で使えるノードが加わった。新しい画像・3D・音楽のモデルへの対応と、外部サービスのノードの追加も多い。</dd>
+<dt>なぜ重要か</dt><dd>ComfyUI は生成AIの作業を組み立てる定番の道具で、新しいモデルやノードをすぐ自分のワークフローで試せる。手元の GPU で動く改善は、追加費用なしで試せる。</dd>
+<dt>従来との違い</dt><dd>外部サービスのノードの追加に加えて、今回は GPU で動く仕組み（Spark attention）や、メモリの使い方、複数ワークフローの同時実行など、手元での動かし方の改善も多い。</dd></dl><ul>
+<li>Spark attention は「Model Sparse Attention」ノードで使う（リリースノートのハイライト）</li>
+<li>KV キャッシュや入れ子のモデル読み込みでも VRAM を動的に管理するようになった</li>
+<li>Windows の持ち運び版が小さくなった</li>
+<li>エージェントパネルに対して画面側が古いと警告を出すようになった</li>
+</ul><h3>実践アイデア</h3><ul>
+<li>いつもの画像生成のワークフローに新ノードを入れて、生成時間を比べる</li>
+<li>Direct3D-V3 で、イラストから立体の下書きを作る</li>
+<li>YuE2 で、曲作りのアイデア出しに使う</li>
+</ul>
+<div class="task"><h4>今日すぐできること：新ノードのあり・なしで生成を比べる</h4><dl class="kv"><dt>目的</dt><dd>Model Sparse Attention ノードを入れたときと入れないときで、生成時間と絵の違いを比べる</dd><dt>使用ツール</dt><dd>ComfyUI v0.48.0、NVIDIA か AMD の GPU</dd><dt>必要な準備</dt><dd>ComfyUI を v0.48.0 に更新しておく、いつも使っている画像生成のワークフローを1つ用意する</dd><dt>所要時間</dt><dd>約15分</dd><dt>費用</dt><dd>無料（手元の GPU を使う）</dd></dl><b>手順</b><ol><li>いつものワークフローで、同じシード値で1枚生成し、かかった時間をメモする</li><li>ノードの検索で「Model Sparse Attention」を探し、モデルの後ろにつなぐ</li><li>同じ設定・同じシード値でもう1枚生成し、時間をメモする</li><li>2枚の絵を並べて、違いと時間の差を記録する</li></ol><dl class="kv"><dt>完成するもの</dt><dd>ノードあり・なしの2枚の絵と、生成時間の比較メモ</dd><dt>確認方法</dt><dd>同じ条件で2枚が生成でき、時間と絵の違いを比べられた</dd></dl><div class="meta">参考：<a href="https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0" target="_blank" rel="noopener noreferrer">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0</a></div></div>
+<h4>発展：自分の GPU での「速さ表」を作る（1〜2時間）</h4><p>よく使う解像度や枚数ごとに、新ノードあり・なしの生成時間を測って表にし、どの作業で使うと得かを決める。</p><ol>
+<li>解像度を2〜3通り選び、それぞれノードあり・なしで3回ずつ生成する</li>
+<li>時間の平均を表にまとめる</li>
+<li>絵の違いが許せる範囲かを見比べる</li>
+<li>速さと絵のバランスから、普段のワークフローに入れるか決める</li>
+</ol>
+<h3>利用条件・料金</h3><p>ComfyUI 本体は無料。外部サービスを使う Partner Nodes の料金・条件は未確認（各サービスの料金ページで確認）。</p>
+<div class="meta">実践可能性：中：手元に NVIDIA か AMD の GPU と、ComfyUI を動かせる環境が必要。<br>信頼性：GitHub の公式リリースノートで確認。Spark attention の具体的な速さはリリースノートに書かれていないため、自分で測る必要がある。</div></section>
+<footer>公開情報をもとに AI（Claude）が作成しました。手順・コマンド・料金は、必ず出典で確認してから実行してください。
+<br><a href="../">AI Discovery &amp; Build Radio</a></footer>
+</main><script>
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+const t=b.parentNode.querySelector('pre').innerText;try{await navigator.clipboard.writeText(t);b.textContent='コピーしました';}
+catch{b.textContent='選択してコピーしてください';}setTimeout(()=>b.textContent='コピー',1600);});
+</script></body></html>
